@@ -1,0 +1,92 @@
+"use client"
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Home, Music, Smile, BarChart2, Eye, Settings, LogOut, UserCircle2 } from 'lucide-react';
+import { AppLogo } from '@/components/app-logo';
+import {
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarSeparator,
+} from '@/components/ui/sidebar'; // Assuming this is the shadcn sidebar
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from '../ui/button';
+
+const navItems = [
+  { href: '/dashboard', label: 'Dashboard', icon: Home },
+  { href: '/dashboard/music', label: 'Music Therapy', icon: Music },
+  { href: '/dashboard/mood', label: 'Mood Tools', icon: Smile },
+  { href: '/dashboard/visuals', label: 'Visual Calm', icon: Eye },
+  { href: '/dashboard/journey', label: 'My Mood Journey', icon: BarChart2 },
+];
+
+const settingsItem = { href: '/dashboard/settings', label: 'Settings', icon: Settings };
+
+export function AppSidebar() {
+  const pathname = usePathname();
+
+  return (
+    <Sidebar collapsible="icon" variant="sidebar" side="left">
+      <SidebarHeader className="p-4">
+        <AppLogo showText={true} />
+      </SidebarHeader>
+      <SidebarContent className="p-2">
+        <SidebarMenu>
+          {navItems.map((item) => (
+            <SidebarMenuItem key={item.label}>
+              <Link href={item.href} passHref legacyBehavior>
+                <SidebarMenuButton
+                  isActive={pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))}
+                  tooltip={item.label}
+                >
+                  <item.icon />
+                  <span>{item.label}</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+      <SidebarSeparator />
+      <SidebarFooter className="p-2 space-y-2">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <Link href={settingsItem.href} passHref legacyBehavior>
+              <SidebarMenuButton 
+                isActive={pathname === settingsItem.href}
+                tooltip={settingsItem.label}
+              >
+                <settingsItem.icon />
+                <span>{settingsItem.label}</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+        </SidebarMenu>
+        
+        <div className="flex items-center gap-2 p-2 rounded-md hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center">
+          <Avatar className="h-8 w-8">
+            <AvatarImage src="https://placehold.co/40x40.png" alt="User Avatar" data-ai-hint="person avatar" />
+            <AvatarFallback>
+              <UserCircle2 />
+            </AvatarFallback>
+          </Avatar>
+          <div className="flex-col group-data-[collapsible=icon]:hidden">
+            <p className="text-sm font-medium text-sidebar-foreground">Maya</p>
+            <p className="text-xs text-sidebar-foreground/70">maya@example.com</p>
+          </div>
+        </div>
+        <Link href="/" passHref legacyBehavior>
+          <Button variant="ghost" className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:justify-center">
+              <LogOut className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0" />
+              <span className="group-data-[collapsible=icon]:hidden">Logout</span>
+          </Button>
+        </Link>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}

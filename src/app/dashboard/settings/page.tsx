@@ -1,0 +1,131 @@
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
+import { Separator } from '@/components/ui/separator';
+import { UserCog, Palette, Languages, Bell, ShieldQuestion, LogOut, Trash2, MessageSquare } from 'lucide-react';
+
+export default function SettingsPage() {
+  return (
+    <div className="space-y-10 max-w-3xl mx-auto animate-fade-in">
+      <header className="space-y-2">
+        <h1 className="font-headline text-4xl font-semibold flex items-center">
+          <UserCog className="mr-3 h-10 w-10 text-primary" />
+          Account Settings
+        </h1>
+        <p className="text-muted-foreground font-body">
+          Manage your preferences, account details, and app settings to personalize your SereneScape experience.
+        </p>
+      </header>
+
+      {/* Profile Settings */}
+      <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle className="font-headline text-xl">Profile</CardTitle>
+          <CardDescription className="font-body">Update your personal information.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <Label htmlFor="name" className="font-body">Name</Label>
+              <Input id="name" defaultValue="Maya" className="font-body" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email" className="font-body">Email</Label>
+              <Input id="email" type="email" defaultValue="maya@example.com" disabled className="font-body" />
+            </div>
+          </div>
+          <Button className="bg-accent text-accent-foreground hover:bg-accent/90">Save Changes</Button>
+        </CardContent>
+      </Card>
+
+      {/* Appearance & Language */}
+      <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle className="font-headline text-xl">Appearance & Language</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="flex items-center justify-between space-x-4 p-4 border rounded-lg">
+            <div className="space-y-1">
+              <Label htmlFor="theme" className="font-body flex items-center"><Palette className="mr-2 h-4 w-4 text-muted-foreground" />App Theme</Label>
+              <p className="text-xs text-muted-foreground font-body">Choose between light or dark mode.</p>
+            </div>
+            {/* Theme Switch - Assuming a mechanism exists to toggle dark class on html element */}
+            <Switch id="theme" aria-label="Toggle theme" />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="language" className="font-body flex items-center"><Languages className="mr-2 h-4 w-4 text-muted-foreground" />Language</Label>
+            <Select defaultValue="en">
+              <SelectTrigger id="language" className="w-full md:w-[200px] font-body">
+                <SelectValue placeholder="Select language" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="en" className="font-body">English</SelectItem>
+                <SelectItem value="es" className="font-body">Español (Placeholder)</SelectItem>
+                <SelectItem value="fr" className="font-body">Français (Placeholder)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Audio & Notifications */}
+       <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle className="font-headline text-xl">Audio & Notifications</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+            <div className="space-y-2">
+                <Label htmlFor="audioQuality" className="font-body flex items-center"><Bell className="mr-2 h-4 w-4 text-muted-foreground" />Audio Quality</Label>
+                <Select defaultValue="high">
+                <SelectTrigger id="audioQuality" className="w-full md:w-[200px] font-body">
+                    <SelectValue placeholder="Select audio quality" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="standard" className="font-body">Standard</SelectItem>
+                    <SelectItem value="high" className="font-body">High</SelectItem>
+                    <SelectItem value="lossless" className="font-body">Lossless (Premium)</SelectItem>
+                </SelectContent>
+                </Select>
+            </div>
+             <div className="flex items-center justify-between space-x-4 p-4 border rounded-lg">
+                <div className="space-y-1">
+                <Label htmlFor="notifications" className="font-body">Enable Notifications</Label>
+                <p className="text-xs text-muted-foreground font-body">Receive reminders for mood check-ins and new content.</p>
+                </div>
+                <Switch id="notifications" defaultChecked aria-label="Toggle notifications" />
+            </div>
+        </CardContent>
+      </Card>
+
+      {/* Support & Data */}
+      <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle className="font-headline text-xl">Support & Data</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+            <Button variant="outline" className="w-full justify-start font-body text-muted-foreground hover:text-accent-foreground">
+                <MessageSquare className="mr-2 h-4 w-4"/> Feedback & Contact Support
+            </Button>
+             <Button variant="outline" className="w-full justify-start font-body text-muted-foreground hover:text-accent-foreground">
+                <ShieldQuestion className="mr-2 h-4 w-4"/> Privacy Policy & Terms
+            </Button>
+            <Separator className="my-4" />
+            <Button variant="destructive" className="w-full justify-start font-body">
+                <Trash2 className="mr-2 h-4 w-4"/> Delete Account & Data
+            </Button>
+            <p className="text-xs text-destructive/80 font-body text-center">This action is irreversible and will permanently delete all your data.</p>
+        </CardContent>
+      </Card>
+
+      <div className="text-center">
+        <Button variant="ghost" className="font-body text-muted-foreground hover:text-primary">
+          <LogOut className="mr-2 h-4 w-4" /> Log Out
+        </Button>
+      </div>
+    </div>
+  );
+}
