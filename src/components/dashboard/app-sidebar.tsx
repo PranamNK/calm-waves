@@ -13,7 +13,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarSeparator,
-} from '@/components/ui/sidebar'; // Assuming this is the shadcn sidebar
+} from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from '../ui/button';
 
@@ -39,7 +39,7 @@ export function AppSidebar() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href} passHref legacyBehavior>
+              <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))}
                   tooltip={item.label}
@@ -56,7 +56,7 @@ export function AppSidebar() {
       <SidebarFooter className="p-2 space-y-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href={settingsItem.href} passHref legacyBehavior>
+            <Link href={settingsItem.href}>
               <SidebarMenuButton 
                 isActive={pathname === settingsItem.href}
                 tooltip={settingsItem.label}
@@ -80,7 +80,7 @@ export function AppSidebar() {
             <p className="text-xs text-sidebar-foreground/70">maya@example.com</p>
           </div>
         </div>
-        <Link href="/" passHref legacyBehavior>
+        <Link href="/">
           <Button variant="ghost" className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:justify-center">
               <LogOut className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0" />
               <span className="group-data-[collapsible=icon]:hidden">Logout</span>
