@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from 'next/link';
@@ -70,14 +71,14 @@ export function AppSidebar() {
         
         <div className="flex items-center gap-2 p-2 rounded-md hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center">
           <Avatar className="h-8 w-8">
-            <AvatarImage src="https://placehold.co/40x40.png" alt="User Avatar" data-ai-hint="person avatar" />
+            <AvatarImage src="https://placehold.co/40x40.png" alt="User Avatar" data-ai-hint="avatar user" />
             <AvatarFallback>
               <UserCircle2 />
             </AvatarFallback>
           </Avatar>
           <div className="flex-col group-data-[collapsible=icon]:hidden">
-            <p className="text-sm font-medium text-sidebar-foreground">Maya</p>
-            <p className="text-xs text-sidebar-foreground/70">maya@example.com</p>
+            <p className="text-sm font-medium text-sidebar-foreground">User Name</p>
+            <p className="text-xs text-sidebar-foreground/70">user@example.com</p>
           </div>
         </div>
         <Link href="/">

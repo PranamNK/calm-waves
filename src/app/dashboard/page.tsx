@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -9,7 +10,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8 animate-fade-in">
       <header className="space-y-2">
-        <h1 className="font-headline text-4xl font-semibold">Hi Maya 👋, let’s calm your day</h1>
+        <h1 className="font-headline text-4xl font-semibold">Welcome, let’s calm your day</h1>
         <p className="text-muted-foreground font-body">Here's your personalized space for tranquility and focus.</p>
       </header>
 
@@ -48,8 +49,8 @@ export default function DashboardPage() {
             <Users className="h-6 w-6 text-accent" />
           </CardHeader>
           <CardContent>
-             <p className="text-4xl font-bold text-primary">5 <span className="text-lg font-body text-muted-foreground">days</span></p>
-             <p className="text-xs text-muted-foreground font-body mt-1">Keep up the great work!</p>
+             <p className="text-4xl font-bold text-primary">0 <span className="text-lg font-body text-muted-foreground">days</span></p>
+             <p className="text-xs text-muted-foreground font-body mt-1">Start building your streak today!</p>
           </CardContent>
         </Card>
       </section>

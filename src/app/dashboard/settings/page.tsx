@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,6 +12,31 @@ import { Separator } from '@/components/ui/separator';
 import { UserCog, Palette, Languages, Bell, ShieldQuestion, LogOut, Trash2, MessageSquare } from 'lucide-react';
 
 export default function SettingsPage() {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+      setIsDarkMode(true);
+    } else {
+      document.documentElement.classList.remove('dark');
+      setIsDarkMode(false);
+    }
+  }, []);
+
+  const toggleTheme = (checked: boolean) => {
+    if (checked) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+      setIsDarkMode(true);
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+      setIsDarkMode(false);
+    }
+  };
+
   return (
     <div className="space-y-10 max-w-3xl mx-auto animate-fade-in">
       <header className="space-y-2">
@@ -16,7 +45,7 @@ export default function SettingsPage() {
           Account Settings
         </h1>
         <p className="text-muted-foreground font-body">
-          Manage your preferences, account details, and app settings to personalize your Calm Waves experience.
+          Manage your preferences, account details, and app settings to personalize your CalmWaves experience.
         </p>
       </header>
 
@@ -30,11 +59,11 @@ export default function SettingsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <Label htmlFor="name" className="font-body">Name</Label>
-              <Input id="name" defaultValue="Maya" className="font-body" />
+              <Input id="name" placeholder="Your Name" className="font-body" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email" className="font-body">Email</Label>
-              <Input id="email" type="email" defaultValue="maya@example.com" disabled className="font-body" />
+              <Input id="email" type="email" placeholder="your.email@example.com" disabled className="font-body" />
             </div>
           </div>
           <Button className="bg-accent text-accent-foreground hover:bg-accent/90">Save Changes</Button>
@@ -52,8 +81,12 @@ export default function SettingsPage() {
               <Label htmlFor="theme" className="font-body flex items-center"><Palette className="mr-2 h-4 w-4 text-muted-foreground" />App Theme</Label>
               <p className="text-xs text-muted-foreground font-body">Choose between light or dark mode.</p>
             </div>
-            {/* Theme Switch - Assuming a mechanism exists to toggle dark class on html element */}
-            <Switch id="theme" aria-label="Toggle theme" />
+            <Switch 
+              id="theme" 
+              aria-label="Toggle theme"
+              checked={isDarkMode}
+              onCheckedChange={toggleTheme}
+            />
           </div>
 
           <div className="space-y-2">

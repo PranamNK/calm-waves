@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Music2, Eye, Gamepad2, Save } from 'lucide-react';
+import { Music2, Eye, Gamepad2, Save, Clock } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -14,6 +14,7 @@ const musicGenres = ['Ambient', 'Classical', 'Lofi Beats', 'Nature Sounds', 'Ele
 const preferredInstruments = ['Piano', 'Strings', 'Guitar (Acoustic)', 'Synthesizer Pads', 'Flute', 'None Specific'];
 const moodMusicPreferences = ['Happy/Uplifting', 'Sad/Reflective', 'Calm/Relaxing', 'Focused/Productive'];
 const timeOfDayPreferences = ['Morning', 'Afternoon', 'Evening', 'Late Night', 'Anytime'];
+const sessionDurations = ['5 minutes', '10 minutes', '15 minutes', 'Flexible'];
 
 export default function PreferencesPage() {
   const router = useRouter();
@@ -21,6 +22,7 @@ export default function PreferencesPage() {
   const [selectedInstruments, setSelectedInstruments] = useState<string[]>([]);
   const [moodPreference, setMoodPreference] = useState<string>('');
   const [timePreference, setTimePreference] = useState<string>('');
+  const [preferredSessionDuration, setPreferredSessionDuration] = useState<string>('');
   const [enjoysVisuals, setEnjoysVisuals] = useState<string>('yes'); // yes, no, sometimes
   const [comfortableWithGames, setComfortableWithGames] = useState<string>('yes'); // yes, no, sometimes
   const [distractedByMultitasking, setDistractedByMultitasking] = useState<string>('sometimes'); // yes, no, sometimes
@@ -36,6 +38,7 @@ export default function PreferencesPage() {
       selectedInstruments,
       moodPreference,
       timePreference,
+      preferredSessionDuration,
       enjoysVisuals,
       comfortableWithGames,
       distractedByMultitasking,
@@ -50,7 +53,7 @@ export default function PreferencesPage() {
           <Music2 className="mx-auto h-12 w-12 text-primary mb-3" />
           <CardTitle className="font-headline text-3xl">Your Preferences</CardTitle>
           <CardDescription className="font-body">
-            Help us tailor CalmWaves to your taste in music and visuals.
+            Help us tailor CalmWaves to your taste in music, visuals, and session style.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-8 py-6 px-4 md:px-8 max-h-[70vh] overflow-y-auto">
@@ -107,6 +110,22 @@ export default function PreferencesPage() {
             </div>
           </section>
 
+          {/* Session Style Preferences */}
+          <section className="space-y-4 p-4 rounded-lg border bg-background/50 shadow-sm">
+            <h3 className="font-headline text-xl text-foreground flex items-center"><Clock className="mr-2 h-5 w-5 text-accent"/>Session Style</h3>
+             <div className="space-y-2">
+              <Label className="font-body text-md">How much time would you typically like to dedicate per session?</Label>
+              <RadioGroup onValueChange={setPreferredSessionDuration} value={preferredSessionDuration} className="flex flex-wrap gap-3">
+                {sessionDurations.map(duration => (
+                  <div key={duration} className="flex items-center space-x-2">
+                    <RadioGroupItem value={duration} id={`duration-${duration.replace(' ', '-')}`} />
+                    <Label htmlFor={`duration-${duration.replace(' ', '-')}`} className="font-body font-normal text-sm cursor-pointer">{duration}</Label>
+                  </div>
+                ))}
+              </RadioGroup>
+            </div>
+          </section>
+
           {/* Visual & Game Preferences */}
           <section className="space-y-4 p-4 rounded-lg border bg-background/50 shadow-sm">
             <h3 className="font-headline text-xl text-foreground flex items-center"><Eye className="mr-2 h-5 w-5 text-accent"/>Visuals & <Gamepad2 className="ml-1 mr-2 h-5 w-5 text-accent"/>Games</h3>
@@ -140,8 +159,8 @@ export default function PreferencesPage() {
               <RadioGroup onValueChange={setDistractedByMultitasking} value={distractedByMultitasking} className="flex space-x-4">
                  {['Yes, easily', 'No, not really', 'Sometimes'].map(opt => (
                   <div key={`multitask-${opt}`} className="flex items-center space-x-2">
-                    <RadioGroupItem value={opt.toLowerCase().replace(/ /g, '_')} id={`multitask-${opt.toLowerCase().replace(/ /g, '_')}`} />
-                    <Label htmlFor={`multitask-${opt.toLowerCase().replace(/ /g, '_')}`} className="font-body font-normal cursor-pointer">{opt}</Label>
+                    <RadioGroupItem value={opt.toLowerCase().replace(/ /g, '_').replace(',', '')} id={`multitask-${opt.toLowerCase().replace(/ /g, '_').replace(',', '')}`} />
+                    <Label htmlFor={`multitask-${opt.toLowerCase().replace(/ /g, '_').replace(',', '')}`} className="font-body font-normal cursor-pointer">{opt}</Label>
                   </div>
                 ))}
               </RadioGroup>
@@ -152,7 +171,7 @@ export default function PreferencesPage() {
           <Button 
             onClick={handleSubmit} 
             className="w-full max-w-xs bg-primary text-primary-foreground hover:bg-primary/90 font-body text-lg py-3"
-            disabled={selectedGenres.length === 0 || !moodPreference || !timePreference} // Basic validation
+            disabled={selectedGenres.length === 0 || !moodPreference || !timePreference || !preferredSessionDuration} // Basic validation
           >
             <Save className="mr-2 h-5 w-5" />
             Save Preferences & Continue
