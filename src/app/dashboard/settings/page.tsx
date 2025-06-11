@@ -9,12 +9,18 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
-import { UserCog, Palette, Languages, Bell, ShieldQuestion, LogOut, Trash2, MessageSquare } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { UserCog, Palette, Languages, Bell, ShieldQuestion, LogOut, Trash2, MessageSquare, Camera, UserCircle2, Moon, Sun } from 'lucide-react';
+import { useToast } from "@/hooks/use-toast";
 
 export default function SettingsPage() {
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [userName, setUserName] = useState('User Name'); // Default or fetch from a mock source
+  const [email, setEmail] = useState('user@example.com'); // Default or fetch
+  const { toast } = useToast();
 
   useEffect(() => {
+    // Theme initialization
     const storedTheme = localStorage.getItem('theme');
     if (storedTheme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -23,6 +29,11 @@ export default function SettingsPage() {
       document.documentElement.classList.remove('dark');
       setIsDarkMode(false);
     }
+
+    // Mock fetching user data - in a real app, this would be from auth context or API
+    const storedName = localStorage.getItem('userName');
+    if (storedName) setUserName(storedName);
+    // Email is usually not user-editable from settings directly after signup
   }, []);
 
   const toggleTheme = (checked: boolean) => {
@@ -35,6 +46,26 @@ export default function SettingsPage() {
       localStorage.setItem('theme', 'light');
       setIsDarkMode(false);
     }
+  };
+
+  const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setUserName(event.target.value);
+  };
+
+  const handleSaveChanges = () => {
+    // Simulate saving - in a real app, this would be an API call
+    localStorage.setItem('userName', userName); // Store locally for demo purposes
+    toast({
+      title: "Changes Saved (Locally)",
+      description: "Your name has been updated for this session. Full data persistence will be implemented later.",
+    });
+  };
+  
+  const handleChangePicture = () => {
+    toast({
+      title: "Feature Coming Soon!",
+      description: "Profile picture uploading will be available in a future update.",
+    });
   };
 
   return (
@@ -56,17 +87,30 @@ export default function SettingsPage() {
           <CardDescription className="font-body">Update your personal information.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
+          <div className="flex items-center space-x-4">
+            <Avatar className="h-20 w-20">
+              <AvatarImage src="https://placehold.co/100x100.png" alt="User Avatar" data-ai-hint="avatar person" />
+              <AvatarFallback>
+                <UserCircle2 className="h-10 w-10" />
+              </AvatarFallback>
+            </Avatar>
+            <Button variant="outline" onClick={handleChangePicture}>
+              <Camera className="mr-2 h-4 w-4" />
+              Change Picture
+            </Button>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <Label htmlFor="name" className="font-body">Name</Label>
-              <Input id="name" placeholder="Your Name" className="font-body" />
+              <Input id="name" value={userName} onChange={handleNameChange} placeholder="Your Name" className="font-body" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email" className="font-body">Email</Label>
-              <Input id="email" type="email" placeholder="your.email@example.com" disabled className="font-body" />
+              <Input id="email" type="email" value={email} placeholder="your.email@example.com" disabled className="font-body bg-muted/50" />
+               <p className="text-xs text-muted-foreground font-body">Email address cannot be changed here. It is tied to your login.</p>
             </div>
           </div>
-          <Button className="bg-accent text-accent-foreground hover:bg-accent/90">Save Changes</Button>
+          <Button onClick={handleSaveChanges} className="bg-accent text-accent-foreground hover:bg-accent/90">Save Changes</Button>
         </CardContent>
       </Card>
 

@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Music, Smile, BarChart2, Eye, Settings, LogOut, UserCircle2 } from 'lucide-react';
+import { Home, Music, Smile, BarChart2, Eye, Settings, LogOut, UserCircle2, Sun, Moon, Palette } from 'lucide-react';
 import { AppLogo } from '@/components/app-logo';
 import {
   Sidebar,
@@ -14,9 +14,13 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarSeparator,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from '../ui/button';
+import { useEffect, useState } from 'react'; // Added for theme toggle
+import { Switch } from '../ui/switch'; // Added for theme toggle (alternative presentation)
+import { Label } from '../ui/label'; // Added for theme toggle (alternative presentation)
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: Home },
@@ -30,6 +34,46 @@ const settingsItem = { href: '/dashboard/settings', label: 'Settings', icon: Set
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { state: sidebarState } = useSidebar(); // Get sidebar state for conditional rendering
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+      setIsDarkMode(true);
+    } else {
+      document.documentElement.classList.remove('dark');
+      setIsDarkMode(false);
+    }
+    // Listen for theme changes from other components (e.g., settings page)
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.key === 'theme') {
+        const newTheme = event.newValue;
+        if (newTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+          setIsDarkMode(true);
+        } else {
+          document.documentElement.classList.remove('dark');
+          setIsDarkMode(false);
+        }
+      }
+    };
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
+
+  const toggleTheme = () => {
+    const newIsDarkMode = !isDarkMode;
+    if (newIsDarkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+    setIsDarkMode(newIsDarkMode);
+  };
 
   return (
     <Sidebar collapsible="icon" variant="sidebar" side="left">
@@ -40,7 +84,7 @@ export function AppSidebar() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href}>
+              <Link href={item.href} passHref>
                 <SidebarMenuButton
                   isActive={pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))}
                   tooltip={item.label}
@@ -56,11 +100,22 @@ export function AppSidebar() {
       <SidebarSeparator />
       <SidebarFooter className="p-2 space-y-2">
         <SidebarMenu>
+           <SidebarMenuItem>
+             <SidebarMenuButton 
+                onClick={toggleTheme}
+                tooltip={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                className="w-full"
+              >
+                {isDarkMode ? <Sun /> : <Moon />}
+                <span>{isDarkMode ? "Light Mode" : "Dark Mode"}</span>
+              </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href={settingsItem.href}>
+            <Link href={settingsItem.href} passHref>
               <SidebarMenuButton 
                 isActive={pathname === settingsItem.href}
                 tooltip={settingsItem.label}
+                className="w-full"
               >
                 <settingsItem.icon />
                 <span>{settingsItem.label}</span>
@@ -81,7 +136,7 @@ export function AppSidebar() {
             <p className="text-xs text-sidebar-foreground/70">user@example.com</p>
           </div>
         </div>
-        <Link href="/">
+        <Link href="/" passHref>
           <Button variant="ghost" className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:justify-center">
               <LogOut className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0" />
               <span className="group-data-[collapsible=icon]:hidden">Logout</span>
