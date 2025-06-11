@@ -1,13 +1,16 @@
+
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { AppLogo } from '@/components/app-logo';
-import { Mail, Lock, LogIn, UserPlus } from 'lucide-react';
-import Image from 'next/image';
+import { Mail, Lock, LogIn } from 'lucide-react';
+import { useToast } from "@/hooks/use-toast";
 
 // Placeholder icons for Google and Apple
 const GoogleIcon = () => (
@@ -28,6 +31,29 @@ const AppleIcon = () => (
 
 
 export default function LoginPage() {
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleSignIn = (event: FormEvent) => {
+    event.preventDefault();
+    // In a real app, you'd validate credentials here
+    router.push('/dashboard');
+  };
+
+  const handleSocialLogin = (provider: string) => {
+    toast({
+      title: "Coming Soon!",
+      description: `${provider} sign-in is not yet implemented.`,
+    });
+  };
+
+  const handleComingSoon = (feature: string) => {
+    toast({
+      title: "Coming Soon!",
+      description: `${feature} is not yet implemented.`,
+    });
+  }
+
   return (
     <div className="flex min-h-screen items-center justify-center p-6 bg-gradient-to-br from-background via-primary/5 to-accent/10 animate-fade-in">
       <Card className="w-full max-w-md shadow-2xl bg-card/90 backdrop-blur-sm">
@@ -39,28 +65,30 @@ export default function LoginPage() {
           <CardDescription className="font-body">Sign in to continue your journey to serenity.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <div className="space-y-2">
-            <Label htmlFor="email" className="font-body">Email</Label>
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input id="email" type="email" placeholder="your.email@example.com" className="pl-10 font-body" />
+          <form onSubmit={handleSignIn} className="space-y-6">
+            <div className="space-y-2">
+              <Label htmlFor="email" className="font-body">Email</Label>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input id="email" type="email" placeholder="your.email@example.com" className="pl-10 font-body" required />
+              </div>
             </div>
-          </div>
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="password" className="font-body">Password</Label>
-              <Link href="#" className="text-sm font-body text-accent-foreground hover:underline">
-                Forgot password?
-              </Link>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="password" className="font-body">Password</Label>
+                <Button variant="link" type="button" onClick={() => handleComingSoon('Forgot password')} className="text-sm font-body text-accent hover:underline p-0 h-auto">
+                  Forgot password?
+                </Button>
+              </div>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input id="password" type="password" placeholder="••••••••" className="pl-10 font-body" required />
+              </div>
             </div>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input id="password" type="password" placeholder="••••••••" className="pl-10 font-body" />
-            </div>
-          </div>
-          <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-body">
-            <LogIn className="mr-2 h-4 w-4" /> Sign In
-          </Button>
+            <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-body">
+              <LogIn className="mr-2 h-4 w-4" /> Sign In
+            </Button>
+          </form>
           
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
@@ -72,10 +100,10 @@ export default function LoginPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <Button variant="outline" className="font-body border-border hover:bg-secondary/50">
+            <Button variant="outline" className="font-body border-border hover:bg-secondary/50" onClick={() => handleSocialLogin('Google')}>
               <GoogleIcon /> Google
             </Button>
-            <Button variant="outline" className="font-body border-border hover:bg-secondary/50">
+            <Button variant="outline" className="font-body border-border hover:bg-secondary/50" onClick={() => handleSocialLogin('Apple')}>
               <AppleIcon /> Apple
             </Button>
           </div>
@@ -83,9 +111,9 @@ export default function LoginPage() {
         <CardFooter className="justify-center">
           <p className="text-sm text-muted-foreground font-body">
             Don't have an account?{' '}
-            <Link href="#" className="font-semibold text-accent-foreground hover:underline">
+            <Button variant="link" type="button" onClick={() => handleComingSoon('Sign Up')} className="font-semibold text-accent hover:underline p-0 h-auto">
               Sign Up
-            </Link>
+            </Button>
           </p>
         </CardFooter>
       </Card>
