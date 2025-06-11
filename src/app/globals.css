@@ -4,91 +4,91 @@
 
 @layer base {
   :root {
-    --background: 220 20% 98%; /* Very Light Blue-Gray */
-    --foreground: 220 10% 25%; /* Dark Slate Blue */
+    --background: 240 25% 97%; /* Very Light Lavender-Almost White */
+    --foreground: 240 25% 10%; /* Very Dark Purple/Blue */
 
     --card: 0 0% 100%; /* White */
-    --card-foreground: 220 10% 25%; /* Dark Slate Blue */
+    --card-foreground: 240 25% 10%; /* Very Dark Purple/Blue */
 
     --popover: 0 0% 100%; /* White */
-    --popover-foreground: 220 10% 25%; /* Dark Slate Blue */
+    --popover-foreground: 240 25% 10%; /* Very Dark Purple/Blue */
 
-    --primary: 210 70% 55%; /* Vibrant Blue */
+    --primary: 240 70% 65%; /* Vibrant Indigo (from "Soft Lavender") */
     --primary-foreground: 0 0% 100%; /* White */
 
-    --secondary: 210 60% 92%; /* Light Powder Blue */
-    --secondary-foreground: 210 60% 30%; /* Medium Blue */
+    --secondary: 30 90% 65%; /* Vibrant Orange */
+    --secondary-foreground: 30 90% 10%; /* Dark Brown */
 
-    --muted: 220 15% 94%; /* Light Gray */
-    --muted-foreground: 220 10% 45%; /* Medium Gray */
+    --muted: 240 20% 92%; /* Light Lavender Gray */
+    --muted-foreground: 240 15% 45%; /* Medium Gray */
 
-    --accent: 35 90% 60%; /* Bright Orange/Amber */
-    --accent-foreground: 35 90% 15%; /* Dark Brown for contrast on Accent */
+    --accent: 205 85% 60%; /* Bright Sky Blue (from "Pale Muted Blue") */
+    --accent-foreground: 0 0% 100%; /* White */
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 80% 60%; /* Vibrant Red */
+    --destructive-foreground: 0 0% 100%; /* White */
 
-    --border: 220 15% 88%; /* Light Gray Border */
-    --input: 220 15% 88%; /* Light Gray Input */
-    --ring: 210 70% 55%; /* Vibrant Blue Ring */
+    --border: 240 20% 88%; /* Light Lavender Gray Border */
+    --input: 240 20% 88%; /* Light Lavender Gray Input */
+    --ring: 205 85% 60%; /* Bright Sky Blue Ring */
 
     --radius: 0.5rem;
 
     /* Sidebar specific colors */
-    --sidebar-background: 220 40% 20%; /* Dark Blue */
-    --sidebar-foreground: 220 20% 90%; /* Light Grayish Blue */
-    --sidebar-primary: 35 90% 60%; /* Bright Orange/Amber */
-    --sidebar-primary-foreground: 35 90% 15%; /* Dark Brown */
-    --sidebar-accent: 220 40% 30%; /* Slightly Lighter Dark Blue for hover */
-    --sidebar-accent-foreground: 220 20% 95%; /* Lighter Grayish Blue */
-    --sidebar-border: 220 40% 15%; /* Darker Blue Border */
-    --sidebar-ring: 35 90% 60%; /* Bright Orange/Amber Ring */
+    --sidebar-background: 240 40% 20%; /* Deep Indigo */
+    --sidebar-foreground: 240 30% 88%; /* Light Lavender Gray */
+    --sidebar-primary: 205 85% 60%; /* App Accent Blue for active/important */
+    --sidebar-primary-foreground: 0 0% 100%; /* White */
+    --sidebar-accent: 240 40% 30%; /* Slightly Lighter Deep Indigo for hover */
+    --sidebar-accent-foreground: 240 30% 95%; /* Very Light Lavender Gray */
+    --sidebar-border: 240 40% 15%; /* Darker Indigo Border */
+    --sidebar-ring: 205 85% 60%; /* App Accent Blue Ring */
     
-    --chart-1: 35 90% 60%;   /* Accent Orange/Amber */
-    --chart-2: 210 70% 55%;  /* Primary Blue */
-    --chart-3: 160 60% 50%;  /* Teal/Green */
-    --chart-4: 270 60% 65%;  /* Purple */
-    --chart-5: 330 70% 70%;  /* Pink */
+    --chart-1: 35 95% 65%;   /* Vibrant Gold/Orange */
+    --chart-2: 330 85% 70%;  /* Vibrant Pink */
+    --chart-3: 150 70% 55%;  /* Vibrant Sea Green */
+    --chart-4: 270 75% 70%;  /* Vibrant Orchid Purple */
+    --chart-5: 0 85% 70%;    /* Vibrant Coral Red */
   }
 
   .dark {
-    --background: 220 20% 10%; /* Very Dark Blue-Gray */
-    --foreground: 220 20% 92%; /* Light Grayish Blue */
+    --background: 240 20% 8%; /* Very Dark Indigo */
+    --foreground: 240 20% 90%; /* Pale Lavender */
 
-    --card: 220 20% 13%; /* Slightly Lighter Dark Blue-Gray */
-    --card-foreground: 220 20% 92%;
+    --card: 240 20% 12%; /* Slightly Lighter Dark Indigo */
+    --card-foreground: 240 20% 90%; /* Pale Lavender */
 
-    --popover: 220 20% 13%;
-    --popover-foreground: 220 20% 92%;
+    --popover: 240 20% 12%; /* Slightly Lighter Dark Indigo */
+    --popover-foreground: 240 20% 90%; /* Pale Lavender */
 
-    --primary: 210 65% 60%; /* Slightly desaturated but still vibrant Blue */
-    --primary-foreground: 0 0% 100%; /* White */
+    --primary: 240 65% 70%; /* Vibrant Indigo (lighter for dark mode) */
+    --primary-foreground: 240 65% 10%; /* Darkest Indigo */
 
-    --secondary: 210 30% 25%; /* Dark Muted Blue */
-    --secondary-foreground: 210 30% 85%; /* Light Muted Blue Text */
+    --secondary: 30 85% 70%; /* Vibrant Orange (lighter for dark mode) */
+    --secondary-foreground: 30 85% 95%; /* Very Pale Orange/Cream */
 
-    --muted: 220 15% 18%; /* Darker Gray */
-    --muted-foreground: 220 15% 60%; /* Lighter Muted Text */
+    --muted: 240 15% 18%; /* Darker Gray */
+    --muted-foreground: 240 15% 60%; /* Lighter Muted Text */
 
-    --accent: 35 80% 65%; /* Desaturated Orange/Amber */
-    --accent-foreground: 35 80% 10%; /* Dark Brown */
+    --accent: 205 80% 65%; /* Bright Sky Blue (lighter for dark mode) */
+    --accent-foreground: 205 80% 10%; /* Darkest Blue */
 
-    --destructive: 0 70% 50%; 
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 75% 65%; 
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 22%; /* Darker Border */
-    --input: 220 15% 22%; /* Darker Input */
-    --ring: 210 65% 60%; /* Vibrant Blue Ring for dark */
+    --border: 240 15% 22%; /* Darker Border */
+    --input: 240 15% 22%; /* Darker Input */
+    --ring: 205 80% 65%; /* Bright Sky Blue Ring for dark */
 
-    /* Dark Sidebar specific colors - using a contrasting light theme for sidebar as in some modern designs */
-    --sidebar-background: 220 10% 97%; /* Very Light Grey (almost white) */
-    --sidebar-foreground: 220 10% 25%; /* Dark Slate Blue text */
-    --sidebar-primary: 35 80% 65%; /* Dark mode Accent Orange */
-    --sidebar-primary-foreground: 35 80% 10%; /* Dark Brown */
-    --sidebar-accent: 220 10% 90%; /* Slightly darker light grey for hover */
-    --sidebar-accent-foreground: 220 10% 20%; /* Darker Slate Blue text */
-    --sidebar-border: 220 10% 85%; /* Medium Light Grey Border */
-    --sidebar-ring: 35 80% 65%; /* Dark mode Accent Orange Ring */
+    /* Dark Sidebar specific colors - using a contrasting light theme for sidebar */
+    --sidebar-background: 240 10% 97%; /* Very Light Grey (almost white) */
+    --sidebar-foreground: 240 10% 25%; /* Dark Slate Blue text */
+    --sidebar-primary: 205 80% 65%; /* Dark mode App Accent Blue */
+    --sidebar-primary-foreground: 205 80% 10%; /* Darkest Blue */
+    --sidebar-accent: 240 10% 90%; /* Slightly darker light grey for hover */
+    --sidebar-accent-foreground: 240 10% 20%; /* Darker Slate Blue text */
+    --sidebar-border: 240 10% 85%; /* Medium Light Grey Border */
+    --sidebar-ring: 205 80% 65%; /* Dark mode App Accent Blue Ring */
   }
 }
 
