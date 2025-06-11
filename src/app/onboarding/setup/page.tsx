@@ -4,20 +4,33 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2, CheckCircle, Settings2 } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 export default function SetupPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = useState(true);
+  const [stressLevel, setStressLevel] = useState<string | null>(null);
 
   useEffect(() => {
+    const level = searchParams.get('stressLevel');
+    if (level) {
+      setStressLevel(level);
+      localStorage.setItem('userStressLevel', level); // Save to localStorage
+    } else {
+      // Fallback if not passed, though it should be
+      const storedLevel = localStorage.getItem('userStressLevel');
+      if (storedLevel) setStressLevel(storedLevel);
+      else setStressLevel('Not Assessed');
+    }
+
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 3000); // Simulate setup time
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [searchParams]);
 
   const handleGoToDashboard = () => {
     router.push('/dashboard');
@@ -41,12 +54,18 @@ export default function SetupPage() {
               : "Your personalized CalmWaves experience is ready. Let's begin your journey to calm."}
           </CardDescription>
         </CardHeader>
-        <CardContent className="py-6">
+        <CardContent className="py-6 space-y-4">
           {isLoading && (
             <div className="flex justify-center items-center space-x-2">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
               <p className="font-body text-muted-foreground">Curating content...</p>
             </div>
+          )}
+          {!isLoading && stressLevel && (
+            <p className="font-body text-muted-foreground">
+              Your assessed stress level: <span className="font-semibold text-primary">{stressLevel}</span>.
+              We've adjusted your experience accordingly.
+            </p>
           )}
         </CardContent>
         <CardFooter className="flex justify-center pt-6">
@@ -62,3 +81,4 @@ export default function SetupPage() {
     </div>
   );
 }
+    

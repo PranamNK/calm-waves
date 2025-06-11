@@ -7,8 +7,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Music2, Eye, Gamepad2, Save, Clock } from 'lucide-react';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 const musicGenres = ['Ambient', 'Classical', 'Lofi Beats', 'Nature Sounds', 'Electronic', 'Instrumental Pop', 'Meditative', 'ASMR Audio'];
 const preferredInstruments = ['Piano', 'Strings', 'Guitar (Acoustic)', 'Synthesizer Pads', 'Flute', 'None Specific'];
@@ -18,22 +18,31 @@ const sessionDurations = ['5 minutes', '10 minutes', '15 minutes', 'Flexible'];
 
 export default function PreferencesPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const [stressLevel, setStressLevel] = useState<string | null>(null);
+
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
   const [selectedInstruments, setSelectedInstruments] = useState<string[]>([]);
   const [moodPreference, setMoodPreference] = useState<string>('');
   const [timePreference, setTimePreference] = useState<string>('');
   const [preferredSessionDuration, setPreferredSessionDuration] = useState<string>('');
-  const [enjoysVisuals, setEnjoysVisuals] = useState<string>('yes'); // yes, no, sometimes
-  const [comfortableWithGames, setComfortableWithGames] = useState<string>('yes'); // yes, no, sometimes
-  const [distractedByMultitasking, setDistractedByMultitasking] = useState<string>('sometimes'); // yes, no, sometimes
+  const [enjoysVisuals, setEnjoysVisuals] = useState<string>('yes'); 
+  const [comfortableWithGames, setComfortableWithGames] = useState<string>('yes'); 
+  const [distractedByMultitasking, setDistractedByMultitasking] = useState<string>('sometimes'); 
+
+  useEffect(() => {
+    const level = searchParams.get('stressLevel');
+    if (level) {
+      setStressLevel(level);
+    }
+  }, [searchParams]);
 
   const handleCheckboxChange = (setter: React.Dispatch<React.SetStateAction<string[]>>, item: string) => {
     setter(prev => prev.includes(item) ? prev.filter(g => g !== item) : [...prev, item]);
   };
 
   const handleSubmit = () => {
-    // In a real app, save these preferences
-    console.log('Preferences:', {
+    const preferences = {
       selectedGenres,
       selectedInstruments,
       moodPreference,
@@ -42,9 +51,24 @@ export default function PreferencesPage() {
       enjoysVisuals,
       comfortableWithGames,
       distractedByMultitasking,
-    });
-    router.push('/onboarding/setup');
+    };
+    console.log('Preferences:', preferences, 'Stress Level:', stressLevel);
+    
+    // Save preferences to localStorage
+    localStorage.setItem('userAudioPreferences', JSON.stringify(selectedGenres));
+    localStorage.setItem('userSessionDuration', preferredSessionDuration);
+    // Potentially save other preferences too
+
+    let nextRoute = '/onboarding/setup';
+    if (stressLevel) {
+      nextRoute += `?stressLevel=${encodeURIComponent(stressLevel)}`;
+    }
+    router.push(nextRoute);
   };
+
+  const isFormValid = () => {
+    return selectedGenres.length > 0 && moodPreference && timePreference && preferredSessionDuration;
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center p-6 bg-gradient-to-br from-background via-primary/10 to-accent/10 animate-fade-in">
@@ -53,7 +77,7 @@ export default function PreferencesPage() {
           <Music2 className="mx-auto h-12 w-12 text-primary mb-3" />
           <CardTitle className="font-headline text-3xl">Your Preferences</CardTitle>
           <CardDescription className="font-body">
-            Help us tailor CalmWaves to your taste in music, visuals, and session style.
+            Help us tailor CalmWaves to your taste. Your stress level from the assessment: <span className="font-semibold text-primary">{stressLevel || "Calculating..."}</span>
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-8 py-6 px-4 md:px-8 max-h-[70vh] overflow-y-auto">
@@ -171,7 +195,7 @@ export default function PreferencesPage() {
           <Button 
             onClick={handleSubmit} 
             className="w-full max-w-xs bg-primary text-primary-foreground hover:bg-primary/90 font-body text-lg py-3"
-            disabled={selectedGenres.length === 0 || !moodPreference || !timePreference || !preferredSessionDuration} // Basic validation
+            disabled={!isFormValid()} 
           >
             <Save className="mr-2 h-5 w-5" />
             Save Preferences & Continue
@@ -181,3 +205,4 @@ export default function PreferencesPage() {
     </div>
   );
 }
+    

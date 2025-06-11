@@ -10,17 +10,16 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { UserCog, Palette, Languages, Bell, ShieldQuestion, LogOut, Trash2, MessageSquare, Camera, UserCircle2, Moon, Sun } from 'lucide-react';
+import { UserCog, Palette, Languages, Bell, ShieldQuestion, LogOut, Trash2, MessageSquare, Camera, UserCircle2 } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 
 export default function SettingsPage() {
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [userName, setUserName] = useState('User Name'); // Default or fetch from a mock source
-  const [email, setEmail] = useState('user@example.com'); // Default or fetch
+  const [userName, setUserName] = useState('User Name');
+  const [email, setEmail] = useState('user@example.com'); // Placeholder
   const { toast } = useToast();
 
   useEffect(() => {
-    // Theme initialization
     const storedTheme = localStorage.getItem('theme');
     if (storedTheme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -30,10 +29,11 @@ export default function SettingsPage() {
       setIsDarkMode(false);
     }
 
-    // Mock fetching user data - in a real app, this would be from auth context or API
     const storedName = localStorage.getItem('userName');
     if (storedName) setUserName(storedName);
-    // Email is usually not user-editable from settings directly after signup
+    
+    // In a real app, email would likely be fetched from an auth context
+    // For now, it remains a placeholder.
   }, []);
 
   const toggleTheme = (checked: boolean) => {
@@ -46,6 +46,8 @@ export default function SettingsPage() {
       localStorage.setItem('theme', 'light');
       setIsDarkMode(false);
     }
+     // Dispatch a storage event so other components (like sidebar) can react
+    window.dispatchEvent(new StorageEvent('storage', { key: 'theme', newValue: checked ? 'dark' : 'light' }));
   };
 
   const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -53,11 +55,12 @@ export default function SettingsPage() {
   };
 
   const handleSaveChanges = () => {
-    // Simulate saving - in a real app, this would be an API call
-    localStorage.setItem('userName', userName); // Store locally for demo purposes
+    localStorage.setItem('userName', userName);
+    // Dispatch a storage event so other components (like sidebar) can react
+    window.dispatchEvent(new StorageEvent('storage', { key: 'userName', newValue: userName }));
     toast({
       title: "Changes Saved (Locally)",
-      description: "Your name has been updated for this session. Full data persistence will be implemented later.",
+      description: "Your name has been updated. You should see this change reflected in the sidebar.",
     });
   };
   
@@ -206,3 +209,4 @@ export default function SettingsPage() {
     </div>
   );
 }
+    

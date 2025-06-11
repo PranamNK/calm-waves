@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, useEffect } from 'react';
 import { generatePlaylist, type PlaylistInput, type PlaylistOutput } from '@/ai/flows/adaptive-soundscapes';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,12 +24,34 @@ const stressLevels = [
 export function PlaylistGenerator() {
   const [formData, setFormData] = useState<PlaylistInput>({
     audioPreferences: [],
-    moodLogs: ['Felt good today, productive morning.'],
-    stressLevel: 'Mildly Stressed',
+    moodLogs: ['Felt good today, productive morning.'], // Default example
+    stressLevel: 'Mildly Stressed', // Default
   });
   const [playlistOutput, setPlaylistOutput] = useState<PlaylistOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Load preferences from localStorage on component mount
+    const storedStressLevel = localStorage.getItem('userStressLevel');
+    const storedAudioPreferences = localStorage.getItem('userAudioPreferences');
+    
+    let initialAudioPrefs: string[] = [];
+    if (storedAudioPreferences) {
+      try {
+        initialAudioPrefs = JSON.parse(storedAudioPreferences);
+      } catch (e) {
+        console.error("Failed to parse stored audio preferences", e);
+      }
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      stressLevel: storedStressLevel || prev.stressLevel,
+      audioPreferences: initialAudioPrefs.length > 0 ? initialAudioPrefs : prev.audioPreferences,
+    }));
+  }, []);
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -76,7 +99,8 @@ export function PlaylistGenerator() {
         <CardHeader>
           <CardTitle className="font-headline text-2xl flex items-center"><Music className="mr-2 h-6 w-6 text-primary" /> Create Your Adaptive Soundscape</CardTitle>
           <CardDescription className="font-body">
-            Tell us a bit about your preferences and current state, and our AI will craft a personalized playlist to help you relax and focus.
+            Your current stress level is set to: <span className="font-semibold text-primary">{formData.stressLevel}</span>. 
+            Adjust preferences and our AI will craft a personalized playlist.
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
@@ -111,7 +135,7 @@ export function PlaylistGenerator() {
             </div>
 
             <div className="space-y-2">
-              <Label className="font-body text-lg">Current Stress Level</Label>
+              <Label className="font-body text-lg">Override Current Stress Level (Optional)</Label>
               <RadioGroup
                 value={formData.stressLevel}
                 onValueChange={handleStressLevelChange}
@@ -119,8 +143,8 @@ export function PlaylistGenerator() {
               >
                 {stressLevels.map((level) => (
                   <div key={level.id} className="flex items-center space-x-2">
-                    <RadioGroupItem value={level.label} id={level.id} />
-                    <Label htmlFor={level.id} className="font-body font-normal">{level.label}</Label>
+                    <RadioGroupItem value={level.label} id={`form-${level.id}`} />
+                    <Label htmlFor={`form-${level.id}`} className="font-body font-normal">{level.label}</Label>
                   </div>
                 ))}
               </RadioGroup>
@@ -179,3 +203,4 @@ export function PlaylistGenerator() {
     </div>
   );
 }
+    

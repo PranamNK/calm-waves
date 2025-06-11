@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Music, Smile, BarChart2, Eye, Settings, LogOut, UserCircle2, Sun, Moon, Palette } from 'lucide-react';
+import { Home, Music, Smile, BarChart2, Eye, Settings, LogOut, UserCircle2, Sun, Moon } from 'lucide-react';
 import { AppLogo } from '@/components/app-logo';
 import {
   Sidebar,
@@ -18,9 +18,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from '../ui/button';
-import { useEffect, useState } from 'react'; // Added for theme toggle
-import { Switch } from '../ui/switch'; // Added for theme toggle (alternative presentation)
-import { Label } from '../ui/label'; // Added for theme toggle (alternative presentation)
+import { useEffect, useState } from 'react';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: Home },
@@ -34,8 +32,10 @@ const settingsItem = { href: '/dashboard/settings', label: 'Settings', icon: Set
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const { state: sidebarState } = useSidebar(); // Get sidebar state for conditional rendering
+  const { state: sidebarState } = useSidebar(); 
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [displayName, setDisplayName] = useState('User Name');
+  const [displayEmail, setDisplayEmail] = useState('user@example.com'); // Assuming email doesn't change often from settings
 
   useEffect(() => {
     const storedTheme = localStorage.getItem('theme');
@@ -46,7 +46,13 @@ export function AppSidebar() {
       document.documentElement.classList.remove('dark');
       setIsDarkMode(false);
     }
-    // Listen for theme changes from other components (e.g., settings page)
+
+    const storedName = localStorage.getItem('userName');
+    if (storedName) {
+      setDisplayName(storedName);
+    }
+    // Add email if it were stored, for now it's static.
+
     const handleStorageChange = (event: StorageEvent) => {
       if (event.key === 'theme') {
         const newTheme = event.newValue;
@@ -57,6 +63,9 @@ export function AppSidebar() {
           document.documentElement.classList.remove('dark');
           setIsDarkMode(false);
         }
+      }
+      if (event.key === 'userName' && event.newValue) {
+        setDisplayName(event.newValue);
       }
     };
     window.addEventListener('storage', handleStorageChange);
@@ -84,7 +93,7 @@ export function AppSidebar() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href} passHref>
+              <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))}
                   tooltip={item.label}
@@ -111,7 +120,7 @@ export function AppSidebar() {
               </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href={settingsItem.href} passHref>
+            <Link href={settingsItem.href}>
               <SidebarMenuButton 
                 isActive={pathname === settingsItem.href}
                 tooltip={settingsItem.label}
@@ -132,8 +141,8 @@ export function AppSidebar() {
             </AvatarFallback>
           </Avatar>
           <div className="flex-col group-data-[collapsible=icon]:hidden">
-            <p className="text-sm font-medium text-sidebar-foreground">User Name</p>
-            <p className="text-xs text-sidebar-foreground/70">user@example.com</p>
+            <p className="text-sm font-medium text-sidebar-foreground">{displayName}</p>
+            <p className="text-xs text-sidebar-foreground/70">{displayEmail}</p>
           </div>
         </div>
         <Link href="/" passHref>
@@ -146,3 +155,4 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
+    

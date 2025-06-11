@@ -10,16 +10,16 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation'; 
 
 const assessmentQuestions = [
-  { id: 'q1', text: 'How would you rate your sleep quality recently?', options: ['Very Poor', 'Poor', 'Fair', 'Good', 'Very Good'] },
-  { id: 'q2', text: 'How often have you felt overwhelmed in the past week?', options: ['Never', 'Rarely', 'Sometimes', 'Often', 'Very Often'] },
-  { id: 'q3', text: 'How would you describe your general energy levels?', options: ['Very Low', 'Low', 'Moderate', 'High', 'Very High'] },
-  { id: 'q4', text: 'How often do you find it difficult to concentrate?', options: ['Never', 'Rarely', 'Sometimes', 'Often', 'Very Often'] },
-  { id: 'q5', text: 'How connected do you feel to others socially?', options: ['Not at all', 'Slightly', 'Moderately', 'Very', 'Extremely'] },
-  { id: 'q6', text: 'How would you rate your current appetite?', options: ['Very Poor', 'Poor', 'Normal', 'Good', 'Excessive'] },
-  { id: 'q7', text: 'How emotionally stable have you felt lately?', options: ['Very Unstable', 'Unstable', 'Neutral', 'Stable', 'Very Stable'] },
-  { id: 'q8', text: 'How often do you engage in activities you enjoy?', options: ['Rarely/Never', 'Sometimes', 'Often', 'Daily'] },
-  { id: 'q9', text: 'How easily are you irritated or angered?', options: ['Very Easily', 'Easily', 'Moderately', 'Rarely', 'Not at all'] },
-  { id: 'q10', text: 'Overall, how satisfied are you with your current life situation?', options: ['Very Dissatisfied', 'Dissatisfied', 'Neutral', 'Satisfied', 'Very Satisfied'] },
+  { id: 'q1', text: 'How would you rate your sleep quality recently?', options: ['Very Poor', 'Poor', 'Fair', 'Good', 'Very Good'], scores: { "Very Poor": 1, "Poor": 2, "Fair": 3, "Good": 4, "Very Good": 5 } },
+  { id: 'q2', text: 'How often have you felt overwhelmed in the past week?', options: ['Never', 'Rarely', 'Sometimes', 'Often', 'Very Often'], scores: { "Never": 5, "Rarely": 4, "Sometimes": 3, "Often": 2, "Very Often": 1 } },
+  { id: 'q3', text: 'How would you describe your general energy levels?', options: ['Very Low', 'Low', 'Moderate', 'High', 'Very High'], scores: { "Very Low": 1, "Low": 2, "Moderate": 3, "High": 4, "Very High": 5 } },
+  { id: 'q4', text: 'How often do you find it difficult to concentrate?', options: ['Never', 'Rarely', 'Sometimes', 'Often', 'Very Often'], scores: { "Never": 5, "Rarely": 4, "Sometimes": 3, "Often": 2, "Very Often": 1 } },
+  { id: 'q5', text: 'How connected do you feel to others socially?', options: ['Not at all', 'Slightly', 'Moderately', 'Very', 'Extremely'], scores: { "Not at all": 1, "Slightly": 2, "Moderately": 3, "Very": 4, "Extremely": 5 } },
+  { id: 'q6', text: 'How would you rate your current appetite?', options: ['Very Poor', 'Poor', 'Normal', 'Good', 'Excessive'], scores: { "Very Poor": 1, "Poor": 2, "Normal": 4, "Good": 5, "Excessive": 1 } },
+  { id: 'q7', text: 'How emotionally stable have you felt lately?', options: ['Very Unstable', 'Unstable', 'Neutral', 'Stable', 'Very Stable'], scores: { "Very Unstable": 1, "Unstable": 2, "Neutral": 3, "Stable": 4, "Very Stable": 5 } },
+  { id: 'q8', text: 'How often do you engage in activities you enjoy?', options: ['Rarely/Never', 'Sometimes', 'Often', 'Daily'], scores: { "Rarely/Never": 1, "Sometimes": 2, "Often": 3, "Daily": 4 } },
+  { id: 'q9', text: 'How easily are you irritated or angered?', options: ['Very Easily', 'Easily', 'Moderately', 'Rarely', 'Not at all'], scores: { "Very Easily": 1, "Easily": 2, "Moderately": 3, "Rarely": 4, "Not at all": 5 } },
+  { id: 'q10', text: 'Overall, how satisfied are you with your current life situation?', options: ['Very Dissatisfied', 'Dissatisfied', 'Neutral', 'Satisfied', 'Very Satisfied'], scores: { "Very Dissatisfied": 1, "Dissatisfied": 2, "Neutral": 3, "Satisfied": 4, "Very Satisfied": 5 } },
 ];
 
 export default function StressAssessmentPage() {
@@ -30,13 +30,27 @@ export default function StressAssessmentPage() {
     setAnswers(prev => ({ ...prev, [questionId]: value }));
   };
 
+  const calculateStressLevel = () => {
+    let totalScore = 0;
+    for (const question of assessmentQuestions) {
+      const answer = answers[question.id];
+      if (answer && question.scores) {
+        totalScore += (question.scores as Record<string, number>)[answer] || 0;
+      }
+    }
+
+    // Score range: Min 10, Max 49 (based on current scoring)
+    if (totalScore <= 19) return 'Severely Stressed';
+    if (totalScore <= 29) return 'Moderately Stressed';
+    if (totalScore <= 39) return 'Mildly Stressed';
+    return 'Healthy';
+  };
+
   const handleSubmit = () => {
-    // In a real app, you would:
-    // 1. Validate that all questions are answered
-    // 2. Send answers to a backend
-    // 3. Calculate stress level
-    console.log('Assessment Answers:', answers);
-    router.push('/onboarding/preferences'); 
+    const stressLevel = calculateStressLevel();
+    console.log('Assessment Answers:', answers, 'Calculated Score & Level:', stressLevel);
+    // Pass stressLevel to the next page via query parameter
+    router.push(`/onboarding/preferences?stressLevel=${encodeURIComponent(stressLevel)}`); 
   };
 
   const allQuestionsAnswered = Object.keys(answers).length === assessmentQuestions.length;
@@ -88,3 +102,4 @@ export default function StressAssessmentPage() {
     </div>
   );
 }
+    
