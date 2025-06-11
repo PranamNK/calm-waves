@@ -73,7 +73,7 @@ export default function WelcomePage() {
 
         <div className="pt-6">
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-md hover:shadow-lg transition-shadow duration-300 px-8 py-6 text-lg">
-            <Link href="/onboarding/assessment">
+            <Link href="/login">
               Continue <ChevronRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>

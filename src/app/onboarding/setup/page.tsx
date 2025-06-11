@@ -1,0 +1,64 @@
+
+'use client';
+
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Loader2, CheckCircle, Settings2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
+export default function SetupPage() {
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 3000); // Simulate setup time
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleGoToDashboard = () => {
+    router.push('/dashboard');
+  };
+
+  return (
+    <div className="flex min-h-screen items-center justify-center p-6 bg-gradient-to-br from-background via-primary/10 to-accent/10 animate-fade-in">
+      <Card className="w-full max-w-md shadow-2xl bg-card/90 backdrop-blur-sm text-center">
+        <CardHeader>
+           {isLoading ? (
+            <Settings2 className="mx-auto h-12 w-12 text-primary mb-3 animate-spin" />
+          ) : (
+            <CheckCircle className="mx-auto h-12 w-12 text-green-500 mb-3" />
+          )}
+          <CardTitle className="font-headline text-3xl">
+            {isLoading ? 'Personalizing Your Experience' : 'Setup Complete!'}
+          </CardTitle>
+          <CardDescription className="font-body">
+            {isLoading 
+              ? "We're tailoring CalmWaves just for you based on your assessment and preferences. This won't take long..." 
+              : "Your personalized CalmWaves experience is ready. Let's begin your journey to calm."}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="py-6">
+          {isLoading && (
+            <div className="flex justify-center items-center space-x-2">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              <p className="font-body text-muted-foreground">Curating content...</p>
+            </div>
+          )}
+        </CardContent>
+        <CardFooter className="flex justify-center pt-6">
+          <Button 
+            onClick={handleGoToDashboard} 
+            className="w-full max-w-xs bg-accent text-accent-foreground hover:bg-accent/90 font-body text-lg py-3"
+            disabled={isLoading}
+          >
+            {isLoading ? 'Please Wait...' : 'Go to Dashboard'}
+          </Button>
+        </CardFooter>
+      </Card>
+    </div>
+  );
+}

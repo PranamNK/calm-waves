@@ -7,15 +7,19 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { CheckSquare, Activity } from 'lucide-react';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation'; // For navigation after submission
+import { useRouter } from 'next/navigation'; 
 
-// Placeholder questions - in a real app, these would be more dynamic
 const assessmentQuestions = [
   { id: 'q1', text: 'How would you rate your sleep quality recently?', options: ['Very Poor', 'Poor', 'Fair', 'Good', 'Very Good'] },
   { id: 'q2', text: 'How often have you felt overwhelmed in the past week?', options: ['Never', 'Rarely', 'Sometimes', 'Often', 'Very Often'] },
   { id: 'q3', text: 'How would you describe your general energy levels?', options: ['Very Low', 'Low', 'Moderate', 'High', 'Very High'] },
   { id: 'q4', text: 'How often do you find it difficult to concentrate?', options: ['Never', 'Rarely', 'Sometimes', 'Often', 'Very Often'] },
   { id: 'q5', text: 'How connected do you feel to others socially?', options: ['Not at all', 'Slightly', 'Moderately', 'Very', 'Extremely'] },
+  { id: 'q6', text: 'How would you rate your current appetite?', options: ['Very Poor', 'Poor', 'Normal', 'Good', 'Excessive'] },
+  { id: 'q7', text: 'How emotionally stable have you felt lately?', options: ['Very Unstable', 'Unstable', 'Neutral', 'Stable', 'Very Stable'] },
+  { id: 'q8', text: 'How often do you engage in activities you enjoy?', options: ['Rarely/Never', 'Sometimes', 'Often', 'Daily'] },
+  { id: 'q9', text: 'How easily are you irritated or angered?', options: ['Very Easily', 'Easily', 'Moderately', 'Rarely', 'Not at all'] },
+  { id: 'q10', text: 'Overall, how satisfied are you with your current life situation?', options: ['Very Dissatisfied', 'Dissatisfied', 'Neutral', 'Satisfied', 'Very Satisfied'] },
 ];
 
 export default function StressAssessmentPage() {
@@ -31,10 +35,7 @@ export default function StressAssessmentPage() {
     // 1. Validate that all questions are answered
     // 2. Send answers to a backend
     // 3. Calculate stress level
-    // 4. Navigate to the next step based on stress level (e.g., music preference)
     console.log('Assessment Answers:', answers);
-    // For now, let's navigate to a placeholder for the music preference step
-    // We will create this page next: /onboarding/preferences
     router.push('/onboarding/preferences'); 
   };
 

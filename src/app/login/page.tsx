@@ -37,7 +37,8 @@ export default function LoginPage() {
   const handleSignIn = (event: FormEvent) => {
     event.preventDefault();
     // In a real app, you'd validate credentials here
-    router.push('/dashboard');
+    // Navigate to permissions page after "login"
+    router.push('/onboarding/permissions');
   };
 
   const handleSocialLogin = (provider: string) => {
@@ -45,6 +46,8 @@ export default function LoginPage() {
       title: "Coming Soon!",
       description: `${provider} sign-in is not yet implemented.`,
     });
+     // For now, let's also push to permissions for testing purposes if needed
+    // router.push('/onboarding/permissions');
   };
 
   const handleComingSoon = (feature: string) => {
