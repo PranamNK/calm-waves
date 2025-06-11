@@ -73,7 +73,7 @@ export default function WelcomePage() {
 
         <div className="pt-6">
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-md hover:shadow-lg transition-shadow duration-300 px-8 py-6 text-lg">
-            <Link href="/login">
+            <Link href="/onboarding/assessment">
               Continue <ChevronRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>
@@ -81,7 +81,7 @@ export default function WelcomePage() {
       </main>
 
       <footer className="absolute bottom-6 text-center text-sm text-foreground/50">
-        © {new Date().getFullYear()} Calm Waves. All rights reserved.
+        © {new Date().getFullYear()} CalmWaves. All rights reserved.
       </footer>
     </div>
   );
