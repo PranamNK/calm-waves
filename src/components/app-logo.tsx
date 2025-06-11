@@ -31,7 +31,7 @@ export function AppLogo({ className, iconClassName, textClassName, showText = tr
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <WavesIcon className={`h-8 w-8 text-primary ${iconClassName}`} />
-      {showText && <span className={`font-headline text-2xl font-bold text-primary ${textClassName}`}>SereneScape</span>}
+      {showText && <span className={`font-headline text-2xl font-bold text-primary ${textClassName}`}>Calm Waves</span>}
     </div>
   );
 }

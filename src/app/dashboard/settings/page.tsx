@@ -16,7 +16,7 @@ export default function SettingsPage() {
           Account Settings
         </h1>
         <p className="text-muted-foreground font-body">
-          Manage your preferences, account details, and app settings to personalize your SereneScape experience.
+          Manage your preferences, account details, and app settings to personalize your Calm Waves experience.
         </p>
       </header>
 

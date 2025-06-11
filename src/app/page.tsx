@@ -19,7 +19,7 @@ export default function WelcomePage() {
         <AppLogo className="mb-4 animate-gentle-bob" iconClassName="h-16 w-16" textClassName="text-5xl" />
         
         <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-foreground/90">
-          SereneScape
+          Calm Waves
         </h1>
         <p className="font-body text-xl md:text-2xl text-foreground/70 max-w-md">
           Heal Your Mind Through Music & Calm Engagement
@@ -48,7 +48,7 @@ export default function WelcomePage() {
       </main>
 
       <footer className="absolute bottom-6 text-center text-sm text-foreground/50">
-        © {new Date().getFullYear()} SereneScape. All rights reserved.
+        © {new Date().getFullYear()} Calm Waves. All rights reserved.
       </footer>
     </div>
   );

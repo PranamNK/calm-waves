@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'SereneScape',
+  title: 'Calm Waves',
   description: 'Heal Your Mind Through Music & Calm Engagement',
 };
 
