@@ -106,11 +106,11 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="/images/hero-glowing-brain-girl.jpg"
-            alt="Young girl thinking with a glowing brain illustration, symbolizing mental clarity and wellness."
+            src="https://picsum.photos/seed/vibrant/600/350"
+            alt="Vibrant abstract image representing mental clarity and wellness."
             layout="fill"
             objectFit="cover"
-            data-ai-hint="glowing brain thinking"
+            data-ai-hint="vibrant abstract"
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
             priority
           />
