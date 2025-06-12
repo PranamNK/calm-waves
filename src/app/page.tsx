@@ -1,12 +1,42 @@
 
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { AppLogo } from '@/components/app-logo';
-import { Globe, ChevronDown, Zap, Brain, HeartHandshake, ChevronRight } from 'lucide-react';
+import { Globe, ChevronDown, Zap, Brain, HeartHandshake, ChevronRight, Sun, Moon } from 'lucide-react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useState, useEffect } from 'react';
 
 export default function WelcomePage() {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+      setIsDarkMode(true);
+    } else {
+      document.documentElement.classList.remove('dark');
+      setIsDarkMode(false);
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const newIsDarkMode = !isDarkMode;
+    if (newIsDarkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+    setIsDarkMode(newIsDarkMode);
+    // Dispatch a storage event so other components can react if needed
+    window.dispatchEvent(new StorageEvent('storage', { key: 'theme', newValue: newIsDarkMode ? 'dark' : 'light' }));
+  };
+
   const benefits = [
     {
       icon: <Zap className="h-6 w-6 text-accent" />,
@@ -27,7 +57,16 @@ export default function WelcomePage() {
 
   return (
     <div className="flex flex-col min-h-screen items-center justify-center p-6 bg-gradient-to-br from-background via-primary/10 to-accent/10 animate-fade-in">
-      <header className="absolute top-6 right-6">
+      <header className="absolute top-6 right-6 flex items-center space-x-2">
+        <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            aria-label={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            className="text-foreground/70 hover:text-foreground"
+        >
+            {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+        </Button>
         <Button variant="ghost" size="sm" className="text-foreground/70 hover:text-foreground">
           <Globe className="mr-2 h-4 w-4" />
           English
