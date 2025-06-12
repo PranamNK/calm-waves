@@ -78,11 +78,11 @@ export default function WelcomePage() {
             </Link>
           </Button>
         </div>
+        
+        <footer className="w-full text-right mt-8 text-sm text-foreground/50 pr-6">
+          © {new Date().getFullYear()} CalmWaves. All rights reserved.
+        </footer>
       </main>
-
-      <footer className="absolute bottom-6 right-6 text-sm text-foreground/50">
-        © {new Date().getFullYear()} CalmWaves. All rights reserved.
-      </footer>
     </div>
   );
 }
