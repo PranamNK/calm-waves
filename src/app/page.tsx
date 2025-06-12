@@ -106,11 +106,11 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="https://picsum.photos/seed/nebula/600/350"
-            alt="Vibrant cosmic illustration"
+            src="https://source.unsplash.com/featured/600x350/?cosmic,brain,galaxy"
+            alt="Cosmic brain illustration"
             layout="fill"
             objectFit="cover"
-            data-ai-hint="cosmic nebula vibrant"
+            data-ai-hint="cosmic brain galaxy"
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
             priority
           />
