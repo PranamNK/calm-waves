@@ -5,38 +5,35 @@ import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight, PlayCircle, Volume2, VolumeX } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface VisualItem {
   id: string;
-  type: 'image' | 'video_placeholder'; // 'video_placeholder' might not be used if all use picsum
-  picsumSeed: string; // Seed for picsum.photos
+  type: 'image'; // Simplified type
+  picsumSeed: string;
   alt: string;
-  audioSrc?: string;
   title: string;
   description: string;
-  aiHint: string; // Original hint, can differ from picsumSeed if needed
+  aiHint: string;
 }
 
 const visualContentItems: VisualItem[] = [
   { id: '1', type: 'image', picsumSeed: 'ink', alt: 'Flowing Ink', title: 'Ephemeral Flow', description: 'Watch vibrant inks dance and mingle.', aiHint: 'flowing ink' },
   { id: '2', type: 'image', picsumSeed: 'sand', alt: 'Kinetic Sand', title: 'Sands of Time', description: 'Satisfying patterns in kinetic sand.', aiHint: 'kinetic sand' },
-  { id: '3', type: 'image', picsumSeed: 'forest', alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', audioSrc: '/audio/nature.mp3', aiHint: 'forest nature' },
+  { id: '3', type: 'image', picsumSeed: 'forest', alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', aiHint: 'forest nature' },
   { id: '4', type: 'image', picsumSeed: 'mandala', alt: 'Mandala Animation', title: 'Cosmic Bloom', description: 'Hypnotic unfolding of a sacred geometry.', aiHint: 'mandala animation' },
-  { id: '5', type: 'image', picsumSeed: 'tapping', alt: 'ASMR Tapping', title: 'Gentle Rhythms', description: 'Soothing taps on various surfaces.', audioSrc: '/audio/asmr_tapping.mp3', aiHint: 'asmr tapping' },
+  { id: '5', type: 'image', picsumSeed: 'tapping', alt: 'ASMR Visual', title: 'Gentle Rhythms', description: 'Soothing visuals inspired by ASMR themes.', aiHint: 'asmr tapping' },
 ];
 
 
 export function VisualContentReel() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [audioElement, setAudioElement] = useState<HTMLAudioElement | null>(null);
 
   const currentItem = visualContentItems[currentIndex];
-  // Image dimensions for the reel items
-  const imageWidth = 600;
-  const imageHeight = 800; // Corresponds to aspect-[3/4]
+  // Dimensions for picsum.photos service
+  const imageServiceWidth = 600;
+  const imageServiceHeight = 800;
 
   const goToPrevious = useCallback(() => {
     setCurrentIndex((prevIndex) =>
@@ -51,36 +48,6 @@ export function VisualContentReel() {
   }, []);
 
   useEffect(() => {
-    if (audioElement) {
-      audioElement.pause();
-      audioElement.currentTime = 0;
-    }
-
-    if (currentItem.audioSrc) {
-      const newAudio = new Audio(currentItem.audioSrc);
-      newAudio.loop = true;
-      setAudioElement(newAudio);
-      if (isPlayingAudio) {
-        newAudio.play().catch(e => console.error("Error playing audio:", e));
-      }
-    } else {
-      setAudioElement(null);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentIndex, currentItem.audioSrc]); 
-
-  const toggleAudio = () => {
-    if (audioElement) {
-      if (isPlayingAudio) {
-        audioElement.pause();
-      } else {
-        audioElement.play().catch(e => console.error("Error playing audio:", e));
-      }
-      setIsPlayingAudio(!isPlayingAudio);
-    }
-  };
-
-  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'ArrowLeft') {
         goToPrevious();
@@ -92,38 +59,25 @@ export function VisualContentReel() {
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      if (audioElement) {
-        audioElement.pause();
-      }
     };
-  }, [goToPrevious, goToNext, audioElement]);
+  }, [goToPrevious, goToNext]);
 
 
   return (
     <Card className="w-full max-w-md mx-auto shadow-xl overflow-hidden">
       <CardContent className="p-0 relative aspect-[3/4]">
-        {(currentItem.type === 'image' || currentItem.type === 'video_placeholder') && (
+        {currentItem.type === 'image' && (
           <Image
             key={currentItem.id}
-            src={`https://picsum.photos/seed/${currentItem.picsumSeed}/${imageWidth}/${imageHeight}`} 
+            src={`https://picsum.photos/seed/${currentItem.picsumSeed}/${imageServiceWidth}/${imageServiceHeight}`}
             alt={currentItem.alt}
             layout="fill"
             objectFit="cover"
             className="transition-opacity duration-500 ease-in-out"
             priority={currentIndex === 0}
-            data-ai-hint={currentItem.aiHint} // Keep original aiHint for future reference
-            width={imageWidth} 
-            height={imageHeight}
+            data-ai-hint={currentItem.aiHint}
           />
         )}
-        
-        {/* This specific video placeholder block might not be needed if picsum is always used */}
-        {/* currentItem.type === 'video_placeholder' && ( 
-          <div className="w-full h-full bg-muted flex flex-col items-center justify-center">
-            <PlayCircle className="w-16 h-16 text-muted-foreground mb-2" />
-            <p className="text-muted-foreground font-body">Video content placeholder</p>
-          </div>
-        )*/}
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
 
@@ -132,17 +86,6 @@ export function VisualContentReel() {
           <p className="font-body text-sm opacity-90 line-clamp-2">{currentItem.description}</p>
         </div>
 
-        {currentItem.audioSrc && (
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleAudio}
-            className="absolute top-4 right-4 text-white bg-black/30 hover:bg-black/50 backdrop-blur-sm"
-            aria-label={isPlayingAudio ? "Mute audio" : "Play audio"}
-          >
-            {isPlayingAudio ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
-          </Button>
-        )}
       </CardContent>
       <div className="flex justify-between items-center p-3 bg-background border-t">
         <Button variant="outline" size="icon" onClick={goToPrevious} aria-label="Previous visual">
