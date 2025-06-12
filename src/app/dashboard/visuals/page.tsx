@@ -1,3 +1,4 @@
+
 import { VisualContentReel } from '@/components/visual-content-reel';
 import { Eye, Sparkles } from 'lucide-react';
 
