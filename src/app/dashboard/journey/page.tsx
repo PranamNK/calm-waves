@@ -1,26 +1,45 @@
 
+'use client';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BarChartBig, CalendarCheck2, BookOpenText } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts";
 
 // Mock data for demonstration
 const moodData = [
-  { date: 'Mon', mood: 4 }, // 1: Sad, 2: Worried, 3: Neutral, 4: Calm, 5: Happy
-  { date: 'Tue', mood: 5 },
-  { date: 'Wed', mood: 3 },
-  { date: 'Thu', mood: 4 },
-  { date: 'Fri', mood: 5 },
-  { date: 'Sat', mood: 2 },
-  { date: 'Sun', mood: 4 },
+  { date: 'Mon', mood: 4, label: 'Calm' },
+  { date: 'Tue', mood: 5, label: 'Happy' },
+  { date: 'Wed', mood: 3, label: 'Neutral' },
+  { date: 'Thu', mood: 4, label: 'Calm' },
+  { date: 'Fri', mood: 5, label: 'Happy' },
+  { date: 'Sat', mood: 2, label: 'Worried' },
+  { date: 'Sun', mood: 4, label: 'Calm' },
 ];
 
 const journalEntries = [
   { date: 'Yesterday', title: 'Grateful Moment', snippet: 'Felt really good after my morning walk. The sun was shining...', moodEmoji: '😊' },
   { date: '3 Days Ago', title: 'A Bit Stressed', snippet: 'Work was overwhelming today, but I managed to do a breathing exercise.', moodEmoji: '😟' },
 ];
+
+const moodLabels: { [key: number]: string } = {
+  1: 'Sad',
+  2: 'Worried',
+  3: 'Neutral',
+  4: 'Calm',
+  5: 'Happy',
+};
+
+const chartConfig = {
+  mood: {
+    label: "Mood Level",
+    color: "hsl(var(--primary))",
+  },
+} satisfies ChartConfig;
 
 export default function MoodJourneyPage() {
   return (
@@ -55,10 +74,51 @@ export default function MoodJourneyPage() {
               <CardDescription className="font-body">Your mood fluctuations over the past 7 days.</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="h-72 w-full bg-muted/50 rounded-lg flex items-center justify-center border p-4 relative">
-                <Image src="https://picsum.photos/seed/line/600/300" alt="Mood chart placeholder" layout="fill" objectFit="cover" data-ai-hint="line chart" className="rounded-md"/>
-              </div>
-               <p className="text-xs text-muted-foreground font-body mt-2 text-center">This is a placeholder for your mood chart. Actual data visualization will appear here.</p>
+              <ChartContainer config={chartConfig} className="h-72 w-full">
+                <LineChart
+                  accessibilityLayer
+                  data={moodData}
+                  margin={{ top: 5, right: 20, left: 0, bottom: 5 }}
+                >
+                  <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                  <XAxis
+                    dataKey="date"
+                    tickLine={false}
+                    axisLine={false}
+                    tickMargin={8}
+                  />
+                  <YAxis
+                    tickLine={false}
+                    axisLine={false}
+                    tickMargin={8}
+                    domain={[1, 5]}
+                    ticks={[1, 2, 3, 4, 5]}
+                    tickFormatter={(value) => moodLabels[value] || String(value)}
+                  />
+                  <ChartTooltip
+                    cursor={false}
+                    content={<ChartTooltipContent
+                      formatter={(value, name, props) => {
+                        return (
+                          <div className="flex flex-col">
+                            <span>{props.payload.date}: {moodLabels[props.payload.mood as number]}</span>
+                          </div>
+                        )
+                      }}
+                      indicator="dot"
+                    />}
+                  />
+                  <Line
+                    dataKey="mood"
+                    type="monotone"
+                    stroke="var(--color-mood)"
+                    strokeWidth={3}
+                    dot={{ r: 5, fill: "var(--color-mood)", strokeWidth: 0 }}
+                    activeDot={{ r: 7, fill: "var(--color-mood)", stroke: "hsl(var(--background))", strokeWidth: 2 }}
+                  />
+                </LineChart>
+              </ChartContainer>
+               <p className="text-xs text-muted-foreground font-body mt-2 text-center">Your weekly mood trend. Higher values indicate more positive moods.</p>
             </CardContent>
           </Card>
         </TabsContent>
@@ -72,7 +132,7 @@ export default function MoodJourneyPage() {
                <div className="h-72 w-full bg-muted/50 rounded-lg flex items-center justify-center border p-4 relative">
                 <Image src="https://picsum.photos/seed/bar/600/300" alt="Mood chart placeholder" layout="fill" objectFit="cover" data-ai-hint="bar chart" className="rounded-md"/>
               </div>
-              <p className="text-xs text-muted-foreground font-body mt-2 text-center">Monthly data visualization will appear here.</p>
+              <p className="text-xs text-muted-foreground font-body mt-2 text-center">Monthly data visualization will appear here. This is a placeholder image.</p>
             </CardContent>
           </Card>
         </TabsContent>
@@ -86,7 +146,7 @@ export default function MoodJourneyPage() {
                <div className="h-72 w-full bg-muted/50 rounded-lg flex items-center justify-center border p-4 relative">
                 <Image src="https://picsum.photos/seed/dashboard/600/300" alt="Mood chart placeholder" layout="fill" objectFit="cover" data-ai-hint="dashboard graph" className="rounded-md"/>
               </div>
-              <p className="text-xs text-muted-foreground font-body mt-2 text-center">Overall mood data visualization will appear here.</p>
+              <p className="text-xs text-muted-foreground font-body mt-2 text-center">Overall mood data visualization will appear here. This is a placeholder image.</p>
             </CardContent>
           </Card>
         </TabsContent>
