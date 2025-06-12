@@ -57,6 +57,8 @@ export default function PreferencesPage() {
     // Save preferences to localStorage
     localStorage.setItem('userAudioPreferences', JSON.stringify(selectedGenres));
     localStorage.setItem('userSessionDuration', preferredSessionDuration);
+    localStorage.setItem('userEnjoysVisuals', enjoysVisuals);
+    localStorage.setItem('userComfortableWithGames', comfortableWithGames);
     // Potentially save other preferences too
 
     let nextRoute = '/onboarding/setup';
@@ -67,7 +69,7 @@ export default function PreferencesPage() {
   };
 
   const isFormValid = () => {
-    return selectedGenres.length > 0 && moodPreference && timePreference && preferredSessionDuration;
+    return selectedGenres.length > 0 && moodPreference && timePreference && preferredSessionDuration && enjoysVisuals && comfortableWithGames && distractedByMultitasking;
   }
 
   return (
@@ -156,7 +158,7 @@ export default function PreferencesPage() {
             
             <div className="space-y-2">
               <Label className="font-body text-md">Do you enjoy satisfying visuals (e.g., ASMR, kinetic sand)?</Label>
-              <RadioGroup onValueChange={setEnjoysVisuals} value={enjoysVisuals} className="flex space-x-4">
+              <RadioGroup onValueChange={setEnjoysVisuals} value={enjoysVisuals} className="flex flex-wrap gap-x-4 gap-y-2">
                 {['Yes', 'No', 'Sometimes'].map(opt => (
                   <div key={`visuals-${opt}`} className="flex items-center space-x-2">
                     <RadioGroupItem value={opt.toLowerCase()} id={`visuals-${opt.toLowerCase()}`} />
@@ -168,7 +170,7 @@ export default function PreferencesPage() {
 
             <div className="space-y-2">
               <Label className="font-body text-md">Are you comfortable playing focus-enhancing games while listening to music?</Label>
-              <RadioGroup onValueChange={setComfortableWithGames} value={comfortableWithGames} className="flex space-x-4">
+              <RadioGroup onValueChange={setComfortableWithGames} value={comfortableWithGames} className="flex flex-wrap gap-x-4 gap-y-2">
                  {['Yes', 'No', 'Sometimes'].map(opt => (
                   <div key={`games-${opt}`} className="flex items-center space-x-2">
                     <RadioGroupItem value={opt.toLowerCase()} id={`games-${opt.toLowerCase()}`} />
@@ -180,7 +182,7 @@ export default function PreferencesPage() {
 
             <div className="space-y-2">
               <Label className="font-body text-md">Do you get distracted with multitasking (e.g., music + visuals + games)?</Label>
-              <RadioGroup onValueChange={setDistractedByMultitasking} value={distractedByMultitasking} className="flex space-x-4">
+              <RadioGroup onValueChange={setDistractedByMultitasking} value={distractedByMultitasking} className="flex flex-wrap gap-x-4 gap-y-2">
                  {['Yes, easily', 'No, not really', 'Sometimes'].map(opt => (
                   <div key={`multitask-${opt}`} className="flex items-center space-x-2">
                     <RadioGroupItem value={opt.toLowerCase().replace(/ /g, '_').replace(',', '')} id={`multitask-${opt.toLowerCase().replace(/ /g, '_').replace(',', '')}`} />

@@ -29,7 +29,7 @@ const getRecommendedSession = (
   };
 
   const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature";
-  const baseDuration = "15 minutes"; // Default if no preference
+  const baseDuration = "15 minutes"; 
 
   if (stressLevel === 'Severely Stressed') {
     const duration = preferredDuration || "20 minutes";
@@ -63,7 +63,7 @@ const getRecommendedSession = (
       duration: duration,
       imageHint: "dynamic light"
     };
-  } else { // Fallback if stressLevel is null or not matched
+  } else { 
      session.duration = preferredDuration || baseDuration;
      session.description = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${session.duration}.`;
   }
@@ -75,6 +75,8 @@ export default function MusicTherapyPage() {
   const [stressLevel, setStressLevel] = useState<string | null>(null);
   const [audioPreferences, setAudioPreferences] = useState<string[]>([]);
   const [preferredDuration, setPreferredDuration] = useState<string | null>(null);
+  const [enjoysVisuals, setEnjoysVisuals] = useState<string | null>(null);
+  const [comfortableWithGames, setComfortableWithGames] = useState<string | null>(null);
   const [recommendedSession, setRecommendedSession] = useState<RecommendedSession | null>(null);
   const { toast } = useToast();
 
@@ -82,13 +84,13 @@ export default function MusicTherapyPage() {
     const storedStressLevel = localStorage.getItem('userStressLevel');
     const storedAudioPreferences = localStorage.getItem('userAudioPreferences');
     const storedSessionDuration = localStorage.getItem('userSessionDuration');
+    const storedEnjoysVisuals = localStorage.getItem('userEnjoysVisuals');
+    const storedComfortableWithGames = localStorage.getItem('userComfortableWithGames');
     
-    if (storedStressLevel) {
-      setStressLevel(storedStressLevel);
-    }
-    if (storedSessionDuration) {
-      setPreferredDuration(storedSessionDuration);
-    }
+    if (storedStressLevel) setStressLevel(storedStressLevel);
+    if (storedSessionDuration) setPreferredDuration(storedSessionDuration);
+    if (storedEnjoysVisuals) setEnjoysVisuals(storedEnjoysVisuals);
+    if (storedComfortableWithGames) setComfortableWithGames(storedComfortableWithGames);
     
     let currentAudioPrefs: string[] = [];
     if (storedAudioPreferences) {
@@ -105,9 +107,24 @@ export default function MusicTherapyPage() {
   }, []);
 
   const handleStartSession = () => {
+    let sessionDescription = `Playing: ${recommendedSession?.title || 'your recommended session'}. Duration: ${recommendedSession?.duration}.`;
+    
+    const includeVisuals = enjoysVisuals === 'yes' || enjoysVisuals === 'sometimes';
+    const includeGames = comfortableWithGames === 'yes' || comfortableWithGames === 'sometimes';
+
+    if (includeVisuals && includeGames) {
+      sessionDescription += " This session will be enhanced with calming visuals and a focus game.";
+    } else if (includeVisuals) {
+      sessionDescription += " This session will include calming visuals.";
+    } else if (includeGames) {
+      sessionDescription += " A focus game will be available during this session.";
+    } else {
+      sessionDescription += " Enjoy this pure audio experience.";
+    }
+    
     toast({
       title: "Starting Session (Placeholder)",
-      description: `Playing: ${recommendedSession?.title || 'your recommended session'}. Duration: ${recommendedSession?.duration}. Actual audio playback would start here.`,
+      description: sessionDescription + " Actual audio, visuals, or game would start here.",
     });
   };
 
@@ -191,4 +208,3 @@ export default function MusicTherapyPage() {
     </div>
   );
 }
-
