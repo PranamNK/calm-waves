@@ -46,7 +46,7 @@ export default function ActiveSessionPage() {
       {sessionImageHint && (
         <div className="absolute inset-0 z-[-1] overflow-hidden">
           <Image
-            src={`https://placehold.co/1200x800.png`} // Placeholder, use a dynamic source if available
+            src={`https://placehold.co/1200x800.png`} 
             alt="Session background"
             layout="fill"
             objectFit="cover"
@@ -105,7 +105,7 @@ export default function ActiveSessionPage() {
           className="font-body text-lg shadow-md"
         >
           <ArrowLeftCircle className="mr-2 h-5 w-5" />
-          End Session & Return
+          End Session &amp; Return
         </Button>
       </footer>
     </div>
