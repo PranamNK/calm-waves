@@ -105,11 +105,11 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="/images/welcome-hero-serene-mind.png"
+            src="https://picsum.photos/seed/waves/600/350"
             alt="Calming abstract imagery"
             layout="fill"
             objectFit="cover"
-            data-ai-hint="serene mind"
+            data-ai-hint="abstract waves"
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
             priority
           />

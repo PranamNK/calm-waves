@@ -71,7 +71,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center space-x-4 p-4 rounded-lg border hover:shadow-sm transition-shadow">
-                <Image src="/images/dashboard/music-focus-flow.png" alt="Playlist art" width={80} height={80} className="rounded-md" data-ai-hint="abstract music" />
+                <Image src="https://picsum.photos/seed/abstract/80/80" alt="Playlist art" width={80} height={80} className="rounded-md" data-ai-hint="abstract music" />
                 <div>
                   <h3 className="font-semibold font-body">Focus Flow</h3>
                   <p className="text-sm text-muted-foreground font-body">Ambient soundscapes for deep concentration.</p>
@@ -113,7 +113,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="h-40 bg-muted rounded-lg flex items-center justify-center relative">
-                 <Image src="/images/dashboard/journey-mood-graph.png" alt="Mood graph placeholder" layout="fill" objectFit="contain" className="rounded-md" data-ai-hint="mood graph"/>
+                 <Image src="https://picsum.photos/seed/mood/400/160" alt="Mood graph placeholder" layout="fill" objectFit="contain" className="rounded-md" data-ai-hint="mood graph"/>
               </div>
               <Button asChild className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90">
                 <Link href="/dashboard/journey">View My Mood Journey</Link>
@@ -130,9 +130,9 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                <Image src="/images/dashboard/visuals-kinetic-sand.png" alt="Visual 1" width={150} height={150} className="rounded-lg object-cover aspect-square" data-ai-hint="kinetic sand" />
-                <Image src="/images/dashboard/visuals-mandala.png" alt="Visual 2" width={150} height={150} className="rounded-lg object-cover aspect-square" data-ai-hint="mandala animation" />
-                <Image src="/images/dashboard/visuals-nature.png" alt="Visual 3" width={150} height={150} className="rounded-lg object-cover aspect-square" data-ai-hint="nature scene" />
+                <Image src="https://picsum.photos/seed/kinetic/150/150" alt="Visual 1" width={150} height={150} className="rounded-lg object-cover aspect-square" data-ai-hint="kinetic sand" />
+                <Image src="https://picsum.photos/seed/mandala/150/150" alt="Visual 2" width={150} height={150} className="rounded-lg object-cover aspect-square" data-ai-hint="mandala animation" />
+                <Image src="https://picsum.photos/seed/nature/150/150" alt="Visual 3" width={150} height={150} className="rounded-lg object-cover aspect-square" data-ai-hint="nature scene" />
               </div>
                <Button asChild className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90">
                 <Link href="/dashboard/visuals">Explore Visual Calm</Link>

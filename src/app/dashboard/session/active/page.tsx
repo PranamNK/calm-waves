@@ -24,8 +24,9 @@ export default function ActiveSessionPage() {
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
   const [sessionDuration, setSessionDuration] = useState<string | null>(null);
   const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null);
-  const [sessionImageHint, setSessionImageHint] = useState<string | null>(null);
-  const [localImageSrc, setLocalImageSrc] = useState<string>("/images/session/default-background.png");
+  const [backgroundImageSrc, setBackgroundImageSrc] = useState<string>('');
+  const [dataAiHint, setDataAiHint] = useState<string>('abstract');
+
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -35,17 +36,13 @@ export default function ActiveSessionPage() {
     setSessionTitle(searchParams.get('title'));
     setSessionDuration(searchParams.get('duration'));
     setSessionEnhancement(searchParams.get('enhancement'));
-    const imageHintParam = searchParams.get('imageHint');
-    const localSrcParam = searchParams.get('localImageSrc');
+    const imageSeedParam = searchParams.get('imageSeed') || 'calm'; // Default seed
+    setDataAiHint(imageSeedParam);
 
-    if (imageHintParam) {
-        setSessionImageHint(imageHintParam);
-    } else {
-        setSessionImageHint("abstract");
-    }
-    if (localSrcParam) {
-        setLocalImageSrc(localSrcParam);
-    }
+    // Fullscreen background image dimensions
+    const bgWidth = 1920;
+    const bgHeight = 1080;
+    setBackgroundImageSrc(`https://picsum.photos/seed/${imageSeedParam}/${bgWidth}/${bgHeight}`);
 
   }, [searchParams]);
 
@@ -64,26 +61,26 @@ export default function ActiveSessionPage() {
                 return 100;
             }
           }
-          return prevProgress + 5;
+          return prevProgress + 5; // Simulating progress
         });
-      }, 1000);
+      }, 1000); // Update progress every second
     } else if (!isPlaying && progress < 100) {
       clearInterval(timer);
     } else if (progress >= 100) {
         if (currentTrackIndex < MOCK_PLAYLIST.length - 1) {
             // Ready for next track
         } else {
-            setIsPlaying(false);
+            setIsPlaying(false); // All tracks finished
         }
     }
     return () => clearInterval(timer);
   }, [isPlaying, progress, currentTrackIndex]);
 
   const handlePlayPause = () => {
-    if (progress >= 100 && currentTrackIndex === MOCK_PLAYLIST.length -1) {
+    if (progress >= 100 && currentTrackIndex === MOCK_PLAYLIST.length -1) { // Playlist ended
         setCurrentTrackIndex(0);
         setProgress(0);
-    } else if (progress >= 100) {
+    } else if (progress >= 100) { // Current track ended, move to next
         handleNextTrack();
     }
     setIsPlaying(!isPlaying);
@@ -92,9 +89,9 @@ export default function ActiveSessionPage() {
   const handleNextTrack = () => {
     setProgress(0);
     setCurrentTrackIndex((prevIndex) => (prevIndex + 1) % MOCK_PLAYLIST.length);
-    if (!isPlaying && progress < 100) {
+    if (!isPlaying && progress < 100) { // If paused and not at end of a track, start playing
         setIsPlaying(true);
-    } else if (progress >= 100) {
+    } else if (progress >= 100) { // If at end of a track, ensure it starts playing next
         setIsPlaying(true);
     }
   };
@@ -116,19 +113,22 @@ export default function ActiveSessionPage() {
 
   return (
     <div className="flex flex-col min-h-screen animate-fade-in">
-      <div className="absolute inset-0 z-[-1] overflow-hidden">
-        <Image
-          src={localImageSrc}
-          alt="Session background"
-          layout="fill"
-          objectFit="cover"
-          data-ai-hint={sessionImageHint || "abstract"} 
-          className="opacity-30 blur-sm"
-          priority
-          key={localImageSrc} 
-        />
-          <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
-      </div>
+      {backgroundImageSrc && (
+        <div className="absolute inset-0 z-[-1] overflow-hidden">
+          <Image
+            src={backgroundImageSrc}
+            alt="Session background"
+            layout="fill"
+            objectFit="cover"
+            data-ai-hint={dataAiHint} 
+            className="opacity-30 blur-sm"
+            priority
+            key={backgroundImageSrc} 
+          />
+            <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
+        </div>
+      )}
+
 
       <div className="flex-grow flex flex-col items-center justify-center p-4 md:p-8 relative z-10">
         <Card className="w-full max-w-2xl shadow-2xl bg-card/90 backdrop-blur-md">

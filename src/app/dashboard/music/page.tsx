@@ -13,8 +13,8 @@ interface RecommendedSession {
   title: string;
   description: string;
   duration: string;
-  imageHint: string;
-  localImageSrc: string;
+  imageHint: string; // This will be used as the seed for picsum
+  picsumImageSrc: string; // This will be the full picsum URL
 }
 
 const getRecommendedSession = (
@@ -22,61 +22,54 @@ const getRecommendedSession = (
   audioPreferences: string[],
   preferredDuration: string | null
 ): RecommendedSession => {
-  let session: RecommendedSession = {
-    title: "General Relaxation Mix",
-    description: `A balanced mix of calming sounds to help you unwind. Duration: ${preferredDuration || "15 minutes"}.`,
-    duration: preferredDuration || "15 minutes",
-    imageHint: "calm",
-    localImageSrc: "/images/music/session-calm.png"
-  };
+  let sessionImageHint = "calm"; // Default seed
+  let sessionTitle = "General Relaxation Mix";
+  let sessionDescription = `A balanced mix of calming sounds to help you unwind. Duration: ${preferredDuration || "15 minutes"}.`;
+  let sessionDuration = preferredDuration || "15 minutes";
 
   const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature";
   const baseDuration = "15 minutes";
 
   if (stressLevel === 'Severely Stressed') {
     const duration = preferredDuration || "20 minutes";
-    session = {
-      title: "Deep Calm Anchor",
-      description: `A ${duration} guided session with ${primaryPreference} sounds, designed to ground you and reduce intense stress. Focus on your breath.`,
-      duration: duration,
-      imageHint: "serene meditation",
-      localImageSrc: "/images/music/session-serene-meditation.png"
-    };
+    sessionTitle = "Deep Calm Anchor";
+    sessionDescription = `A ${duration} guided session with ${primaryPreference} sounds, designed to ground you and reduce intense stress. Focus on your breath.`;
+    sessionDuration = duration;
+    sessionImageHint = "serene";
   } else if (stressLevel === 'Moderately Stressed') {
     const duration = preferredDuration || "15 minutes";
-    session = {
-      title: "Mindful Release",
-      description: `A ${duration} session combining ${primaryPreference} ambiances with gentle melodies to ease tension and promote mindfulness.`,
-      duration: duration,
-      imageHint: "peaceful landscape",
-      localImageSrc: "/images/music/session-peaceful-landscape.png"
-    };
+    sessionTitle = "Mindful Release";
+    sessionDescription = `A ${duration} session combining ${primaryPreference} ambiances with gentle melodies to ease tension and promote mindfulness.`;
+    sessionDuration = duration;
+    sessionImageHint = "peaceful";
   } else if (stressLevel === 'Mildly Stressed') {
     const duration = preferredDuration || "10 minutes";
-    session = {
-      title: "Gentle Unwind",
-      description: `A ${duration} soundscape featuring soothing ${primaryPreference} tones to help you relax and find a moment of peace.`,
-      duration: duration,
-      imageHint: "soft nature",
-      localImageSrc: "/images/music/session-soft-nature.png"
-    };
+    sessionTitle = "Gentle Unwind";
+    sessionDescription = `A ${duration} soundscape featuring soothing ${primaryPreference} tones to help you relax and find a moment of peace.`;
+    sessionDuration = duration;
+    sessionImageHint = "soft";
   } else if (stressLevel === 'Healthy') {
     const duration = preferredDuration || "10 minutes";
-    session = {
-      title: "Focus & Flow Boost",
-      description: `An energizing ${duration} ${primaryPreference} audio experience to enhance focus and uplift your mood.`,
-      duration: duration,
-      imageHint: "abstract light",
-      localImageSrc: "/images/music/session-abstract-light.png"
-    };
+    sessionTitle = "Focus & Flow Boost";
+    sessionDescription = `An energizing ${duration} ${primaryPreference} audio experience to enhance focus and uplift your mood.`;
+    sessionDuration = duration;
+    sessionImageHint = "abstract";
   } else {
-     session.duration = preferredDuration || baseDuration;
-     session.description = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${session.duration}.`;
-     session.imageHint = session.imageHint || "calm abstract";
-     session.localImageSrc = session.localImageSrc || "/images/music/session-calm-abstract.png";
+     sessionDuration = preferredDuration || baseDuration;
+     sessionDescription = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${sessionDuration}.`;
+     sessionImageHint = "calm";
   }
+  // Image dimensions for the card
+  const imageWidth = 400;
+  const imageHeight = 192; // Corresponds to h-48
 
-  return session;
+  return {
+    title: sessionTitle,
+    description: sessionDescription,
+    duration: sessionDuration,
+    imageHint: sessionImageHint,
+    picsumImageSrc: `https://picsum.photos/seed/${sessionImageHint}/${imageWidth}/${imageHeight}`
+  };
 };
 
 export default function MusicTherapyPage() {
@@ -117,8 +110,8 @@ export default function MusicTherapyPage() {
     const queryParams = new URLSearchParams();
     queryParams.append('title', recommendedSession.title);
     queryParams.append('duration', recommendedSession.duration);
-    queryParams.append('imageHint', recommendedSession.imageHint.split(' ')[0]);
-    queryParams.append('localImageSrc', recommendedSession.localImageSrc);
+    // Use the imageHint as the seed for the active session page background
+    queryParams.append('imageSeed', recommendedSession.imageHint); 
     if (sessionEnhancement) {
       queryParams.append('enhancement', sessionEnhancement);
     }
@@ -159,13 +152,13 @@ export default function MusicTherapyPage() {
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
                 <Image
-                  src={recommendedSession.localImageSrc}
+                  src={recommendedSession.picsumImageSrc}
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"
                   data-ai-hint={recommendedSession.imageHint} 
                   className="rounded-lg"
-                  key={recommendedSession.localImageSrc} 
+                  key={recommendedSession.picsumImageSrc} 
                 />
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                    <PlayCircle className="h-16 w-16 text-white/70 hover:text-white transition-colors" />

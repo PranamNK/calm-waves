@@ -10,21 +10,21 @@ import { cn } from '@/lib/utils';
 
 interface VisualItem {
   id: string;
-  type: 'image' | 'video_placeholder';
-  src: string; 
+  type: 'image' | 'video_placeholder'; // 'video_placeholder' might not be used if all use picsum
+  picsumSeed: string; // Seed for picsum.photos
   alt: string;
   audioSrc?: string;
   title: string;
   description: string;
-  aiHint: string; 
+  aiHint: string; // Original hint, can differ from picsumSeed if needed
 }
 
 const visualContentItems: VisualItem[] = [
-  { id: '1', type: 'image', src: `/images/visuals/flowing-ink.png`, alt: 'Flowing Ink', title: 'Ephemeral Flow', description: 'Watch vibrant inks dance and mingle.', aiHint: 'flowing ink' },
-  { id: '2', type: 'image', src: `/images/visuals/kinetic-sand.png`, alt: 'Kinetic Sand', title: 'Sands of Time', description: 'Satisfying patterns in kinetic sand.', aiHint: 'kinetic sand' },
-  { id: '3', type: 'image', src: `/images/visuals/forest-nature.png`, alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', audioSrc: '/audio/nature.mp3', aiHint: 'forest nature' },
-  { id: '4', type: 'image', src: `/images/visuals/mandala-animation.png`, alt: 'Mandala Animation', title: 'Cosmic Bloom', description: 'Hypnotic unfolding of a sacred geometry.', aiHint: 'mandala animation' },
-  { id: '5', type: 'image', src: `/images/visuals/asmr-tapping.png`, alt: 'ASMR Tapping', title: 'Gentle Rhythms', description: 'Soothing taps on various surfaces.', audioSrc: '/audio/asmr_tapping.mp3', aiHint: 'asmr tapping' },
+  { id: '1', type: 'image', picsumSeed: 'ink', alt: 'Flowing Ink', title: 'Ephemeral Flow', description: 'Watch vibrant inks dance and mingle.', aiHint: 'flowing ink' },
+  { id: '2', type: 'image', picsumSeed: 'sand', alt: 'Kinetic Sand', title: 'Sands of Time', description: 'Satisfying patterns in kinetic sand.', aiHint: 'kinetic sand' },
+  { id: '3', type: 'image', picsumSeed: 'forest', alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', audioSrc: '/audio/nature.mp3', aiHint: 'forest nature' },
+  { id: '4', type: 'image', picsumSeed: 'mandala', alt: 'Mandala Animation', title: 'Cosmic Bloom', description: 'Hypnotic unfolding of a sacred geometry.', aiHint: 'mandala animation' },
+  { id: '5', type: 'image', picsumSeed: 'tapping', alt: 'ASMR Tapping', title: 'Gentle Rhythms', description: 'Soothing taps on various surfaces.', audioSrc: '/audio/asmr_tapping.mp3', aiHint: 'asmr tapping' },
 ];
 
 
@@ -34,6 +34,9 @@ export function VisualContentReel() {
   const [audioElement, setAudioElement] = useState<HTMLAudioElement | null>(null);
 
   const currentItem = visualContentItems[currentIndex];
+  // Image dimensions for the reel items
+  const imageWidth = 600;
+  const imageHeight = 800; // Corresponds to aspect-[3/4]
 
   const goToPrevious = useCallback(() => {
     setCurrentIndex((prevIndex) =>
@@ -99,37 +102,28 @@ export function VisualContentReel() {
   return (
     <Card className="w-full max-w-md mx-auto shadow-xl overflow-hidden">
       <CardContent className="p-0 relative aspect-[3/4]">
-        {currentItem.type === 'image' && (
+        {(currentItem.type === 'image' || currentItem.type === 'video_placeholder') && (
           <Image
             key={currentItem.id}
-            src={currentItem.src} 
+            src={`https://picsum.photos/seed/${currentItem.picsumSeed}/${imageWidth}/${imageHeight}`} 
             alt={currentItem.alt}
             layout="fill"
             objectFit="cover"
             className="transition-opacity duration-500 ease-in-out"
             priority={currentIndex === 0}
-            data-ai-hint={currentItem.aiHint}
-            width={600} // Added width for local images
-            height={800} // Added height for local images
+            data-ai-hint={currentItem.aiHint} // Keep original aiHint for future reference
+            width={imageWidth} 
+            height={imageHeight}
           />
         )}
-        {currentItem.type === 'video_placeholder' && ( // This case might not be used if all are local images now
+        
+        {/* This specific video placeholder block might not be needed if picsum is always used */}
+        {/* currentItem.type === 'video_placeholder' && ( 
           <div className="w-full h-full bg-muted flex flex-col items-center justify-center">
             <PlayCircle className="w-16 h-16 text-muted-foreground mb-2" />
             <p className="text-muted-foreground font-body">Video content placeholder</p>
-            <Image // Fallback placeholder if the actual video path is broken
-              key={currentItem.id + '-ph'}
-              src={`/images/visuals/video-placeholder-${currentItem.aiHint.split(' ')[0]}.png`}
-              alt={currentItem.alt}
-              layout="fill"
-              objectFit="cover"
-              className="opacity-30"
-              data-ai-hint={currentItem.aiHint}
-              width={600}
-              height={800}
-            />
           </div>
-        )}
+        )*/}
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
 

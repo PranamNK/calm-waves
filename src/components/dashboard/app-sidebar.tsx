@@ -138,7 +138,7 @@ export function AppSidebar() {
           <Avatar className="h-8 w-8">
             <AvatarImage asChild>
                 <Image
-                    src="/images/sidebar/avatar-user.png"
+                    src="https://picsum.photos/seed/user/40/40"
                     alt="User Avatar"
                     width={40}
                     height={40}
