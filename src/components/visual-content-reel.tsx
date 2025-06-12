@@ -17,16 +17,17 @@ interface VisualItem {
   title: string;
   description: string;
   aiHint: string; 
-  placeholderSize: string; 
+  placeholderSize: string; // e.g. "600x800"
 }
 
 const visualContentItems: VisualItem[] = [
-  { id: '1', type: 'image', src: `https://source.unsplash.com/featured/600x800/?flowing,ink`, alt: 'Flowing Ink', title: 'Ephemeral Flow', description: 'Watch vibrant inks dance and mingle.', aiHint: 'flowing ink', placeholderSize: '600x800' },
-  { id: '2', type: 'image', src: `https://source.unsplash.com/featured/600x800/?kinetic,sand`, alt: 'Kinetic Sand', title: 'Sands of Time', description: 'Satisfying patterns in kinetic sand.', aiHint: 'kinetic sand', placeholderSize: '600x800' },
-  { id: '3', type: 'image', src: `https://source.unsplash.com/featured/600x800/?forest,nature`, alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', audioSrc: '/audio/nature.mp3', aiHint: 'forest nature', placeholderSize: '600x800' },
-  { id: '4', type: 'image', src: `https://source.unsplash.com/featured/600x800/?mandala,animation`, alt: 'Mandala Animation', title: 'Cosmic Bloom', description: 'Hypnotic unfolding of a sacred geometry.', aiHint: 'mandala animation', placeholderSize: '600x800' },
-  { id: '5', type: 'image', src: `https://source.unsplash.com/featured/600x800/?asmr,tapping`, alt: 'ASMR Tapping', title: 'Gentle Rhythms', description: 'Soothing taps on various surfaces.', audioSrc: '/audio/asmr_tapping.mp3', aiHint: 'asmr tapping', placeholderSize: '600x800' },
+  { id: '1', type: 'image', src: `https://picsum.photos/seed/flowing/600/800`, alt: 'Flowing Ink', title: 'Ephemeral Flow', description: 'Watch vibrant inks dance and mingle.', aiHint: 'flowing ink', placeholderSize: '600x800' },
+  { id: '2', type: 'image', src: `https://picsum.photos/seed/kinetic/600/800`, alt: 'Kinetic Sand', title: 'Sands of Time', description: 'Satisfying patterns in kinetic sand.', aiHint: 'kinetic sand', placeholderSize: '600x800' },
+  { id: '3', type: 'image', src: `https://picsum.photos/seed/forest/600/800`, alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', audioSrc: '/audio/nature.mp3', aiHint: 'forest nature', placeholderSize: '600x800' },
+  { id: '4', type: 'image', src: `https://picsum.photos/seed/mandala/600/800`, alt: 'Mandala Animation', title: 'Cosmic Bloom', description: 'Hypnotic unfolding of a sacred geometry.', aiHint: 'mandala animation', placeholderSize: '600x800' },
+  { id: '5', type: 'image', src: `https://picsum.photos/seed/tapping/600/800`, alt: 'ASMR Tapping', title: 'Gentle Rhythms', description: 'Soothing taps on various surfaces.', audioSrc: '/audio/asmr_tapping.mp3', aiHint: 'asmr tapping', placeholderSize: '600x800' },
 ];
+
 
 export function VisualContentReel() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -64,7 +65,7 @@ export function VisualContentReel() {
       setAudioElement(null);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentIndex, currentItem.audioSrc]); // isPlayingAudio removed as per original code
+  }, [currentIndex, currentItem.audioSrc]); 
 
   const toggleAudio = () => {
     if (audioElement) {
@@ -117,7 +118,7 @@ export function VisualContentReel() {
             <p className="text-muted-foreground font-body">Video content placeholder</p>
             <Image
               key={currentItem.id + '-ph'}
-              src={`https://source.unsplash.com/featured/${currentItem.placeholderSize.replace('x','/')}/?${currentItem.aiHint.replace(' ', ',')}`}
+              src={`https://picsum.photos/seed/${currentItem.aiHint.split(' ')[0]}/600/800`}
               alt={currentItem.alt}
               layout="fill"
               objectFit="cover"

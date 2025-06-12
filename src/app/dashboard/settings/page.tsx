@@ -90,7 +90,7 @@ export default function SettingsPage() {
             <Avatar className="h-20 w-20">
               <AvatarImage asChild>
                 <Image
-                    src="https://source.unsplash.com/featured/100x100/?avatar,person"
+                    src="https://picsum.photos/seed/avatar/100/100"
                     alt="User Avatar"
                     width={100}
                     height={100}

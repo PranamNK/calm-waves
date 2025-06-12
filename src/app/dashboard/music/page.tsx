@@ -13,7 +13,7 @@ interface RecommendedSession {
   title: string;
   description: string;
   duration: string;
-  imageHint: string; // Single, very generic keyword
+  imageHint: string; 
 }
 
 const getRecommendedSession = (
@@ -25,7 +25,7 @@ const getRecommendedSession = (
     title: "General Relaxation Mix",
     description: `A balanced mix of calming sounds to help you unwind. Duration: ${preferredDuration || "15 minutes"}.`,
     duration: preferredDuration || "15 minutes",
-    imageHint: "calm" // Generic default
+    imageHint: "calm" 
   };
 
   const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature";
@@ -110,13 +110,15 @@ export default function MusicTherapyPage() {
     const queryParams = new URLSearchParams();
     queryParams.append('title', recommendedSession.title);
     queryParams.append('duration', recommendedSession.duration);
-    queryParams.append('imageHint', recommendedSession.imageHint); // Pass the simplified hint
+    queryParams.append('imageHint', recommendedSession.imageHint); 
     if (sessionEnhancement) {
       queryParams.append('enhancement', sessionEnhancement);
     }
 
     router.push(`/dashboard/session/active?${queryParams.toString()}`);
   };
+  
+  const imageSeed = recommendedSession?.imageHint.split(' ')[0] || 'calm';
 
   return (
     <div className="space-y-10 animate-fade-in">
@@ -151,7 +153,7 @@ export default function MusicTherapyPage() {
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
                 <Image
-                  src={`https://source.unsplash.com/featured/600x300/?${recommendedSession.imageHint}`}
+                  src={`https://picsum.photos/seed/${imageSeed}/600/300`}
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"

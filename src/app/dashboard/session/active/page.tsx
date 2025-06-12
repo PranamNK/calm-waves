@@ -106,7 +106,8 @@ export default function ActiveSessionPage() {
   }
 
   const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
-  const bgImageSrc = `https://source.unsplash.com/featured/1200x800/?${sessionImageHint || 'abstract'}`;
+  const imageSeed = (sessionImageHint || "abstract").split(' ')[0];
+  const bgImageSrc = `https://picsum.photos/seed/${imageSeed}/1200/800`;
 
 
   return (
