@@ -129,7 +129,6 @@ export default function MusicTherapyPage() {
         </p>
       </header>
 
-      {/* Today's Recommended Session */}
       {recommendedSession && (
         <section className="space-y-4">
           <h2 className="font-headline text-2xl flex items-center">
@@ -151,7 +150,7 @@ export default function MusicTherapyPage() {
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
                 <Image
-                  src={`https://placehold.co/600x300.png`}
+                  src={`https://source.unsplash.com/random/600x300/?${recommendedSession.imageHint.split(' ').slice(0,2).join(',')}`}
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"
@@ -170,7 +169,6 @@ export default function MusicTherapyPage() {
         </section>
       )}
 
-      {/* Explore Categories */}
       <section className="space-y-4">
         <h2 className="font-headline text-2xl flex items-center">
             <Search className="mr-2 h-6 w-6 text-accent" />
@@ -189,7 +187,6 @@ export default function MusicTherapyPage() {
         </div>
       </section>
 
-      {/* Create Your Custom Soundscape */}
       <section className="space-y-4">
          <h2 className="font-headline text-2xl flex items-center">
             <Wand2 className="mr-2 h-6 w-6 text-accent" />

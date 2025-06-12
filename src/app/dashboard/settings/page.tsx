@@ -12,12 +12,12 @@ import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { UserCog, Palette, Languages, Bell, ShieldQuestion, LogOut, Trash2, MessageSquare, Camera, UserCircle2 } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
-import Image from 'next/image'; // Import next/image
+import Image from 'next/image'; 
 
 export default function SettingsPage() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [userName, setUserName] = useState('User Name');
-  const [email, setEmail] = useState('user@example.com'); // Placeholder
+  const [email, setEmail] = useState('user@example.com'); 
   const { toast } = useToast();
 
   useEffect(() => {
@@ -33,8 +33,6 @@ export default function SettingsPage() {
     const storedName = localStorage.getItem('userName');
     if (storedName) setUserName(storedName);
     
-    // In a real app, email would likely be fetched from an auth context
-    // For now, it remains a placeholder.
   }, []);
 
   const toggleTheme = (checked: boolean) => {
@@ -47,7 +45,6 @@ export default function SettingsPage() {
       localStorage.setItem('theme', 'light');
       setIsDarkMode(false);
     }
-     // Dispatch a storage event so other components (like sidebar) can react
     window.dispatchEvent(new StorageEvent('storage', { key: 'theme', newValue: checked ? 'dark' : 'light' }));
   };
 
@@ -57,7 +54,6 @@ export default function SettingsPage() {
 
   const handleSaveChanges = () => {
     localStorage.setItem('userName', userName);
-    // Dispatch a storage event so other components (like sidebar) can react
     window.dispatchEvent(new StorageEvent('storage', { key: 'userName', newValue: userName }));
     toast({
       title: "Changes Saved (Locally)",
@@ -84,7 +80,6 @@ export default function SettingsPage() {
         </p>
       </header>
 
-      {/* Profile Settings */}
       <Card className="shadow-lg">
         <CardHeader>
           <CardTitle className="font-headline text-xl">Profile</CardTitle>
@@ -95,11 +90,12 @@ export default function SettingsPage() {
             <Avatar className="h-20 w-20">
               <AvatarImage asChild>
                 <Image 
-                    src="https://placehold.co/100x100.png" 
+                    src="https://source.unsplash.com/random/100x100/?avatar,person" 
                     alt="User Avatar"
                     width={100} 
                     height={100}
                     data-ai-hint="avatar person" 
+                    className="rounded-full"
                 />
               </AvatarImage>
               <AvatarFallback>
@@ -126,7 +122,6 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Appearance & Language */}
       <Card className="shadow-lg">
         <CardHeader>
           <CardTitle className="font-headline text-xl">Appearance & Language</CardTitle>
@@ -161,7 +156,6 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Audio & Notifications */}
        <Card className="shadow-lg">
         <CardHeader>
           <CardTitle className="font-headline text-xl">Audio & Notifications</CardTitle>
@@ -190,7 +184,6 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Support & Data */}
       <Card className="shadow-lg">
         <CardHeader>
           <CardTitle className="font-headline text-xl">Support & Data</CardTitle>

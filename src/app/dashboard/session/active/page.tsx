@@ -36,7 +36,6 @@ export default function ActiveSessionPage() {
     setSessionEnhancement(searchParams.get('enhancement')); 
     const imageHintParam = searchParams.get('imageHint');
     if (imageHintParam) {
-        // Ensure imageHint is max two words, suitable for data-ai-hint
         setSessionImageHint(imageHintParam.split(' ').slice(0, 2).join(' '));
     }
   }, [searchParams]);
@@ -84,9 +83,9 @@ export default function ActiveSessionPage() {
   const handleNextTrack = () => {
     setProgress(0);
     setCurrentTrackIndex((prevIndex) => (prevIndex + 1) % MOCK_PLAYLIST.length);
-    if (!isPlaying && progress < 100) { // If paused and skipping, start playing new track
+    if (!isPlaying && progress < 100) { 
         setIsPlaying(true);
-    } else if (progress >= 100) { // If current track was finished, ensure it starts playing
+    } else if (progress >= 100) { 
         setIsPlaying(true);
     }
   };
@@ -105,18 +104,19 @@ export default function ActiveSessionPage() {
   }
 
   const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
-  const bgImageSrc = `https://placehold.co/1200x800.png`;
+  const bgImageSrc = sessionImageHint ? `https://source.unsplash.com/random/1200x800/?${sessionImageHint.split(' ').slice(0,2).join(',')}` : `https://placehold.co/1200x800.png`;
+
 
   return (
     <div className="flex flex-col min-h-screen animate-fade-in">
-      {sessionImageHint && (
+      {(sessionImageHint || !bgImageSrc.startsWith('https')) && ( // Added check for non-placeholder bgImageSrc
         <div className="absolute inset-0 z-[-1] overflow-hidden">
           <Image
             src={bgImageSrc}
             alt="Session background"
             layout="fill"
             objectFit="cover"
-            data-ai-hint={sessionImageHint} // Use the 1-2 word hint
+            data-ai-hint={sessionImageHint || "abstract background"}
             className="opacity-30 blur-sm"
             priority
           />

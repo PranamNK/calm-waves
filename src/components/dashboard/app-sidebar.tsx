@@ -19,7 +19,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from '../ui/button';
 import { useEffect, useState } from 'react';
-import Image from 'next/image'; // Import next/image
+import Image from 'next/image'; 
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: Home },
@@ -36,7 +36,7 @@ export function AppSidebar() {
   const { state: sidebarState } = useSidebar(); 
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [displayName, setDisplayName] = useState('User Name');
-  const [displayEmail, setDisplayEmail] = useState('user@example.com'); // Assuming email doesn't change often from settings
+  const [displayEmail, setDisplayEmail] = useState('user@example.com'); 
 
   useEffect(() => {
     const storedTheme = localStorage.getItem('theme');
@@ -52,7 +52,6 @@ export function AppSidebar() {
     if (storedName) {
       setDisplayName(storedName);
     }
-    // Add email if it were stored, for now it's static.
 
     const handleStorageChange = (event: StorageEvent) => {
       if (event.key === 'theme') {
@@ -83,7 +82,6 @@ export function AppSidebar() {
       localStorage.setItem('theme', 'light');
     }
     setIsDarkMode(newIsDarkMode);
-     // Dispatch a storage event so other components (like settings page) can react
     window.dispatchEvent(new StorageEvent('storage', { key: 'theme', newValue: newIsDarkMode ? 'dark' : 'light' }));
   };
 
@@ -140,11 +138,12 @@ export function AppSidebar() {
           <Avatar className="h-8 w-8">
             <AvatarImage asChild>
                 <Image 
-                    src="https://placehold.co/40x40.png" 
+                    src="https://source.unsplash.com/random/40x40/?avatar,user" 
                     alt="User Avatar"
                     width={40} 
                     height={40}
                     data-ai-hint="avatar user" 
+                    className="rounded-full"
                 />
             </AvatarImage>
             <AvatarFallback>
