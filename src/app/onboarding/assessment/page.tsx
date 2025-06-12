@@ -3,9 +3,9 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckSquare, Activity } from 'lucide-react';
+import { Activity, CheckSquare } from 'lucide-react';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation'; 
+import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
 const assessmentQuestions = [
@@ -47,9 +47,8 @@ export default function StressAssessmentPage() {
 
   const handleSubmit = () => {
     const stressLevel = calculateStressLevel();
-    console.log('Assessment Answers:', answers, 'Calculated Score & Level:', stressLevel);
     localStorage.setItem('userStressLevel', stressLevel);
-    router.push(`/onboarding/preferences?stressLevel=${encodeURIComponent(stressLevel)}`); 
+    router.push(`/onboarding/preferences?stressLevel=${encodeURIComponent(stressLevel)}`);
   };
 
   const allQuestionsAnswered = Object.keys(answers).length === assessmentQuestions.length;
@@ -61,12 +60,12 @@ export default function StressAssessmentPage() {
           <Activity className="mx-auto h-12 w-12 text-primary mb-3" />
           <CardTitle className="font-headline text-3xl">Stress Level Assessment</CardTitle>
           <CardDescription className="font-body">
-            Answer these questions to help us understand your current well-being. Your responses shape your CalmWaves experience.
+            Select the option that best describes you for each question. Your responses shape your CalmWaves experience.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6 py-6 px-4 md:px-6 max-h-[65vh] overflow-y-auto">
           {assessmentQuestions.map((question, index) => (
-            <div key={question.id} className="p-5 rounded-xl border bg-card shadow-lg transition-shadow hover:shadow-xl">
+            <div key={question.id} className="p-5 rounded-xl border bg-card shadow-md transition-shadow hover:shadow-lg">
               <p className="font-body font-semibold text-lg text-foreground mb-4">
                 {index + 1}. {question.text}
               </p>
@@ -78,9 +77,7 @@ export default function StressAssessmentPage() {
                     onClick={() => handleAnswerChange(question.id, option)}
                     className={cn(
                       "font-body h-auto flex-grow min-w-[120px] py-2.5 px-3 text-sm transition-all duration-150 ease-in-out",
-                      answers[question.id] === option 
-                        ? "ring-2 ring-primary ring-offset-2 ring-offset-background" 
-                        : "hover:bg-accent/10"
+                      answers[question.id] === option && "ring-2 ring-primary ring-offset-2 ring-offset-background"
                     )}
                   >
                     {option}
@@ -94,8 +91,8 @@ export default function StressAssessmentPage() {
           {!allQuestionsAnswered && (
             <p className="text-xs text-muted-foreground font-body">Please answer all questions to proceed.</p>
           )}
-          <Button 
-            onClick={handleSubmit} 
+          <Button
+            onClick={handleSubmit}
             className="w-full max-w-xs bg-primary text-primary-foreground hover:bg-primary/90 font-body text-lg py-3"
             disabled={!allQuestionsAnswered}
           >
