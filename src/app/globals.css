@@ -37,6 +37,9 @@
     --chart-3: 150 70% 55%;
     --chart-4: 270 75% 70%;
     --chart-5: 0 85% 70%;
+
+    --gradient-start: hsl(250, 50%, 95%); /* Light theme gradient start */
+    --gradient-end: hsl(220, 50%, 98%);   /* Light theme gradient end */
   }
 
   .dark {
@@ -67,6 +70,9 @@
     --sidebar-accent-foreground: 258 10% 20%;
     --sidebar-border: 258 10% 85%;
     --sidebar-ring: 220 90% 70%;
+
+    --gradient-start: hsl(270, 80%, 20%); /* Dark theme gradient start */
+    --gradient-end: hsl(258, 36%, 10%);   /* Dark theme gradient end */
   }
 
   * {
@@ -76,10 +82,9 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'DM Sans', 'sans-serif';
-    transition: background-color 150ms ease, color 150ms ease;
+    transition: background-color 150ms ease, color 150ms ease, background-image 150ms ease;
 
-    /* AI-style gradient background */
-    background-image: radial-gradient(circle at top left, hsl(270, 80%, 20%) 0%, hsl(258, 36%, 10%) 100%);
+    background-image: radial-gradient(circle at top left, var(--gradient-start) 0%, var(--gradient-end) 100%);
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-size: cover;

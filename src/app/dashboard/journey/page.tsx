@@ -57,7 +57,7 @@ export default function MoodJourneyPage() {
             <CardContent>
               {/* Placeholder for actual chart */}
               <div className="h-72 w-full bg-muted/50 rounded-lg flex items-center justify-center border p-4">
-                <Image src="https://placehold.co/600x300.png" alt="Mood chart placeholder" width={600} height={300} data-ai-hint="line chart" className="object-contain rounded-md"/>
+                <Image src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.1zoom.me%2Fen%2Fwallpaper%2F580817%2Fz6546.4%2F600x300&psig=AOvVaw09Nix-Hshig0Sy51HUN_ce&ust=1749812341972000&source=images&cd=vfe&opi=89978449&ved=0CBQQjRxqFwoTCIDSkord640DFQAAAAAdAAAAABAE" alt="Mood chart placeholder" width={600} height={300} data-ai-hint="line chart" className="object-contain rounded-md"/>
               </div>
                <p className="text-xs text-muted-foreground font-body mt-2 text-center">This is a placeholder for your mood chart. Actual data visualization will appear here.</p>
             </CardContent>

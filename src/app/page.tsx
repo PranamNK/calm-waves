@@ -119,7 +119,7 @@ export default function WelcomePage() {
           </Button>
         </div>
         
-        <footer className="w-full text-right mt-8 text-sm text-foreground/50 pr-6">
+        <footer className="w-full text-center mt-8 text-sm text-foreground/50 pr-6">
           © {new Date().getFullYear()} CalmWaves. All rights reserved.
         </footer>
       </main>
