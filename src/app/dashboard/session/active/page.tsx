@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Headphones, MonitorPlay, Puzzle, Hourglass, ArrowLeftCircle, Play, Pause, SkipForward, Music2 } from 'lucide-react';
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 
 const MOCK_PLAYLIST = [
   "Gentle Waves of Calm",
@@ -23,8 +23,7 @@ export default function ActiveSessionPage() {
 
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
   const [sessionDuration, setSessionDuration] = useState<string | null>(null);
-  const [includeVisuals, setIncludeVisuals] = useState<boolean>(false);
-  const [includeGames, setIncludeGames] = useState<boolean>(false);
+  const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null); // New state
   const [sessionImageHint, setSessionImageHint] = useState<string | null>(null);
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
@@ -34,8 +33,7 @@ export default function ActiveSessionPage() {
   useEffect(() => {
     setSessionTitle(searchParams.get('title'));
     setSessionDuration(searchParams.get('duration'));
-    setIncludeVisuals(searchParams.get('visuals') === 'true');
-    setIncludeGames(searchParams.get('games') === 'true');
+    setSessionEnhancement(searchParams.get('enhancement')); // Read new param
     setSessionImageHint(searchParams.get('imageHint'));
   }, [searchParams]);
 
@@ -46,23 +44,22 @@ export default function ActiveSessionPage() {
         setProgress((prevProgress) => {
           if (prevProgress >= 100) {
             clearInterval(timer);
-            // Optionally auto-play next or pause
             if (currentTrackIndex < MOCK_PLAYLIST.length - 1) {
                setCurrentTrackIndex(prev => prev + 1);
-               return 0; // Reset progress for new track
+               return 0; 
             } else {
-                setIsPlaying(false); // End of playlist
+                setIsPlaying(false); 
                 return 100;
             }
           }
-          return prevProgress + 5; // Increment progress
+          return prevProgress + 5; 
         });
-      }, 1000); // Update progress every second
+      }, 1000); 
     } else if (!isPlaying && progress < 100) {
       clearInterval(timer);
     } else if (progress >= 100) {
         if (currentTrackIndex < MOCK_PLAYLIST.length - 1) {
-            // Ready for next track, but don't auto-play unless explicitly told
+            // Ready for next track
         } else {
             setIsPlaying(false);
         }
@@ -71,11 +68,11 @@ export default function ActiveSessionPage() {
   }, [isPlaying, progress, currentTrackIndex]);
 
   const handlePlayPause = () => {
-    if (progress >= 100 && currentTrackIndex === MOCK_PLAYLIST.length -1) { // If at end of playlist & trying to play
+    if (progress >= 100 && currentTrackIndex === MOCK_PLAYLIST.length -1) { 
         setCurrentTrackIndex(0);
         setProgress(0);
-    } else if (progress >= 100) { // If at end of a track, but not playlist
-        handleNextTrack(); // This will reset progress
+    } else if (progress >= 100) { 
+        handleNextTrack(); 
     }
     setIsPlaying(!isPlaying);
   };
@@ -83,7 +80,6 @@ export default function ActiveSessionPage() {
   const handleNextTrack = () => {
     setProgress(0);
     setCurrentTrackIndex((prevIndex) => (prevIndex + 1) % MOCK_PLAYLIST.length);
-    // Keep playing if it was playing, otherwise stay paused for next track
   };
 
   const handleEndSession = () => {
@@ -128,7 +124,6 @@ export default function ActiveSessionPage() {
           </CardHeader>
           <CardContent className="space-y-6 text-center">
             
-            {/* Enhanced Music Player Placeholder */}
             <div className="p-6 bg-muted/50 rounded-lg border shadow-inner space-y-4">
               <div className="flex items-center justify-center space-x-2 text-accent">
                 <Music2 className="h-5 w-5" />
@@ -148,19 +143,19 @@ export default function ActiveSessionPage() {
               </p>
             </div>
 
-            {includeVisuals && (
+            {sessionEnhancement === 'visuals' && (
               <div className="p-6 bg-muted/50 rounded-lg border shadow-inner">
                 <MonitorPlay className="mx-auto h-10 w-10 text-accent mb-2" />
                 <p className="font-body text-muted-foreground">Engaging visuals would appear here.</p>
-                <p className="font-body text-xs text-muted-foreground mt-1">(Based on your preference for visuals)</p>
+                <p className="font-body text-xs text-muted-foreground mt-1">(Visuals enhanced session)</p>
               </div>
             )}
 
-            {includeGames && (
+            {sessionEnhancement === 'games' && (
               <div className="p-6 bg-muted/50 rounded-lg border shadow-inner">
                 <Puzzle className="mx-auto h-10 w-10 text-accent mb-2" />
                 <p className="font-body text-muted-foreground">A focus-enhancing game would be here.</p>
-                <p className="font-body text-xs text-muted-foreground mt-1">(Based on your preference for games)</p>
+                <p className="font-body text-xs text-muted-foreground mt-1">(Focus game enhanced session)</p>
               </div>
             )}
           </CardContent>

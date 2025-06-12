@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Music, Search, Wand2, Sparkles, PlayCircle } from 'lucide-react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation'; // Import useRouter
+import { useRouter } from 'next/navigation';
 
 interface RecommendedSession {
   title: string;
@@ -18,7 +18,7 @@ interface RecommendedSession {
 
 const getRecommendedSession = (
   stressLevel: string | null,
-  audioPreferences: string[],
+  audioPreferences: string[], // Kept for potential future use in description, though primary logic is stress & duration
   preferredDuration: string | null
 ): RecommendedSession => {
   let session: RecommendedSession = {
@@ -28,7 +28,7 @@ const getRecommendedSession = (
     imageHint: "calm abstract"
   };
 
-  const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature";
+  const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature"; // Example usage
   const baseDuration = "15 minutes";
 
   if (stressLevel === 'Severely Stressed') {
@@ -72,25 +72,22 @@ const getRecommendedSession = (
 };
 
 export default function MusicTherapyPage() {
-  const router = useRouter(); // Initialize useRouter
+  const router = useRouter();
   const [stressLevel, setStressLevel] = useState<string | null>(null);
   const [audioPreferences, setAudioPreferences] = useState<string[]>([]);
   const [preferredDuration, setPreferredDuration] = useState<string | null>(null);
-  const [enjoysVisuals, setEnjoysVisuals] = useState<string | null>(null);
-  const [comfortableWithGames, setComfortableWithGames] = useState<string | null>(null);
+  const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null); // New state
   const [recommendedSession, setRecommendedSession] = useState<RecommendedSession | null>(null);
 
   useEffect(() => {
     const storedStressLevel = localStorage.getItem('userStressLevel');
     const storedAudioPreferences = localStorage.getItem('userAudioPreferences');
     const storedSessionDuration = localStorage.getItem('userSessionDuration');
-    const storedEnjoysVisuals = localStorage.getItem('userEnjoysVisuals');
-    const storedComfortableWithGames = localStorage.getItem('userComfortableWithGames');
+    const storedSessionEnhancement = localStorage.getItem('userSessionEnhancement'); // Load new preference
 
     if (storedStressLevel) setStressLevel(storedStressLevel);
     if (storedSessionDuration) setPreferredDuration(storedSessionDuration);
-    if (storedEnjoysVisuals) setEnjoysVisuals(storedEnjoysVisuals);
-    if (storedComfortableWithGames) setComfortableWithGames(storedComfortableWithGames);
+    if (storedSessionEnhancement) setSessionEnhancement(storedSessionEnhancement); // Set new preference
 
     let currentAudioPrefs: string[] = [];
     if (storedAudioPreferences) {
@@ -113,12 +110,9 @@ export default function MusicTherapyPage() {
     queryParams.append('title', recommendedSession.title);
     queryParams.append('duration', recommendedSession.duration);
     queryParams.append('imageHint', recommendedSession.imageHint);
-
-    const includeVisuals = enjoysVisuals === 'yes' || enjoysVisuals === 'sometimes';
-    const includeGames = comfortableWithGames === 'yes' || comfortableWithGames === 'sometimes';
-
-    queryParams.append('visuals', String(includeVisuals));
-    queryParams.append('games', String(includeGames));
+    if (sessionEnhancement) {
+      queryParams.append('enhancement', sessionEnhancement);
+    }
 
     router.push(`/dashboard/session/active?${queryParams.toString()}`);
   };
@@ -151,6 +145,9 @@ export default function MusicTherapyPage() {
               <div className="flex items-center justify-between text-sm text-muted-foreground font-body">
                 <span>Based on your assessment: <span className="font-semibold text-primary">{stressLevel || "General"}</span></span>
                 <span>Approx. Duration: {recommendedSession.duration}</span>
+              </div>
+               <div className="flex items-center text-sm text-muted-foreground font-body">
+                <span>Session Type: <span className="font-semibold text-primary">{sessionEnhancement?.replace('_', ' ') || "Audio Only"}</span></span>
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
                 <Image

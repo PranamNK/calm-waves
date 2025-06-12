@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Music2, Eye, Gamepad2, Save, Clock } from 'lucide-react';
+import { Music2, Eye, Gamepad2, Save, Clock, Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -15,6 +15,11 @@ const preferredInstruments = ['Piano', 'Strings', 'Guitar (Acoustic)', 'Synthesi
 const moodMusicPreferences = ['Happy/Uplifting', 'Sad/Reflective', 'Calm/Relaxing', 'Focused/Productive'];
 const timeOfDayPreferences = ['Morning', 'Afternoon', 'Evening', 'Late Night', 'Anytime'];
 const sessionDurations = ['5 minutes', '10 minutes', '15 minutes', 'Flexible'];
+const sessionEnhancementOptions = [
+  { value: 'audio_only', label: 'Audio Only', icon: Music2 },
+  { value: 'visuals', label: 'Audio with Calming Visuals', icon: Eye },
+  { value: 'games', label: 'Audio with Focus Game', icon: Gamepad2 },
+];
 
 export default function PreferencesPage() {
   const router = useRouter();
@@ -26,9 +31,7 @@ export default function PreferencesPage() {
   const [moodPreference, setMoodPreference] = useState<string>('');
   const [timePreference, setTimePreference] = useState<string>('');
   const [preferredSessionDuration, setPreferredSessionDuration] = useState<string>('');
-  const [enjoysVisuals, setEnjoysVisuals] = useState<string>('yes'); 
-  const [comfortableWithGames, setComfortableWithGames] = useState<string>('yes'); 
-  const [distractedByMultitasking, setDistractedByMultitasking] = useState<string>('sometimes'); 
+  const [sessionEnhancement, setSessionEnhancement] = useState<string>('audio_only');
 
   useEffect(() => {
     const level = searchParams.get('stressLevel');
@@ -48,17 +51,13 @@ export default function PreferencesPage() {
       moodPreference,
       timePreference,
       preferredSessionDuration,
-      enjoysVisuals,
-      comfortableWithGames,
-      distractedByMultitasking,
+      sessionEnhancement,
     };
     console.log('Preferences:', preferences, 'Stress Level:', stressLevel);
     
-    // Save preferences to localStorage
     localStorage.setItem('userAudioPreferences', JSON.stringify(selectedGenres));
     localStorage.setItem('userSessionDuration', preferredSessionDuration);
-    localStorage.setItem('userEnjoysVisuals', enjoysVisuals);
-    localStorage.setItem('userComfortableWithGames', comfortableWithGames);
+    localStorage.setItem('userSessionEnhancement', sessionEnhancement);
     // Potentially save other preferences too
 
     let nextRoute = '/onboarding/setup';
@@ -69,7 +68,7 @@ export default function PreferencesPage() {
   };
 
   const isFormValid = () => {
-    return selectedGenres.length > 0 && moodPreference && timePreference && preferredSessionDuration && enjoysVisuals && comfortableWithGames && distractedByMultitasking;
+    return selectedGenres.length > 0 && moodPreference && timePreference && preferredSessionDuration && sessionEnhancement;
   }
 
   return (
@@ -138,7 +137,7 @@ export default function PreferencesPage() {
 
           {/* Session Style Preferences */}
           <section className="space-y-4 p-4 rounded-lg border bg-background/50 shadow-sm">
-            <h3 className="font-headline text-xl text-foreground flex items-center"><Clock className="mr-2 h-5 w-5 text-accent"/>Session Style</h3>
+            <h3 className="font-headline text-xl text-foreground flex items-center"><Clock className="mr-2 h-5 w-5 text-accent"/>Session Duration</h3>
              <div className="space-y-2">
               <Label className="font-body text-md">How much time would you typically like to dedicate per session?</Label>
               <RadioGroup onValueChange={setPreferredSessionDuration} value={preferredSessionDuration} className="flex flex-wrap gap-3">
@@ -152,41 +151,19 @@ export default function PreferencesPage() {
             </div>
           </section>
 
-          {/* Visual & Game Preferences */}
+          {/* Session Enhancement Preferences */}
           <section className="space-y-4 p-4 rounded-lg border bg-background/50 shadow-sm">
-            <h3 className="font-headline text-xl text-foreground flex items-center"><Eye className="mr-2 h-5 w-5 text-accent"/>Visuals & <Gamepad2 className="ml-1 mr-2 h-5 w-5 text-accent"/>Games</h3>
-            
+            <h3 className="font-headline text-xl text-foreground flex items-center"><Sparkles className="mr-2 h-5 w-5 text-accent"/>Session Enhancement</h3>
             <div className="space-y-2">
-              <Label className="font-body text-md">Do you enjoy satisfying visuals (e.g., ASMR, kinetic sand)?</Label>
-              <RadioGroup onValueChange={setEnjoysVisuals} value={enjoysVisuals} className="flex flex-wrap gap-x-4 gap-y-2">
-                {['Yes', 'No', 'Sometimes'].map(opt => (
-                  <div key={`visuals-${opt}`} className="flex items-center space-x-2">
-                    <RadioGroupItem value={opt.toLowerCase()} id={`visuals-${opt.toLowerCase()}`} />
-                    <Label htmlFor={`visuals-${opt.toLowerCase()}`} className="font-body font-normal cursor-pointer">{opt}</Label>
-                  </div>
-                ))}
-              </RadioGroup>
-            </div>
-
-            <div className="space-y-2">
-              <Label className="font-body text-md">Are you comfortable playing focus-enhancing games while listening to music?</Label>
-              <RadioGroup onValueChange={setComfortableWithGames} value={comfortableWithGames} className="flex flex-wrap gap-x-4 gap-y-2">
-                 {['Yes', 'No', 'Sometimes'].map(opt => (
-                  <div key={`games-${opt}`} className="flex items-center space-x-2">
-                    <RadioGroupItem value={opt.toLowerCase()} id={`games-${opt.toLowerCase()}`} />
-                    <Label htmlFor={`games-${opt.toLowerCase()}`} className="font-body font-normal cursor-pointer">{opt}</Label>
-                  </div>
-                ))}
-              </RadioGroup>
-            </div>
-
-            <div className="space-y-2">
-              <Label className="font-body text-md">Do you get distracted with multitasking (e.g., music + visuals + games)?</Label>
-              <RadioGroup onValueChange={setDistractedByMultitasking} value={distractedByMultitasking} className="flex flex-wrap gap-x-4 gap-y-2">
-                 {['Yes, easily', 'No, not really', 'Sometimes'].map(opt => (
-                  <div key={`multitask-${opt}`} className="flex items-center space-x-2">
-                    <RadioGroupItem value={opt.toLowerCase().replace(/ /g, '_').replace(',', '')} id={`multitask-${opt.toLowerCase().replace(/ /g, '_').replace(',', '')}`} />
-                    <Label htmlFor={`multitask-${opt.toLowerCase().replace(/ /g, '_').replace(',', '')}`} className="font-body font-normal cursor-pointer">{opt}</Label>
+              <Label className="font-body text-md">Choose your preferred session type:</Label>
+              <RadioGroup onValueChange={setSessionEnhancement} value={sessionEnhancement} className="space-y-2">
+                 {sessionEnhancementOptions.map(opt => (
+                  <div key={opt.value} className="flex items-center space-x-3 p-2 rounded-md hover:bg-muted transition-colors">
+                    <RadioGroupItem value={opt.value} id={`enhancement-${opt.value}`} />
+                    <opt.icon className="h-5 w-5 text-muted-foreground" />
+                    <Label htmlFor={`enhancement-${opt.value}`} className="font-body font-normal cursor-pointer flex-1">
+                      {opt.label}
+                    </Label>
                   </div>
                 ))}
               </RadioGroup>
