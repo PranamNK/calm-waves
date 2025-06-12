@@ -105,9 +105,7 @@ export default function ActiveSessionPage() {
   }
 
   const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
-  // Use sessionImageHint (already processed to be 1-2 words) for Unsplash URL and data-ai-hint
-  const unsplashKeywords = sessionImageHint ? sessionImageHint.replace(/ /g, ',') : 'abstract,calm';
-  const bgImageSrc = `https://source.unsplash.com/random/1200x800/?${unsplashKeywords}`;
+  const bgImageSrc = `https://placehold.co/1200x800.png`;
 
   return (
     <div className="flex flex-col min-h-screen animate-fade-in">

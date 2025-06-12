@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 interface VisualItem {
   id: string;
   type: 'image' | 'video_placeholder'; // Actual video would require a video player
-  src: string; // This will be the Unsplash URL
+  src: string; // This will be the placeholder URL
   alt: string;
   audioSrc?: string; // Optional audio for the visual
   title: string;
@@ -20,11 +20,11 @@ interface VisualItem {
 }
 
 const visualContentItems: VisualItem[] = [
-  { id: '1', type: 'image', src: 'https://source.unsplash.com/random/600x800/?flowing,ink', alt: 'Flowing Ink', title: 'Ephemeral Flow', description: 'Watch vibrant inks dance and mingle.', aiHint: 'flowing ink' },
-  { id: '2', type: 'image', src: 'https://source.unsplash.com/random/600x800/?kinetic,sand', alt: 'Kinetic Sand', title: 'Sands of Time', description: 'Satisfying patterns in kinetic sand.', aiHint: 'kinetic sand' },
-  { id: '3', type: 'image', src: 'https://source.unsplash.com/random/600x800/?forest,nature', alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', audioSrc: '/audio/nature.mp3', aiHint: 'forest nature' },
-  { id: '4', type: 'image', src: 'https://source.unsplash.com/random/600x800/?mandala,animation', alt: 'Mandala Animation', title: 'Cosmic Bloom', description: 'Hypnotic unfolding of a sacred geometry.', aiHint: 'mandala animation' },
-  { id: '5', type: 'image', src: 'https://source.unsplash.com/random/600x800/?ASMR,tapping', alt: 'ASMR Tapping', title: 'Gentle Rhythms', description: 'Soothing taps on various surfaces.', audioSrc: '/audio/asmr_tapping.mp3', aiHint: 'ASMR tapping' },
+  { id: '1', type: 'image', src: 'https://placehold.co/600x800.png', alt: 'Flowing Ink', title: 'Ephemeral Flow', description: 'Watch vibrant inks dance and mingle.', aiHint: 'flowing ink' },
+  { id: '2', type: 'image', src: 'https://placehold.co/600x800.png', alt: 'Kinetic Sand', title: 'Sands of Time', description: 'Satisfying patterns in kinetic sand.', aiHint: 'kinetic sand' },
+  { id: '3', type: 'image', src: 'https://placehold.co/600x800.png', alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', audioSrc: '/audio/nature.mp3', aiHint: 'forest nature' },
+  { id: '4', type: 'image', src: 'https://placehold.co/600x800.png', alt: 'Mandala Animation', title: 'Cosmic Bloom', description: 'Hypnotic unfolding of a sacred geometry.', aiHint: 'mandala animation' },
+  { id: '5', type: 'image', src: 'https://placehold.co/600x800.png', alt: 'ASMR Tapping', title: 'Gentle Rhythms', description: 'Soothing taps on various surfaces.', audioSrc: '/audio/asmr_tapping.mp3', aiHint: 'ASMR tapping' },
 ];
 
 export function VisualContentReel() {
@@ -101,13 +101,13 @@ export function VisualContentReel() {
         {currentItem.type === 'image' && (
           <Image
             key={currentItem.id} 
-            src={currentItem.src} // Directly use the pre-formatted Unsplash URL
+            src={currentItem.src} 
             alt={currentItem.alt}
             layout="fill"
             objectFit="cover"
             className="transition-opacity duration-500 ease-in-out"
             priority={currentIndex === 0} 
-            data-ai-hint={currentItem.aiHint} // Use the cleaned aiHint
+            data-ai-hint={currentItem.aiHint}
           />
         )}
         {currentItem.type === 'video_placeholder' && (
@@ -116,12 +116,12 @@ export function VisualContentReel() {
             <p className="text-muted-foreground font-body">Video content placeholder</p>
             <Image 
               key={currentItem.id + '-ph'}
-              src={currentItem.src} // Directly use the pre-formatted Unsplash URL
+              src={currentItem.src} 
               alt={currentItem.alt} 
               layout="fill" 
               objectFit="cover" 
               className="opacity-30" 
-              data-ai-hint={currentItem.aiHint} // Use the cleaned aiHint
+              data-ai-hint={currentItem.aiHint}
             />
           </div>
         )}

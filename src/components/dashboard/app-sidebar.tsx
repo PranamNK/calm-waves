@@ -138,10 +138,9 @@ export function AppSidebar() {
         
         <div className="flex items-center gap-2 p-2 rounded-md hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center">
           <Avatar className="h-8 w-8">
-            {/* Using next/image for AvatarImage component if src is external */}
             <AvatarImage asChild>
                 <Image 
-                    src="https://source.unsplash.com/random/40x40/?avatar,user" 
+                    src="https://placehold.co/40x40.png" 
                     alt="User Avatar"
                     width={40} 
                     height={40}

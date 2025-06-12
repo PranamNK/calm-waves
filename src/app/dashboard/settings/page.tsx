@@ -12,6 +12,7 @@ import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { UserCog, Palette, Languages, Bell, ShieldQuestion, LogOut, Trash2, MessageSquare, Camera, UserCircle2 } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
+import Image from 'next/image'; // Import next/image
 
 export default function SettingsPage() {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -92,7 +93,15 @@ export default function SettingsPage() {
         <CardContent className="space-y-6">
           <div className="flex items-center space-x-4">
             <Avatar className="h-20 w-20">
-              <AvatarImage src="https://source.unsplash.com/random/100x100/?avatar,person" alt="User Avatar" data-ai-hint="avatar person" />
+              <AvatarImage asChild>
+                <Image 
+                    src="https://placehold.co/100x100.png" 
+                    alt="User Avatar"
+                    width={100} 
+                    height={100}
+                    data-ai-hint="avatar person" 
+                />
+              </AvatarImage>
               <AvatarFallback>
                 <UserCircle2 className="h-10 w-10" />
               </AvatarFallback>
