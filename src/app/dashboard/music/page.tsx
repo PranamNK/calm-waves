@@ -37,7 +37,7 @@ const getRecommendedSession = (
       title: "Deep Calm Anchor",
       description: `A ${duration} guided session with ${primaryPreference} sounds, designed to ground you and reduce intense stress. Focus on your breath.`,
       duration: duration,
-      imageHint: "serene"
+      imageHint: "serene meditation"
     };
   } else if (stressLevel === 'Moderately Stressed') {
     const duration = preferredDuration || "15 minutes";
@@ -45,7 +45,7 @@ const getRecommendedSession = (
       title: "Mindful Release",
       description: `A ${duration} session combining ${primaryPreference} ambiances with gentle melodies to ease tension and promote mindfulness.`,
       duration: duration,
-      imageHint: "peaceful"
+      imageHint: "peaceful landscape"
     };
   } else if (stressLevel === 'Mildly Stressed') {
     const duration = preferredDuration || "10 minutes";
@@ -53,7 +53,7 @@ const getRecommendedSession = (
       title: "Gentle Unwind",
       description: `A ${duration} soundscape featuring soothing ${primaryPreference} tones to help you relax and find a moment of peace.`,
       duration: duration,
-      imageHint: "nature"
+      imageHint: "soft nature"
     };
   } else if (stressLevel === 'Healthy') {
     const duration = preferredDuration || "10 minutes";
@@ -61,12 +61,12 @@ const getRecommendedSession = (
       title: "Focus & Flow Boost",
       description: `An energizing ${duration} ${primaryPreference} audio experience to enhance focus and uplift your mood.`,
       duration: duration,
-      imageHint: "abstract"
+      imageHint: "abstract light"
     };
   } else {
      session.duration = preferredDuration || baseDuration;
      session.description = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${session.duration}.`;
-     session.imageHint = session.imageHint || "calm";
+     session.imageHint = session.imageHint || "calm abstract";
   }
 
   return session;
@@ -110,7 +110,7 @@ export default function MusicTherapyPage() {
     const queryParams = new URLSearchParams();
     queryParams.append('title', recommendedSession.title);
     queryParams.append('duration', recommendedSession.duration);
-    queryParams.append('imageHint', recommendedSession.imageHint); 
+    queryParams.append('imageHint', recommendedSession.imageHint.split(' ')[0]); 
     if (sessionEnhancement) {
       queryParams.append('enhancement', sessionEnhancement);
     }
@@ -153,7 +153,7 @@ export default function MusicTherapyPage() {
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
                 <Image
-                  src={`https://picsum.photos/seed/${imageSeed}/600/300`}
+                  src={`https://placehold.co/600x300.png`}
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"

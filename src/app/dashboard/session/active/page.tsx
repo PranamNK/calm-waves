@@ -107,7 +107,7 @@ export default function ActiveSessionPage() {
 
   const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
   const imageSeed = (sessionImageHint || "abstract").split(' ')[0];
-  const bgImageSrc = `https://picsum.photos/seed/${imageSeed}/1200/800`;
+  const bgImageSrc = `https://placehold.co/1200x800.png`;
 
 
   return (
