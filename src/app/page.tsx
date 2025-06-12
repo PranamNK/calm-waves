@@ -106,8 +106,8 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="https://source.unsplash.com/featured/600x350/?cosmic,brain,galaxy"
-            alt="Cosmic brain illustration"
+            src="https://placehold.co/600x350.png"
+            alt="Abstract calming image placeholder"
             layout="fill"
             objectFit="cover"
             data-ai-hint="cosmic brain galaxy"
