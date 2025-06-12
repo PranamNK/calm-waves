@@ -7,6 +7,14 @@ import { Loader2, CheckCircle, Settings2 } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+const stressLevelEmojis: Record<string, string> = {
+  'Healthy': '🟢',
+  'Mildly Stressed': '🟡',
+  'Moderately Stressed': '🟠',
+  'Severely Stressed': '🔴',
+  'Not Assessed': '❔', // Fallback emoji
+};
+
 export default function SetupPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -36,6 +44,8 @@ export default function SetupPage() {
     router.push('/dashboard');
   };
 
+  const currentEmoji = stressLevel ? stressLevelEmojis[stressLevel] || '❔' : '❔';
+
   return (
     <div className="flex min-h-screen items-center justify-center p-6 bg-gradient-to-br from-background via-primary/10 to-accent/10 animate-fade-in">
       <Card className="w-full max-w-md shadow-2xl bg-card/90 backdrop-blur-sm text-center">
@@ -62,10 +72,17 @@ export default function SetupPage() {
             </div>
           )}
           {!isLoading && stressLevel && (
-            <p className="font-body text-muted-foreground">
-              Your assessed stress level: <span className="font-semibold text-primary">{stressLevel}</span>.
-              We've adjusted your experience accordingly.
-            </p>
+            <div className="p-4 border rounded-lg bg-background/50 shadow-sm">
+              <p className="font-body text-muted-foreground text-lg">
+                Your assessed stress level:
+              </p>
+              <p className="font-headline text-2xl font-semibold text-primary mt-1">
+                <span className="mr-2">{currentEmoji}</span>{stressLevel}
+              </p>
+              <p className="font-body text-sm text-muted-foreground mt-2">
+                We've adjusted your CalmWaves experience accordingly.
+              </p>
+            </div>
           )}
         </CardContent>
         <CardFooter className="flex justify-center pt-6">
