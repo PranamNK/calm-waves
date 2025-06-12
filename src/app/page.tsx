@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { AppLogo } from '@/components/app-logo';
-import { Globe, ChevronDown, Zap, Brain, HeartHandshake, ChevronRight, Sun, Moon } from 'lucide-react'; // Added Brain
+import { Globe, ChevronDown, Zap, Brain, HeartHandshake, ChevronRight, Sun, Moon } from 'lucide-react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useState, useEffect } from 'react';
@@ -44,7 +44,7 @@ export default function WelcomePage() {
       description: 'Unwind with soothing soundscapes and guided meditations.',
     },
     {
-      icon: <Brain className="h-6 w-6 text-accent" />, // Using Brain icon here as well for consistency if needed
+      icon: <Brain className="h-6 w-6 text-accent" />,
       title: 'Focus',
       description: 'Enhance concentration with curated music and activities.',
     },
@@ -81,7 +81,6 @@ export default function WelcomePage() {
           <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-foreground/90">
             Welcome to CalmWaves
           </h1>
-          {/* Animated Brain Icon */}
           <Brain className="h-10 w-10 text-primary animate-float" /> 
         </div>
         <p className="font-body text-lg md:text-xl text-foreground/70 max-w-xl">
@@ -94,7 +93,7 @@ export default function WelcomePage() {
             alt="Calming abstract imagery"
             layout="fill"
             objectFit="cover"
-            data-ai-hint="calm abstract soft" // Updated hint for a softer theme
+            data-ai-hint="abstract waves" 
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
             priority
           />

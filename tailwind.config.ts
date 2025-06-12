@@ -15,40 +15,40 @@ const config: Config = {
         code: ['monospace'],
       },
       colors: {
-        // Light Theme Colors (matching globals.css :root)
-        background: 'hsl(var(--background))', // hsl(30 60% 98%)
-        foreground: 'hsl(var(--foreground))', // hsl(220 15% 35%)
+        // Colors are now driven by CSS variables in globals.css
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
         card: {
-          DEFAULT: 'hsl(var(--card))', // hsl(30 50% 100%)
-          foreground: 'hsl(var(--card-foreground))', // hsl(220 15% 30%)
+          DEFAULT: 'hsl(var(--card))',
+          foreground: 'hsl(var(--card-foreground))',
         },
         popover: {
-          DEFAULT: 'hsl(var(--popover))', // hsl(30 50% 100%)
-          foreground: 'hsl(var(--popover-foreground))', // hsl(220 15% 30%)
+          DEFAULT: 'hsl(var(--popover))',
+          foreground: 'hsl(var(--popover-foreground))',
         },
         primary: {
-          DEFAULT: 'hsl(var(--primary))', // hsl(200 80% 60%)
-          foreground: 'hsl(var(--primary-foreground))', // hsl(0 0% 100%)
+          DEFAULT: 'hsl(var(--primary))',
+          foreground: 'hsl(var(--primary-foreground))',
         },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))', // hsl(30 90% 88%)
-          foreground: 'hsl(var(--secondary-foreground))', // hsl(30 80% 30%)
+          DEFAULT: 'hsl(var(--secondary))',
+          foreground: 'hsl(var(--secondary-foreground))',
         },
         muted: {
-          DEFAULT: 'hsl(var(--muted))', // hsl(30 40% 94%)
-          foreground: 'hsl(var(--muted-foreground))', // hsl(220 10% 55%)
+          DEFAULT: 'hsl(var(--muted))',
+          foreground: 'hsl(var(--muted-foreground))',
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))', // hsl(35 95% 70%)
-          foreground: 'hsl(var(--accent-foreground))', // hsl(0 0% 100%)
+          DEFAULT: 'hsl(var(--accent))',
+          foreground: 'hsl(var(--accent-foreground))',
         },
         destructive: {
-          DEFAULT: 'hsl(var(--destructive))', // hsl(0 75% 60%)
-          foreground: 'hsl(var(--destructive-foreground))', // hsl(0 0% 100%)
+          DEFAULT: 'hsl(var(--destructive))',
+          foreground: 'hsl(var(--destructive-foreground))',
         },
-        border: 'hsl(var(--border))', // hsl(30 30% 88%)
-        input: 'hsl(var(--input))', // hsl(30 30% 92%)
-        ring: 'hsl(var(--ring))', // hsl(200 80% 60%)
+        border: 'hsl(var(--border))',
+        input: 'hsl(var(--input))',
+        ring: 'hsl(var(--ring))',
         
         chart: {
           '1': 'hsl(var(--chart-1))',
@@ -95,7 +95,7 @@ const config: Config = {
         },
         'float': {
           '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-5px)' }, // Made float a bit more pronounced
+          '50%': { transform: 'translateY(-5px)' },
         },
       },
       animation: {
@@ -103,7 +103,7 @@ const config: Config = {
         'accordion-up': 'accordion-up 0.2s ease-out',
         'fade-in': 'fade-in 0.5s ease-out',
         'gentle-bob': 'gentle-bob 3s ease-in-out infinite',
-        float: 'float 3.5s ease-in-out infinite', // Slightly adjusted duration
+        float: 'float 3.5s ease-in-out infinite',
       },
     },
   },
