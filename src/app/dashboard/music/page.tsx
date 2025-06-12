@@ -13,7 +13,7 @@ interface RecommendedSession {
   title: string;
   description: string;
   duration: string;
-  imageHint: string;
+  imageHint: string; // Max two words
 }
 
 const getRecommendedSession = (
@@ -151,7 +151,7 @@ export default function MusicTherapyPage() {
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
                 <Image
-                  src={recommendedSession ? `https://source.unsplash.com/random/600x300/?${recommendedSession.imageHint.replace(/ /g, ',')}` : "https://source.unsplash.com/random/600x300/?calm,abstract"}
+                  src={`https://source.unsplash.com/random/600x300/?${recommendedSession.imageHint.replace(/ /g, ',')}`}
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"

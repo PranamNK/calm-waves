@@ -24,7 +24,7 @@ export default function ActiveSessionPage() {
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
   const [sessionDuration, setSessionDuration] = useState<string | null>(null);
   const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null); 
-  const [sessionImageHint, setSessionImageHint] = useState<string | null>(null);
+  const [sessionImageHint, setSessionImageHint] = useState<string | null>(null); // Expects two words
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -34,7 +34,11 @@ export default function ActiveSessionPage() {
     setSessionTitle(searchParams.get('title'));
     setSessionDuration(searchParams.get('duration'));
     setSessionEnhancement(searchParams.get('enhancement')); 
-    setSessionImageHint(searchParams.get('imageHint'));
+    const imageHintParam = searchParams.get('imageHint');
+    if (imageHintParam) {
+        // Ensure imageHint is max two words, suitable for data-ai-hint
+        setSessionImageHint(imageHintParam.split(' ').slice(0, 2).join(' '));
+    }
   }, [searchParams]);
 
   useEffect(() => {
@@ -101,7 +105,9 @@ export default function ActiveSessionPage() {
   }
 
   const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
-  const bgImageSrc = sessionImageHint ? `https://source.unsplash.com/random/1200x800/?${sessionImageHint.replace(/ /g, ',')}` : "https://source.unsplash.com/random/1200x800/?abstract,calm";
+  // Use sessionImageHint (already processed to be 1-2 words) for Unsplash URL and data-ai-hint
+  const unsplashKeywords = sessionImageHint ? sessionImageHint.replace(/ /g, ',') : 'abstract,calm';
+  const bgImageSrc = `https://source.unsplash.com/random/1200x800/?${unsplashKeywords}`;
 
   return (
     <div className="flex flex-col min-h-screen animate-fade-in">
@@ -112,7 +118,7 @@ export default function ActiveSessionPage() {
             alt="Session background"
             layout="fill"
             objectFit="cover"
-            data-ai-hint={sessionImageHint || "abstract calm"}
+            data-ai-hint={sessionImageHint} // Use the 1-2 word hint
             className="opacity-30 blur-sm"
             priority
           />

@@ -19,6 +19,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from '../ui/button';
 import { useEffect, useState } from 'react';
+import Image from 'next/image'; // Import next/image
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: Home },
@@ -137,7 +138,16 @@ export function AppSidebar() {
         
         <div className="flex items-center gap-2 p-2 rounded-md hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center">
           <Avatar className="h-8 w-8">
-            <AvatarImage src="https://source.unsplash.com/random/40x40/?avatar,user" alt="User Avatar" data-ai-hint="avatar user" />
+            {/* Using next/image for AvatarImage component if src is external */}
+            <AvatarImage asChild>
+                <Image 
+                    src="https://source.unsplash.com/random/40x40/?avatar,user" 
+                    alt="User Avatar"
+                    width={40} 
+                    height={40}
+                    data-ai-hint="avatar user" 
+                />
+            </AvatarImage>
             <AvatarFallback>
               <UserCircle2 />
             </AvatarFallback>

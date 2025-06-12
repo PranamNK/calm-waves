@@ -47,11 +47,11 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="https://source.unsplash.com/random/600x350/?abstract,waves,calm"
+            src="https://source.unsplash.com/random/600x350/?abstract,waves"
             alt="Calming abstract waves"
             layout="fill"
             objectFit="cover"
-            data-ai-hint="abstract waves calm"
+            data-ai-hint="abstract waves"
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
             priority
           />

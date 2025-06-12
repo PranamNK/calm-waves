@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BarChartBig, CalendarCheck2, BookOpenText } from 'lucide-react';
 import Image from 'next/image';
@@ -56,7 +57,7 @@ export default function MoodJourneyPage() {
             <CardContent>
               {/* Placeholder for actual chart */}
               <div className="h-72 w-full bg-muted/50 rounded-lg flex items-center justify-center border p-4">
-                <Image src="https://source.unsplash.com/random/600x300/?line,chart,analytics" alt="Mood chart placeholder" width={600} height={300} data-ai-hint="line chart analytics" className="object-contain rounded-md"/>
+                <Image src="https://source.unsplash.com/random/600x300/?line,chart" alt="Mood chart placeholder" width={600} height={300} data-ai-hint="line chart" className="object-contain rounded-md"/>
               </div>
                <p className="text-xs text-muted-foreground font-body mt-2 text-center">This is a placeholder for your mood chart. Actual data visualization will appear here.</p>
             </CardContent>
@@ -70,7 +71,7 @@ export default function MoodJourneyPage() {
             </CardHeader>
             <CardContent>
                <div className="h-72 w-full bg-muted/50 rounded-lg flex items-center justify-center border p-4">
-                <Image src="https://source.unsplash.com/random/600x300/?bar,chart,data" alt="Mood chart placeholder" width={600} height={300} data-ai-hint="bar chart data" className="object-contain rounded-md"/>
+                <Image src="https://source.unsplash.com/random/600x300/?bar,chart" alt="Mood chart placeholder" width={600} height={300} data-ai-hint="bar chart" className="object-contain rounded-md"/>
               </div>
               <p className="text-xs text-muted-foreground font-body mt-2 text-center">Monthly data visualization will appear here.</p>
             </CardContent>
