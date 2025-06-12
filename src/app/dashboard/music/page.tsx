@@ -14,7 +14,7 @@ interface RecommendedSession {
   title: string;
   description: string;
   duration: string;
-  imageHint: string; 
+  imageHint: string;
   picsumImageSrc: string;
 }
 
@@ -23,7 +23,7 @@ const getRecommendedSession = (
   audioPreferences: string[],
   preferredDuration: string | null
 ): RecommendedSession => {
-  let sessionImageHint = "calm"; 
+  let sessionImageHint = "calm";
   let sessionTitle = "General Relaxation Mix";
   let sessionDescription = `A balanced mix of calming sounds to help you unwind. Duration: ${preferredDuration || "15 minutes"}.`;
   let sessionDuration = preferredDuration || "15 minutes";
@@ -53,7 +53,7 @@ const getRecommendedSession = (
     sessionTitle = "Gentle Unwind";
     sessionDescription = `A ${duration} soundscape featuring soothing ${primaryPreference} tones to help you relax and find a moment of peace.`;
     sessionDuration = duration;
-    if (sessionImageHint !== "nature") sessionImageHint = "soft";
+    if (sessionImageHint !== "nature") sessionImageHint = "pastel"; // Changed from "soft" to "pastel"
   } else if (stressLevel === 'Healthy') {
     const duration = preferredDuration || "10 minutes";
     sessionTitle = "Focus & Flow Boost";
@@ -65,9 +65,9 @@ const getRecommendedSession = (
      sessionDescription = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${sessionDuration}.`;
      if (sessionImageHint !== "nature") sessionImageHint = "calm";
   }
-  
+
   const imageWidth = 400;
-  const imageHeight = 192; 
+  const imageHeight = 192;
 
   return {
     title: sessionTitle,
@@ -116,14 +116,14 @@ export default function MusicTherapyPage() {
     const queryParams = new URLSearchParams();
     queryParams.append('title', recommendedSession.title);
     queryParams.append('duration', recommendedSession.duration);
-    queryParams.append('imageSeed', recommendedSession.imageHint); 
+    queryParams.append('imageSeed', recommendedSession.imageHint);
     if (sessionEnhancement) {
       queryParams.append('enhancement', sessionEnhancement);
     }
 
     router.push(`/dashboard/session/active?${queryParams.toString()}`);
   };
-  
+
   return (
     <div className="space-y-10 animate-fade-in">
       <header className="space-y-2">
@@ -161,9 +161,9 @@ export default function MusicTherapyPage() {
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"
-                  data-ai-hint={recommendedSession.imageHint} 
+                  data-ai-hint={recommendedSession.imageHint}
                   className="rounded-lg"
-                  key={recommendedSession.picsumImageSrc} 
+                  key={recommendedSession.picsumImageSrc}
                 />
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                    <PlayCircle className="h-16 w-16 text-white/70 hover:text-white transition-colors" />
@@ -205,4 +205,3 @@ export default function MusicTherapyPage() {
     </div>
   );
 }
-
