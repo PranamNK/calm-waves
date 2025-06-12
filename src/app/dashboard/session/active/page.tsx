@@ -5,8 +5,17 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Headphones, MonitorPlay, Puzzle, Hourglass, ArrowLeftCircle } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Progress } from '@/components/ui/progress';
+import { Headphones, MonitorPlay, Puzzle, Hourglass, ArrowLeftCircle, Play, Pause, SkipForward, Music2 } from 'lucide-react';
+import { useEffect, useState, useCallback } from 'react';
+
+const MOCK_PLAYLIST = [
+  "Gentle Waves of Calm",
+  "Forest Rain Ambience",
+  "Meditative Flow State",
+  "Starlight Serenity",
+  "Quiet Mind Journey"
+];
 
 export default function ActiveSessionPage() {
   const router = useRouter();
@@ -18,6 +27,10 @@ export default function ActiveSessionPage() {
   const [includeGames, setIncludeGames] = useState<boolean>(false);
   const [sessionImageHint, setSessionImageHint] = useState<string | null>(null);
 
+  const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
+
   useEffect(() => {
     setSessionTitle(searchParams.get('title'));
     setSessionDuration(searchParams.get('duration'));
@@ -26,12 +39,58 @@ export default function ActiveSessionPage() {
     setSessionImageHint(searchParams.get('imageHint'));
   }, [searchParams]);
 
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (isPlaying && progress < 100) {
+      timer = setInterval(() => {
+        setProgress((prevProgress) => {
+          if (prevProgress >= 100) {
+            clearInterval(timer);
+            // Optionally auto-play next or pause
+            if (currentTrackIndex < MOCK_PLAYLIST.length - 1) {
+               setCurrentTrackIndex(prev => prev + 1);
+               return 0; // Reset progress for new track
+            } else {
+                setIsPlaying(false); // End of playlist
+                return 100;
+            }
+          }
+          return prevProgress + 5; // Increment progress
+        });
+      }, 1000); // Update progress every second
+    } else if (!isPlaying && progress < 100) {
+      clearInterval(timer);
+    } else if (progress >= 100) {
+        if (currentTrackIndex < MOCK_PLAYLIST.length - 1) {
+            // Ready for next track, but don't auto-play unless explicitly told
+        } else {
+            setIsPlaying(false);
+        }
+    }
+    return () => clearInterval(timer);
+  }, [isPlaying, progress, currentTrackIndex]);
+
+  const handlePlayPause = () => {
+    if (progress >= 100 && currentTrackIndex === MOCK_PLAYLIST.length -1) { // If at end of playlist & trying to play
+        setCurrentTrackIndex(0);
+        setProgress(0);
+    } else if (progress >= 100) { // If at end of a track, but not playlist
+        handleNextTrack(); // This will reset progress
+    }
+    setIsPlaying(!isPlaying);
+  };
+
+  const handleNextTrack = () => {
+    setProgress(0);
+    setCurrentTrackIndex((prevIndex) => (prevIndex + 1) % MOCK_PLAYLIST.length);
+    // Keep playing if it was playing, otherwise stay paused for next track
+  };
+
   const handleEndSession = () => {
     router.push('/dashboard/music');
   };
 
   if (!sessionTitle) {
-    // Basic loading state or redirect if params are missing
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-background p-6">
         <Hourglass className="h-16 w-16 text-primary animate-spin mb-4" />
@@ -40,13 +99,14 @@ export default function ActiveSessionPage() {
     );
   }
 
+  const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
+
   return (
     <div className="flex flex-col min-h-screen animate-fade-in">
-      {/* Background Image Container */}
       {sessionImageHint && (
         <div className="absolute inset-0 z-[-1] overflow-hidden">
           <Image
-            src={`https://placehold.co/1200x800.png`} 
+            src={`https://placehold.co/1200x800.png`}
             alt="Session background"
             layout="fill"
             objectFit="cover"
@@ -57,7 +117,6 @@ export default function ActiveSessionPage() {
         </div>
       )}
 
-      {/* Main Content Area */}
       <div className="flex-grow flex flex-col items-center justify-center p-4 md:p-8 relative z-10">
         <Card className="w-full max-w-2xl shadow-2xl bg-card/90 backdrop-blur-md">
           <CardHeader className="text-center">
@@ -68,14 +127,27 @@ export default function ActiveSessionPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6 text-center">
-            {/* Placeholder for Music Player */}
-            <div className="p-6 bg-muted/50 rounded-lg border shadow-inner">
-              <Headphones className="mx-auto h-10 w-10 text-accent mb-2" />
-              <p className="font-body text-muted-foreground">Music player would be here.</p>
-              <p className="font-body text-xs text-muted-foreground mt-1">(Simulating audio playback)</p>
+            
+            {/* Enhanced Music Player Placeholder */}
+            <div className="p-6 bg-muted/50 rounded-lg border shadow-inner space-y-4">
+              <div className="flex items-center justify-center space-x-2 text-accent">
+                <Music2 className="h-5 w-5" />
+                <p className="font-body text-lg font-semibold truncate" title={currentTrackName}>{currentTrackName}</p>
+              </div>
+              <Progress value={progress} className="w-full h-2" />
+              <div className="flex justify-center items-center space-x-4">
+                <Button variant="ghost" size="icon" onClick={handlePlayPause} aria-label={isPlaying ? "Pause" : "Play"}>
+                  {isPlaying ? <Pause className="h-8 w-8 text-primary" /> : <Play className="h-8 w-8 text-primary" />}
+                </Button>
+                <Button variant="ghost" size="icon" onClick={handleNextTrack} aria-label="Next Track" disabled={currentTrackIndex === MOCK_PLAYLIST.length -1 && progress >= 100}>
+                  <SkipForward className="h-7 w-7 text-primary" />
+                </Button>
+              </div>
+               <p className="font-body text-xs text-muted-foreground mt-1">
+                Simulating audio playback ({currentTrackIndex + 1} / {MOCK_PLAYLIST.length})
+              </p>
             </div>
 
-            {/* Conditional Placeholder for Visuals */}
             {includeVisuals && (
               <div className="p-6 bg-muted/50 rounded-lg border shadow-inner">
                 <MonitorPlay className="mx-auto h-10 w-10 text-accent mb-2" />
@@ -84,7 +156,6 @@ export default function ActiveSessionPage() {
               </div>
             )}
 
-            {/* Conditional Placeholder for Games */}
             {includeGames && (
               <div className="p-6 bg-muted/50 rounded-lg border shadow-inner">
                 <Puzzle className="mx-auto h-10 w-10 text-accent mb-2" />
@@ -96,7 +167,6 @@ export default function ActiveSessionPage() {
         </Card>
       </div>
       
-      {/* Footer / Controls */}
       <footer className="sticky bottom-0 p-4 bg-background/80 backdrop-blur-sm border-t border-border text-center z-20">
         <Button
           onClick={handleEndSession}
