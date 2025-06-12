@@ -106,11 +106,11 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="/images/hero-brain-hand.jpg"
-            alt="Glowing brain illustration held in a supportive hand, symbolizing mental wellness and care."
+            src="/images/hero-glowing-brain-girl.jpg"
+            alt="Young girl thinking with a glowing brain illustration, symbolizing mental clarity and wellness."
             layout="fill"
             objectFit="cover"
-            data-ai-hint="mental wellness brain"
+            data-ai-hint="glowing brain thinking"
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
             priority
           />
