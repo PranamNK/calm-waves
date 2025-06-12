@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { AppLogo } from '@/components/app-logo';
-import { Mail, Lock, LogIn } from 'lucide-react';
+import { Mail, Lock, LogIn, SkipForward } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 
 // Placeholder icons for Google and Apple
@@ -57,6 +57,10 @@ export default function LoginPage() {
     });
   }
 
+  const handleContinueAsGuest = () => {
+    router.push('/onboarding/permissions');
+  };
+
   return (
     <div className="flex min-h-screen items-center justify-center p-6 bg-gradient-to-br from-background via-primary/5 to-accent/10 animate-fade-in">
       <Card className="w-full max-w-md shadow-2xl bg-card/90 backdrop-blur-sm">
@@ -93,7 +97,20 @@ export default function LoginPage() {
             </Button>
           </form>
           
-          <div className="relative my-6">
+          <div className="relative my-4">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-card px-2 text-muted-foreground font-body">Or</span>
+            </div>
+          </div>
+
+          <Button variant="outline" onClick={handleContinueAsGuest} className="w-full font-body text-muted-foreground hover:bg-accent/10 hover:text-accent-foreground">
+            <SkipForward className="mr-2 h-4 w-4" /> Continue as Guest
+          </Button>
+          
+          <div className="relative my-4">
             <div className="absolute inset-0 flex items-center">
               <span className="w-full border-t" />
             </div>
@@ -123,3 +140,4 @@ export default function LoginPage() {
     </div>
   );
 }
+
