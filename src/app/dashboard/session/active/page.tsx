@@ -24,7 +24,7 @@ export default function ActiveSessionPage() {
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
   const [sessionDuration, setSessionDuration] = useState<string | null>(null);
   const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null);
-  const [sessionImageHint, setSessionImageHint] = useState<string | null>(null); // Expects a single, generic keyword
+  const [sessionImageHint, setSessionImageHint] = useState<string | null>(null); 
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -38,7 +38,7 @@ export default function ActiveSessionPage() {
     if (imageHintParam) {
         setSessionImageHint(imageHintParam);
     } else {
-        setSessionImageHint("abstract"); // Fallback generic hint
+        setSessionImageHint("abstract"); 
     }
   }, [searchParams]);
 
@@ -106,8 +106,7 @@ export default function ActiveSessionPage() {
   }
 
   const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
-  // Use a very generic keyword for Unsplash to maximize chances of getting an image
-  const bgImageSrc = `https://source.unsplash.com/1200x800/?${sessionImageHint || 'abstract'}`;
+  const bgImageSrc = `https://source.unsplash.com/featured/1200x800/?${sessionImageHint || 'abstract'}`;
 
 
   return (
@@ -118,10 +117,10 @@ export default function ActiveSessionPage() {
           alt="Session background"
           layout="fill"
           objectFit="cover"
-          data-ai-hint={sessionImageHint || "abstract"} // Keep hint for reference
+          data-ai-hint={sessionImageHint || "abstract"} 
           className="opacity-30 blur-sm"
           priority
-          key={bgImageSrc} // Add key to force re-render on src change
+          key={bgImageSrc} 
         />
           <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
       </div>

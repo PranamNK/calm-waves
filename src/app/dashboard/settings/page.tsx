@@ -90,7 +90,7 @@ export default function SettingsPage() {
             <Avatar className="h-20 w-20">
               <AvatarImage asChild>
                 <Image
-                    src="https://placehold.co/100x100.png"
+                    src="https://source.unsplash.com/featured/100x100/?avatar,person"
                     alt="User Avatar"
                     width={100}
                     height={100}

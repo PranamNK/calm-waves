@@ -151,13 +151,13 @@ export default function MusicTherapyPage() {
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
                 <Image
-                  src={`https://source.unsplash.com/600x300/?${recommendedSession.imageHint}`}
+                  src={`https://source.unsplash.com/featured/600x300/?${recommendedSession.imageHint}`}
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"
-                  data-ai-hint={recommendedSession.imageHint} // Keep hint for reference
+                  data-ai-hint={recommendedSession.imageHint} 
                   className="rounded-lg"
-                  key={recommendedSession.imageHint} // Add key to force re-render on hint change
+                  key={recommendedSession.imageHint} 
                 />
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                    <PlayCircle className="h-16 w-16 text-white/70 hover:text-white transition-colors" />

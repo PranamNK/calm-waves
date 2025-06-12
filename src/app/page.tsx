@@ -89,7 +89,7 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="https://placehold.co/600x350.png"
+            src="https://source.unsplash.com/featured/600x350/?abstract,waves"
             alt="Calming abstract imagery"
             layout="fill"
             objectFit="cover"
