@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { AppLogo } from '@/components/app-logo';
-import { Globe, ChevronDown, Zap, Brain, HeartHandshake, ChevronRight, Sun, Moon, Smile } from 'lucide-react';
+import { Globe, ChevronDown, Zap, Brain, HeartHandshake, ChevronRight, Sun, Moon } from 'lucide-react'; // Added Brain
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useState, useEffect } from 'react';
@@ -14,44 +14,26 @@ export default function WelcomePage() {
 
   useEffect(() => {
     const storedTheme = localStorage.getItem('theme');
-    if (storedTheme === 'dark') {
+    const initialIsDark = storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    
+    setIsDarkMode(initialIsDark);
+    if (initialIsDark) {
       document.documentElement.classList.add('dark');
-      setIsDarkMode(true);
     } else {
       document.documentElement.classList.remove('dark');
-      setIsDarkMode(false);
     }
-    
-    // Ensure body background updates correctly based on initial theme
-    // This handles the case where the component mounts after initial HTML load
-    const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-    if (currentTheme === 'dark') {
-      document.body.style.setProperty('--gradient-start', 'hsl(270, 80%, 20%)');
-      document.body.style.setProperty('--gradient-end', 'hsl(258, 36%, 10%)');
-    } else {
-      document.body.style.setProperty('--gradient-start', 'hsl(250, 50%, 95%)');
-      document.body.style.setProperty('--gradient-end', 'hsl(220, 50%, 98%)');
-    }
-
   }, []);
 
   const toggleTheme = () => {
     const newIsDarkMode = !isDarkMode;
+    setIsDarkMode(newIsDarkMode);
     if (newIsDarkMode) {
       document.documentElement.classList.add('dark');
       localStorage.setItem('theme', 'dark');
-      // Update CSS variables for dark mode gradient
-      document.body.style.setProperty('--gradient-start', 'hsl(270, 80%, 20%)');
-      document.body.style.setProperty('--gradient-end', 'hsl(258, 36%, 10%)');
     } else {
       document.documentElement.classList.remove('dark');
       localStorage.setItem('theme', 'light');
-      // Update CSS variables for light mode gradient
-      document.body.style.setProperty('--gradient-start', 'hsl(250, 50%, 95%)');
-      document.body.style.setProperty('--gradient-end', 'hsl(220, 50%, 98%)');
     }
-    setIsDarkMode(newIsDarkMode);
-    // Dispatch a storage event so other components can react if needed
     window.dispatchEvent(new StorageEvent('storage', { key: 'theme', newValue: newIsDarkMode ? 'dark' : 'light' }));
   };
 
@@ -62,7 +44,7 @@ export default function WelcomePage() {
       description: 'Unwind with soothing soundscapes and guided meditations.',
     },
     {
-      icon: <Brain className="h-6 w-6 text-accent" />,
+      icon: <Brain className="h-6 w-6 text-accent" />, // Using Brain icon here as well for consistency if needed
       title: 'Focus',
       description: 'Enhance concentration with curated music and activities.',
     },
@@ -99,7 +81,8 @@ export default function WelcomePage() {
           <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-foreground/90">
             Welcome to CalmWaves
           </h1>
-          <Smile className="h-10 w-10 text-accent animate-float" />
+          {/* Animated Brain Icon */}
+          <Brain className="h-10 w-10 text-primary animate-float" /> 
         </div>
         <p className="font-body text-lg md:text-xl text-foreground/70 max-w-xl">
           Your personal guide to relaxation, focus, and emotional support. Discover a calmer, more centered you.
@@ -108,14 +91,14 @@ export default function WelcomePage() {
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
             src="https://placehold.co/600x350.png"
-            alt="Calming abstract waves"
+            alt="Calming abstract imagery"
             layout="fill"
             objectFit="cover"
-            data-ai-hint="abstract waves"
+            data-ai-hint="calm abstract soft" // Updated hint for a softer theme
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
             priority
           />
-           <div className="absolute inset-0 bg-black/20"></div>
+           <div className="absolute inset-0 bg-black/10 dark:bg-black/20"></div>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 w-full">

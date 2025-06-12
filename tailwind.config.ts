@@ -10,72 +10,71 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        body: ['"DM Sans"', 'sans-serif'],
-        headline: ['"Playfair Display"', 'serif'],
+        body: ['"Alegreya"', 'serif'], // Updated
+        headline: ['"Belleza"', 'serif'], // Updated
         code: ['monospace'],
       },
       colors: {
-        background: '#1a0c2d',
-        foreground: '#fefefe',
-
+        // Light Theme Colors (matching globals.css :root)
+        background: 'hsl(var(--background))', // hsl(30 60% 98%)
+        foreground: 'hsl(var(--foreground))', // hsl(220 15% 35%)
         card: {
-          DEFAULT: '#2e1a47',
-          foreground: '#ffffff',
+          DEFAULT: 'hsl(var(--card))', // hsl(30 50% 100%)
+          foreground: 'hsl(var(--card-foreground))', // hsl(220 15% 30%)
         },
         popover: {
-          DEFAULT: '#3d1e5c',
-          foreground: '#fefefe',
+          DEFAULT: 'hsl(var(--popover))', // hsl(30 50% 100%)
+          foreground: 'hsl(var(--popover-foreground))', // hsl(220 15% 30%)
         },
         primary: {
-          DEFAULT: '#a56eff',
-          foreground: '#ffffff',
+          DEFAULT: 'hsl(var(--primary))', // hsl(200 80% 60%)
+          foreground: 'hsl(var(--primary-foreground))', // hsl(0 0% 100%)
         },
         secondary: {
-          DEFAULT: '#fbc2eb',
-          foreground: '#2e1a47',
+          DEFAULT: 'hsl(var(--secondary))', // hsl(30 90% 88%)
+          foreground: 'hsl(var(--secondary-foreground))', // hsl(30 80% 30%)
         },
         muted: {
-          DEFAULT: '#4a326c',
-          foreground: '#d1b3ff',
+          DEFAULT: 'hsl(var(--muted))', // hsl(30 40% 94%)
+          foreground: 'hsl(var(--muted-foreground))', // hsl(220 10% 55%)
         },
         accent: {
-          DEFAULT: '#dd6eff',
-          foreground: '#fff0ff',
+          DEFAULT: 'hsl(var(--accent))', // hsl(35 95% 70%)
+          foreground: 'hsl(var(--accent-foreground))', // hsl(0 0% 100%)
         },
         destructive: {
-          DEFAULT: '#ff6b6b',
-          foreground: '#ffffff',
+          DEFAULT: 'hsl(var(--destructive))', // hsl(0 75% 60%)
+          foreground: 'hsl(var(--destructive-foreground))', // hsl(0 0% 100%)
         },
-        border: '#5c3d7a',
-        input: '#381b57',
-        ring: '#c084fc',
+        border: 'hsl(var(--border))', // hsl(30 30% 88%)
+        input: 'hsl(var(--input))', // hsl(30 30% 92%)
+        ring: 'hsl(var(--ring))', // hsl(200 80% 60%)
+        
         chart: {
-          '1': '#d69eff',
-          '2': '#ffc0cb',
-          '3': '#b38bff',
-          '4': '#8f6ed5',
-          '5': '#ffc5f3',
+          '1': 'hsl(var(--chart-1))',
+          '2': 'hsl(var(--chart-2))',
+          '3': 'hsl(var(--chart-3))',
+          '4': 'hsl(var(--chart-4))',
+          '5': 'hsl(var(--chart-5))',
         },
         sidebar: {
-          DEFAULT: '#1e0f3c',
-          foreground: '#ffffff',
-          primary: '#6c3bd8',
-          'primary-foreground': '#ffffff',
-          accent: '#cba4f7',
-          'accent-foreground': '#2e1a47',
-          border: '#4f2b8b',
-          ring: '#dcb7ff',
+          DEFAULT: 'hsl(var(--sidebar-background))',
+          foreground: 'hsl(var(--sidebar-foreground))',
+          primary: 'hsl(var(--sidebar-primary))',
+          'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
+          accent: 'hsl(var(--sidebar-accent))',
+          'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
+          border: 'hsl(var(--sidebar-border))',
+          ring: 'hsl(var(--sidebar-ring))',
         },
       },
       backgroundImage: {
-        'gradient-radial': 'radial-gradient(circle at center, #fbc2eb, #a6c1ee, #1a0c2d)',
-        'gradient-conic': 'conic-gradient(from 180deg, #fbc2eb, #a6c1ee)',
-        'ai-radial': 'radial-gradient(circle at top left, hsl(270, 80%, 20%) 0%, hsl(258, 36%, 10%) 100%)',
+        // Gradients are now controlled by CSS variables in globals.css
       },
       borderRadius: {
-        lg: '1rem',
-        md: '0.5rem',
-        sm: '0.25rem',
+        lg: 'var(--radius)', // from globals.css
+        md: 'calc(var(--radius) - 0.25rem)',
+        sm: 'calc(var(--radius) - 0.5rem)',
       },
       keyframes: {
         'accordion-down': {
@@ -96,7 +95,7 @@ const config: Config = {
         },
         'float': {
           '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-4px)' },
+          '50%': { transform: 'translateY(-5px)' }, // Made float a bit more pronounced
         },
       },
       animation: {
@@ -104,7 +103,7 @@ const config: Config = {
         'accordion-up': 'accordion-up 0.2s ease-out',
         'fade-in': 'fade-in 0.5s ease-out',
         'gentle-bob': 'gentle-bob 3s ease-in-out infinite',
-        float: 'float 3s ease-in-out infinite',
+        float: 'float 3.5s ease-in-out infinite', // Slightly adjusted duration
       },
     },
   },

@@ -4,75 +4,107 @@
 
 @layer base {
   :root {
-    --background: 250 40% 97%;
-    --foreground: 250 30% 15%;
-    --card: 0 0% 100%;
-    --card-foreground: 250 30% 15%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 250 30% 15%;
-    --primary: 270 70% 65%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 30 90% 65%;
-    --secondary-foreground: 30 90% 10%;
-    --muted: 250 25% 90%;
-    --muted-foreground: 250 20% 50%;
-    --accent: 220 85% 65%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 75% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 250 20% 88%;
-    --input: 250 20% 88%;
-    --ring: 220 85% 65%;
-    --radius: 0.75rem;
-    --sidebar-background: 250 45% 95%;
-    --sidebar-foreground: 250 25% 25%;
-    --sidebar-primary: 270 70% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 250 30% 85%;
-    --sidebar-accent-foreground: 250 20% 20%;
-    --sidebar-border: 250 20% 80%;
-    --sidebar-ring: 220 85% 65%;
-    --chart-1: 35 95% 65%;
-    --chart-2: 330 85% 70%;
-    --chart-3: 150 70% 55%;
-    --chart-4: 270 75% 70%;
-    --chart-5: 0 85% 70%;
+    /* Light Theme - Friendly, Soft, Calm */
+    --background: 30 60% 98%; /* Soft, creamy off-white */
+    --foreground: 220 15% 35%; /* Dark, warm grey */
 
-    --gradient-start: hsl(250, 50%, 95%); /* Light theme gradient start */
-    --gradient-end: hsl(220, 50%, 98%);   /* Light theme gradient end */
+    --card: 30 50% 100%; /* Slightly whiter card */
+    --card-foreground: 220 15% 30%;
+
+    --popover: 30 50% 100%;
+    --popover-foreground: 220 15% 30%;
+
+    --primary: 200 80% 60%; /* Friendly, calm blue */
+    --primary-foreground: 0 0% 100%; /* White text on primary */
+
+    --secondary: 30 90% 88%; /* Soft peach/pink for secondary elements */
+    --secondary-foreground: 30 80% 30%; /* Darker text on secondary */
+
+    --muted: 30 40% 94%; /* Lighter version of background for subtle elements */
+    --muted-foreground: 220 10% 55%; /* Softer grey for muted text */
+
+    --accent: 35 95% 70%; /* Warm, inviting orange/coral accent */
+    --accent-foreground: 0 0% 100%; /* White text on accent */
+
+    --destructive: 0 75% 60%; /* Standard destructive red */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 30% 88%; /* Soft border */
+    --input: 30 30% 92%; /* Slightly darker input background */
+    --ring: 200 80% 60%; /* Ring color matches primary */
+
+    --radius: 0.75rem;
+
+    /* Sidebar Light Theme */
+    --sidebar-background: 200 50% 96%; /* Light, clean blueish-grey */
+    --sidebar-foreground: 200 25% 25%;
+    --sidebar-primary: 200 70% 55%; /* Primary color for sidebar active items */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 30% 90%; /* Hover/accent for sidebar items */
+    --sidebar-accent-foreground: 200 20% 20%;
+    --sidebar-border: 200 20% 85%;
+    --sidebar-ring: 200 80% 60%;
+
+    /* Chart Colors Light Theme */
+    --chart-1: 35 95% 70%; /* Accent */
+    --chart-2: 200 80% 75%; /* Lighter Primary */
+    --chart-3: 30 90% 80%; /* Lighter Secondary */
+    --chart-4: 200 60% 65%; /* Darker Primary variant */
+    --chart-5: 0 80% 75%; /* Soft red/pink variant */
+
+    --gradient-start: hsl(30, 70%, 97%); /* Light theme gradient start */
+    --gradient-end: hsl(200, 70%, 98%);   /* Light theme gradient end */
   }
 
   .dark {
-    --background: 258 36% 10%;
-    --foreground: 258 20% 90%;
-    --card: 258 36% 14%;
-    --card-foreground: 258 20% 90%;
-    --popover: 258 36% 14%;
-    --popover-foreground: 258 20% 90%;
-    --primary: 270 80% 70%;
-    --primary-foreground: 270 80% 15%;
-    --secondary: 28 90% 70%;
-    --secondary-foreground: 28 90% 95%;
-    --muted: 258 20% 18%;
-    --muted-foreground: 258 15% 65%;
-    --accent: 220 90% 70%;
-    --accent-foreground: 220 90% 10%;
-    --destructive: 0 75% 65%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 258 15% 28%;
-    --input: 258 15% 28%;
-    --ring: 220 90% 70%;
-    --sidebar-background: 258 20% 95%;
-    --sidebar-foreground: 258 10% 25%;
-    --sidebar-primary: 220 90% 70%;
-    --sidebar-primary-foreground: 220 90% 10%;
-    --sidebar-accent: 258 15% 90%;
-    --sidebar-accent-foreground: 258 10% 20%;
-    --sidebar-border: 258 10% 85%;
-    --sidebar-ring: 220 90% 70%;
+    /* Dark Theme - Friendly, Soft, Calm */
+    --background: 220 25% 12%; /* Deep, soft blue/grey */
+    --foreground: 30 30% 92%; /* Light, creamy off-white text */
 
-    --gradient-start: hsl(270, 80%, 20%); /* Dark theme gradient start */
-    --gradient-end: hsl(258, 36%, 10%);   /* Dark theme gradient end */
+    --card: 220 25% 18%; /* Slightly lighter card */
+    --card-foreground: 30 30% 92%;
+
+    --popover: 220 25% 16%;
+    --popover-foreground: 30 30% 92%;
+
+    --primary: 200 70% 65%; /* Brighter blue for dark mode */
+    --primary-foreground: 200 70% 10%; /* Dark text on primary */
+
+    --secondary: 220 20% 25%; /* Darker, muted secondary */
+    --secondary-foreground: 30 60% 85%; /* Lighter text on secondary */
+
+    --muted: 220 15% 22%;
+    --muted-foreground: 30 20% 70%;
+
+    --accent: 35 85% 68%; /* Brighter accent for dark mode */
+    --accent-foreground: 35 85% 15%; /* Darker text on accent */
+
+    --destructive: 0 70% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 30%;
+    --input: 220 15% 28%;
+    --ring: 200 70% 65%;
+
+    /* Sidebar Dark Theme */
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 30 20% 90%;
+    --sidebar-primary: 200 70% 65%;
+    --sidebar-primary-foreground: 200 70% 10%;
+    --sidebar-accent: 220 15% 20%;
+    --sidebar-accent-foreground: 30 25% 85%;
+    --sidebar-border: 220 10% 25%;
+    --sidebar-ring: 200 70% 65%;
+
+    /* Chart Colors Dark Theme */
+    --chart-1: 35 85% 68%; /* Accent */
+    --chart-2: 200 70% 70%; /* Lighter Primary */
+    --chart-3: 30 70% 75%; /* Lighter Secondary */
+    --chart-4: 200 50% 60%; /* Darker Primary variant */
+    --chart-5: 0 70% 70%; /* Soft red/pink variant */
+
+    --gradient-start: hsl(220, 30%, 15%); /* Dark theme gradient start */
+    --gradient-end: hsl(220, 25%, 10%);   /* Dark theme gradient end */
   }
 
   * {
@@ -81,9 +113,8 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'DM Sans', 'sans-serif';
+    /* Fonts are now set via tailwind.config.ts */
     transition: background-color 150ms ease, color 150ms ease, background-image 150ms ease;
-
     background-image: radial-gradient(circle at top left, var(--gradient-start) 0%, var(--gradient-end) 100%);
     background-repeat: no-repeat;
     background-attachment: fixed;
