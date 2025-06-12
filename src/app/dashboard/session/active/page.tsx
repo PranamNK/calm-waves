@@ -24,7 +24,7 @@ export default function ActiveSessionPage() {
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
   const [sessionDuration, setSessionDuration] = useState<string | null>(null);
   const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null); 
-  const [sessionImageHint, setSessionImageHint] = useState<string | null>(null); // Expects two words
+  const [sessionImageHint, setSessionImageHint] = useState<string | null>(null); // Expects comma-separated keywords
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -34,9 +34,9 @@ export default function ActiveSessionPage() {
     setSessionTitle(searchParams.get('title'));
     setSessionDuration(searchParams.get('duration'));
     setSessionEnhancement(searchParams.get('enhancement')); 
-    const imageHintParam = searchParams.get('imageHint');
+    const imageHintParam = searchParams.get('imageHint'); // Already comma-separated from music page
     if (imageHintParam) {
-        setSessionImageHint(imageHintParam.split(' ').slice(0, 2).join(' '));
+        setSessionImageHint(imageHintParam);
     }
   }, [searchParams]);
 
@@ -104,7 +104,7 @@ export default function ActiveSessionPage() {
   }
 
   const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
-  const bgImageSrc = `https://placehold.co/1200x800.png`;
+  const bgImageSrc = `https://source.unsplash.com/1200x800/?${sessionImageHint || 'abstract,background'}`;
 
 
   return (

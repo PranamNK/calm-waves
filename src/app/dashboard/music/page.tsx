@@ -25,7 +25,7 @@ const getRecommendedSession = (
     title: "General Relaxation Mix",
     description: `A balanced mix of calming sounds to help you unwind. Duration: ${preferredDuration || "15 minutes"}.`,
     duration: preferredDuration || "15 minutes",
-    imageHint: "calm abstract"
+    imageHint: "calm,abstract"
   };
 
   const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature"; 
@@ -37,7 +37,7 @@ const getRecommendedSession = (
       title: "Deep Calm Anchor",
       description: `A ${duration} guided session with ${primaryPreference} sounds, designed to ground you and reduce intense stress. Focus on your breath.`,
       duration: duration,
-      imageHint: "serene meditation"
+      imageHint: "serene,meditation"
     };
   } else if (stressLevel === 'Moderately Stressed') {
     const duration = preferredDuration || "15 minutes";
@@ -45,7 +45,7 @@ const getRecommendedSession = (
       title: "Mindful Release",
       description: `A ${duration} session combining ${primaryPreference} ambiances with gentle melodies to ease tension and promote mindfulness.`,
       duration: duration,
-      imageHint: "peaceful landscape"
+      imageHint: "peaceful,landscape"
     };
   } else if (stressLevel === 'Mildly Stressed') {
     const duration = preferredDuration || "10 minutes";
@@ -53,7 +53,7 @@ const getRecommendedSession = (
       title: "Gentle Unwind",
       description: `A ${duration} soundscape featuring soothing ${primaryPreference} tones to help you relax and find a moment of peace.`,
       duration: duration,
-      imageHint: "soft textures"
+      imageHint: "soft,textures"
     };
   } else if (stressLevel === 'Healthy') {
     const duration = preferredDuration || "10 minutes";
@@ -61,11 +61,12 @@ const getRecommendedSession = (
       title: "Focus & Flow Boost",
       description: `An energizing ${duration} ${primaryPreference} audio experience to enhance focus and uplift your mood.`,
       duration: duration,
-      imageHint: "dynamic light"
+      imageHint: "dynamic,light"
     };
   } else {
      session.duration = preferredDuration || baseDuration;
      session.description = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${session.duration}.`;
+     session.imageHint = session.imageHint || "calm,abstract";
   }
 
   return session;
@@ -109,7 +110,9 @@ export default function MusicTherapyPage() {
     const queryParams = new URLSearchParams();
     queryParams.append('title', recommendedSession.title);
     queryParams.append('duration', recommendedSession.duration);
-    queryParams.append('imageHint', recommendedSession.imageHint);
+    // Ensure imageHint is comma-separated and passed correctly
+    const hint = recommendedSession.imageHint.split(' ').join(',');
+    queryParams.append('imageHint', hint);
     if (sessionEnhancement) {
       queryParams.append('enhancement', sessionEnhancement);
     }
@@ -150,7 +153,7 @@ export default function MusicTherapyPage() {
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
                 <Image
-                  src={`https://placehold.co/600x300.png`}
+                  src={`https://source.unsplash.com/600x300/?${recommendedSession.imageHint.split(' ').join(',')}`}
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"
