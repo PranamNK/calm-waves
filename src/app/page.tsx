@@ -106,8 +106,8 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="https://picsum.photos/seed/galaxy/600/350"
-            alt="Radiant brain or abstract calming imagery"
+            src="/images/cosmic-brain-hero.jpg"
+            alt="Radiant cosmic brain illustration"
             layout="fill"
             objectFit="cover"
             data-ai-hint="cosmic brain"
@@ -146,4 +146,3 @@ export default function WelcomePage() {
     </div>
   );
 }
-
