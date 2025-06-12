@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -13,8 +14,8 @@ interface RecommendedSession {
   title: string;
   description: string;
   duration: string;
-  imageHint: string; // This will be used as the seed for picsum
-  picsumImageSrc: string; // This will be the full picsum URL
+  imageHint: string; 
+  picsumImageSrc: string;
 }
 
 const getRecommendedSession = (
@@ -22,7 +23,7 @@ const getRecommendedSession = (
   audioPreferences: string[],
   preferredDuration: string | null
 ): RecommendedSession => {
-  let sessionImageHint = "calm"; // Default seed
+  let sessionImageHint = "calm"; 
   let sessionTitle = "General Relaxation Mix";
   let sessionDescription = `A balanced mix of calming sounds to help you unwind. Duration: ${preferredDuration || "15 minutes"}.`;
   let sessionDuration = preferredDuration || "15 minutes";
@@ -30,38 +31,43 @@ const getRecommendedSession = (
   const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature";
   const baseDuration = "15 minutes";
 
+  // Prioritize "nature" hint if "Nature Sounds" or similar are preferred
+  if (audioPreferences.some(pref => pref.toLowerCase().includes('nature') || pref.toLowerCase().includes('forest') || pref.toLowerCase().includes('ocean'))) {
+    sessionImageHint = "nature";
+  }
+
   if (stressLevel === 'Severely Stressed') {
     const duration = preferredDuration || "20 minutes";
     sessionTitle = "Deep Calm Anchor";
     sessionDescription = `A ${duration} guided session with ${primaryPreference} sounds, designed to ground you and reduce intense stress. Focus on your breath.`;
     sessionDuration = duration;
-    sessionImageHint = "serene";
+    if (sessionImageHint !== "nature") sessionImageHint = "serene"; // Keep nature if already set
   } else if (stressLevel === 'Moderately Stressed') {
     const duration = preferredDuration || "15 minutes";
     sessionTitle = "Mindful Release";
     sessionDescription = `A ${duration} session combining ${primaryPreference} ambiances with gentle melodies to ease tension and promote mindfulness.`;
     sessionDuration = duration;
-    sessionImageHint = "peaceful";
+    if (sessionImageHint !== "nature") sessionImageHint = "peaceful";
   } else if (stressLevel === 'Mildly Stressed') {
     const duration = preferredDuration || "10 minutes";
     sessionTitle = "Gentle Unwind";
     sessionDescription = `A ${duration} soundscape featuring soothing ${primaryPreference} tones to help you relax and find a moment of peace.`;
     sessionDuration = duration;
-    sessionImageHint = "soft";
+    if (sessionImageHint !== "nature") sessionImageHint = "soft";
   } else if (stressLevel === 'Healthy') {
     const duration = preferredDuration || "10 minutes";
     sessionTitle = "Focus & Flow Boost";
     sessionDescription = `An energizing ${duration} ${primaryPreference} audio experience to enhance focus and uplift your mood.`;
     sessionDuration = duration;
-    sessionImageHint = "abstract";
+    if (sessionImageHint !== "nature") sessionImageHint = "abstract";
   } else {
      sessionDuration = preferredDuration || baseDuration;
      sessionDescription = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${sessionDuration}.`;
-     sessionImageHint = "calm";
+     if (sessionImageHint !== "nature") sessionImageHint = "calm";
   }
-  // Image dimensions for the card
+  
   const imageWidth = 400;
-  const imageHeight = 192; // Corresponds to h-48
+  const imageHeight = 192; 
 
   return {
     title: sessionTitle,
@@ -110,7 +116,6 @@ export default function MusicTherapyPage() {
     const queryParams = new URLSearchParams();
     queryParams.append('title', recommendedSession.title);
     queryParams.append('duration', recommendedSession.duration);
-    // Use the imageHint as the seed for the active session page background
     queryParams.append('imageSeed', recommendedSession.imageHint); 
     if (sessionEnhancement) {
       queryParams.append('enhancement', sessionEnhancement);
@@ -200,3 +205,4 @@ export default function MusicTherapyPage() {
     </div>
   );
 }
+
