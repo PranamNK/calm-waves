@@ -183,8 +183,6 @@ export default function MusicTherapyPage() {
             <Card
               key={category}
               className="p-6 border rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer bg-card hover:bg-muted/50"
-              // onClick={() => toast({ title: "Explore (Placeholder)", description: `Navigating to ${category} category.`})}
-              // Placeholder for actual navigation or content display for categories
             >
               <CardTitle className="font-semibold font-body text-lg">{category}</CardTitle>
               <CardDescription className="text-sm text-muted-foreground font-body mt-1">Sounds for {category.toLowerCase()}.</CardDescription>
