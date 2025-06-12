@@ -16,60 +16,78 @@ interface RecommendedSession {
   imageHint: string;
 }
 
-const getRecommendedSession = (stressLevel: string | null, audioPreferences: string[]): RecommendedSession => {
+const getRecommendedSession = (
+  stressLevel: string | null, 
+  audioPreferences: string[],
+  preferredDuration: string | null
+): RecommendedSession => {
   let session: RecommendedSession = {
     title: "General Relaxation Mix",
-    description: "A balanced mix of calming sounds to help you unwind.",
-    duration: "15 minutes",
+    description: `A balanced mix of calming sounds to help you unwind. Duration: ${preferredDuration || "15 minutes"}.`,
+    duration: preferredDuration || "15 minutes",
     imageHint: "calm abstract"
   };
 
   const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature";
+  const baseDuration = "15 minutes"; // Default if no preference
 
   if (stressLevel === 'Severely Stressed') {
+    const duration = preferredDuration || "20 minutes";
     session = {
       title: "Deep Calm Anchor",
-      description: `A 20-minute guided session with ${primaryPreference} sounds, designed to ground you and reduce intense stress. Focus on your breath.`,
-      duration: "20 minutes",
+      description: `A ${duration} guided session with ${primaryPreference} sounds, designed to ground you and reduce intense stress. Focus on your breath.`,
+      duration: duration,
       imageHint: "serene meditation"
     };
   } else if (stressLevel === 'Moderately Stressed') {
+    const duration = preferredDuration || "15 minutes";
     session = {
       title: "Mindful Release",
-      description: `A 15-minute session combining ${primaryPreference} ambiances with gentle melodies to ease tension and promote mindfulness.`,
-      duration: "15 minutes",
+      description: `A ${duration} session combining ${primaryPreference} ambiances with gentle melodies to ease tension and promote mindfulness.`,
+      duration: duration,
       imageHint: "peaceful landscape"
     };
   } else if (stressLevel === 'Mildly Stressed') {
+    const duration = preferredDuration || "10 minutes";
     session = {
       title: "Gentle Unwind",
-      description: `A 10-minute soundscape featuring soothing ${primaryPreference} tones to help you relax and find a moment of peace.`,
-      duration: "10 minutes",
+      description: `A ${duration} soundscape featuring soothing ${primaryPreference} tones to help you relax and find a moment of peace.`,
+      duration: duration,
       imageHint: "soft textures"
     };
   } else if (stressLevel === 'Healthy') {
+    const duration = preferredDuration || "10 minutes";
     session = {
       title: "Focus & Flow Boost",
-      description: `An energizing 10-minute ${primaryPreference} audio experience to enhance focus and uplift your mood.`,
-      duration: "10 minutes",
+      description: `An energizing ${duration} ${primaryPreference} audio experience to enhance focus and uplift your mood.`,
+      duration: duration,
       imageHint: "dynamic light"
     };
+  } else { // Fallback if stressLevel is null or not matched
+     session.duration = preferredDuration || baseDuration;
+     session.description = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${session.duration}.`;
   }
+  
   return session;
 };
 
 export default function MusicTherapyPage() {
   const [stressLevel, setStressLevel] = useState<string | null>(null);
   const [audioPreferences, setAudioPreferences] = useState<string[]>([]);
+  const [preferredDuration, setPreferredDuration] = useState<string | null>(null);
   const [recommendedSession, setRecommendedSession] = useState<RecommendedSession | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
     const storedStressLevel = localStorage.getItem('userStressLevel');
     const storedAudioPreferences = localStorage.getItem('userAudioPreferences');
+    const storedSessionDuration = localStorage.getItem('userSessionDuration');
     
     if (storedStressLevel) {
       setStressLevel(storedStressLevel);
+    }
+    if (storedSessionDuration) {
+      setPreferredDuration(storedSessionDuration);
     }
     
     let currentAudioPrefs: string[] = [];
@@ -82,14 +100,14 @@ export default function MusicTherapyPage() {
       }
     }
     
-    setRecommendedSession(getRecommendedSession(storedStressLevel, currentAudioPrefs));
+    setRecommendedSession(getRecommendedSession(storedStressLevel, currentAudioPrefs, storedSessionDuration));
 
   }, []);
 
   const handleStartSession = () => {
     toast({
       title: "Starting Session (Placeholder)",
-      description: `Playing: ${recommendedSession?.title || 'your recommended session'}. Actual audio playback would start here.`,
+      description: `Playing: ${recommendedSession?.title || 'your recommended session'}. Duration: ${recommendedSession?.duration}. Actual audio playback would start here.`,
     });
   };
 
@@ -128,7 +146,7 @@ export default function MusicTherapyPage() {
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"
-                  data-ai-hint={recommendedSession.aiHint}
+                  data-ai-hint={recommendedSession.imageHint}
                 />
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                    <PlayCircle className="h-16 w-16 text-white/70 hover:text-white transition-colors" />
@@ -173,3 +191,4 @@ export default function MusicTherapyPage() {
     </div>
   );
 }
+
