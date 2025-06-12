@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Music, Search, Wand2, Sparkles, PlayCircle } from 'lucide-react';
 import Image from 'next/image';
-import { useToast } from "@/hooks/use-toast";
+import { useRouter } from 'next/navigation'; // Import useRouter
 
 interface RecommendedSession {
   title: string;
@@ -17,7 +17,7 @@ interface RecommendedSession {
 }
 
 const getRecommendedSession = (
-  stressLevel: string | null, 
+  stressLevel: string | null,
   audioPreferences: string[],
   preferredDuration: string | null
 ): RecommendedSession => {
@@ -29,7 +29,7 @@ const getRecommendedSession = (
   };
 
   const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature";
-  const baseDuration = "15 minutes"; 
+  const baseDuration = "15 minutes";
 
   if (stressLevel === 'Severely Stressed') {
     const duration = preferredDuration || "20 minutes";
@@ -63,22 +63,22 @@ const getRecommendedSession = (
       duration: duration,
       imageHint: "dynamic light"
     };
-  } else { 
+  } else {
      session.duration = preferredDuration || baseDuration;
      session.description = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${session.duration}.`;
   }
-  
+
   return session;
 };
 
 export default function MusicTherapyPage() {
+  const router = useRouter(); // Initialize useRouter
   const [stressLevel, setStressLevel] = useState<string | null>(null);
   const [audioPreferences, setAudioPreferences] = useState<string[]>([]);
   const [preferredDuration, setPreferredDuration] = useState<string | null>(null);
   const [enjoysVisuals, setEnjoysVisuals] = useState<string | null>(null);
   const [comfortableWithGames, setComfortableWithGames] = useState<string | null>(null);
   const [recommendedSession, setRecommendedSession] = useState<RecommendedSession | null>(null);
-  const { toast } = useToast();
 
   useEffect(() => {
     const storedStressLevel = localStorage.getItem('userStressLevel');
@@ -86,12 +86,12 @@ export default function MusicTherapyPage() {
     const storedSessionDuration = localStorage.getItem('userSessionDuration');
     const storedEnjoysVisuals = localStorage.getItem('userEnjoysVisuals');
     const storedComfortableWithGames = localStorage.getItem('userComfortableWithGames');
-    
+
     if (storedStressLevel) setStressLevel(storedStressLevel);
     if (storedSessionDuration) setPreferredDuration(storedSessionDuration);
     if (storedEnjoysVisuals) setEnjoysVisuals(storedEnjoysVisuals);
     if (storedComfortableWithGames) setComfortableWithGames(storedComfortableWithGames);
-    
+
     let currentAudioPrefs: string[] = [];
     if (storedAudioPreferences) {
       try {
@@ -101,31 +101,26 @@ export default function MusicTherapyPage() {
         console.error("Failed to parse stored audio preferences for daily session", e);
       }
     }
-    
+
     setRecommendedSession(getRecommendedSession(storedStressLevel, currentAudioPrefs, storedSessionDuration));
 
   }, []);
 
   const handleStartSession = () => {
-    let sessionDescription = `Playing: ${recommendedSession?.title || 'your recommended session'}. Duration: ${recommendedSession?.duration}.`;
-    
+    if (!recommendedSession) return;
+
+    const queryParams = new URLSearchParams();
+    queryParams.append('title', recommendedSession.title);
+    queryParams.append('duration', recommendedSession.duration);
+    queryParams.append('imageHint', recommendedSession.imageHint);
+
     const includeVisuals = enjoysVisuals === 'yes' || enjoysVisuals === 'sometimes';
     const includeGames = comfortableWithGames === 'yes' || comfortableWithGames === 'sometimes';
 
-    if (includeVisuals && includeGames) {
-      sessionDescription += " This session will be enhanced with calming visuals and a focus game.";
-    } else if (includeVisuals) {
-      sessionDescription += " This session will include calming visuals.";
-    } else if (includeGames) {
-      sessionDescription += " A focus game will be available during this session.";
-    } else {
-      sessionDescription += " Enjoy this pure audio experience.";
-    }
-    
-    toast({
-      title: "Starting Session (Placeholder)",
-      description: sessionDescription + " Actual audio, visuals, or game would start here.",
-    });
+    queryParams.append('visuals', String(includeVisuals));
+    queryParams.append('games', String(includeGames));
+
+    router.push(`/dashboard/session/active?${queryParams.toString()}`);
   };
 
   return (
@@ -136,7 +131,7 @@ export default function MusicTherapyPage() {
           Music Therapy
         </h1>
         <p className="text-muted-foreground font-body max-w-2xl">
-          Discover AI-curated playlists and sounds designed to enhance your mood, focus, or relaxation. 
+          Discover AI-curated playlists and sounds designed to enhance your mood, focus, or relaxation.
         </p>
       </header>
 
@@ -158,7 +153,7 @@ export default function MusicTherapyPage() {
                 <span>Approx. Duration: {recommendedSession.duration}</span>
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
-                <Image 
+                <Image
                   src={`https://placehold.co/600x300.png`}
                   alt={recommendedSession.title}
                   layout="fill"
@@ -185,10 +180,11 @@ export default function MusicTherapyPage() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {['For Sleep', 'For Focus', 'Stress Relief', 'Morning Energy', 'Ambient Worlds', 'Nature Escapes'].map(category => (
-            <Card 
-              key={category} 
+            <Card
+              key={category}
               className="p-6 border rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer bg-card hover:bg-muted/50"
-              onClick={() => toast({ title: "Explore (Placeholder)", description: `Navigating to ${category} category.`})}
+              // onClick={() => toast({ title: "Explore (Placeholder)", description: `Navigating to ${category} category.`})}
+              // Placeholder for actual navigation or content display for categories
             >
               <CardTitle className="font-semibold font-body text-lg">{category}</CardTitle>
               <CardDescription className="text-sm text-muted-foreground font-body mt-1">Sounds for {category.toLowerCase()}.</CardDescription>
@@ -196,7 +192,7 @@ export default function MusicTherapyPage() {
           ))}
         </div>
       </section>
-      
+
       {/* Create Your Custom Soundscape */}
       <section className="space-y-4">
          <h2 className="font-headline text-2xl flex items-center">
