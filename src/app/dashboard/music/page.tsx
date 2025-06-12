@@ -150,7 +150,7 @@ export default function MusicTherapyPage() {
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
                 <Image
-                  src={`https://source.unsplash.com/random/600x300/?${recommendedSession.imageHint.split(' ').slice(0,2).join(',')}`}
+                  src={`https://placehold.co/600x300.png`}
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"

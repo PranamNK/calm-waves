@@ -138,7 +138,7 @@ export function AppSidebar() {
           <Avatar className="h-8 w-8">
             <AvatarImage asChild>
                 <Image 
-                    src="https://source.unsplash.com/random/40x40/?avatar,user" 
+                    src="https://placehold.co/40x40.png" 
                     alt="User Avatar"
                     width={40} 
                     height={40}

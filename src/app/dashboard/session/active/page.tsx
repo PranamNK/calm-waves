@@ -104,25 +104,23 @@ export default function ActiveSessionPage() {
   }
 
   const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
-  const bgImageSrc = sessionImageHint ? `https://source.unsplash.com/random/1200x800/?${sessionImageHint.split(' ').slice(0,2).join(',')}` : `https://placehold.co/1200x800.png`;
+  const bgImageSrc = `https://placehold.co/1200x800.png`;
 
 
   return (
     <div className="flex flex-col min-h-screen animate-fade-in">
-      {(sessionImageHint || !bgImageSrc.startsWith('https')) && ( // Added check for non-placeholder bgImageSrc
-        <div className="absolute inset-0 z-[-1] overflow-hidden">
-          <Image
-            src={bgImageSrc}
-            alt="Session background"
-            layout="fill"
-            objectFit="cover"
-            data-ai-hint={sessionImageHint || "abstract background"}
-            className="opacity-30 blur-sm"
-            priority
-          />
-           <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
-        </div>
-      )}
+      <div className="absolute inset-0 z-[-1] overflow-hidden">
+        <Image
+          src={bgImageSrc}
+          alt="Session background"
+          layout="fill"
+          objectFit="cover"
+          data-ai-hint={sessionImageHint || "abstract background"}
+          className="opacity-30 blur-sm"
+          priority
+        />
+          <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
+      </div>
 
       <div className="flex-grow flex flex-col items-center justify-center p-4 md:p-8 relative z-10">
         <Card className="w-full max-w-2xl shadow-2xl bg-card/90 backdrop-blur-md">
