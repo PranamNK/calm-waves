@@ -106,11 +106,11 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="https://picsum.photos/seed/galaxy/600/350"
+            src="https://picsum.photos/seed/nebula/600/350"
             alt="Vibrant cosmic illustration"
             layout="fill"
             objectFit="cover"
-            data-ai-hint="cosmic galaxy vibrant"
+            data-ai-hint="cosmic nebula vibrant"
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
             priority
           />
