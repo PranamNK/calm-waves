@@ -24,7 +24,8 @@ export default function ActiveSessionPage() {
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
   const [sessionDuration, setSessionDuration] = useState<string | null>(null);
   const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null);
-  const [sessionImageHint, setSessionImageHint] = useState<string | null>(null); 
+  const [sessionImageHint, setSessionImageHint] = useState<string | null>(null);
+  const [localImageSrc, setLocalImageSrc] = useState<string>("/images/session/default-background.png");
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -35,11 +36,17 @@ export default function ActiveSessionPage() {
     setSessionDuration(searchParams.get('duration'));
     setSessionEnhancement(searchParams.get('enhancement'));
     const imageHintParam = searchParams.get('imageHint');
+    const localSrcParam = searchParams.get('localImageSrc');
+
     if (imageHintParam) {
         setSessionImageHint(imageHintParam);
     } else {
-        setSessionImageHint("abstract"); 
+        setSessionImageHint("abstract");
     }
+    if (localSrcParam) {
+        setLocalImageSrc(localSrcParam);
+    }
+
   }, [searchParams]);
 
   useEffect(() => {
@@ -106,22 +113,19 @@ export default function ActiveSessionPage() {
   }
 
   const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
-  const imageSeed = (sessionImageHint || "abstract").split(' ')[0];
-  const bgImageSrc = `https://placehold.co/1200x800.png`;
-
 
   return (
     <div className="flex flex-col min-h-screen animate-fade-in">
       <div className="absolute inset-0 z-[-1] overflow-hidden">
         <Image
-          src={bgImageSrc}
+          src={localImageSrc}
           alt="Session background"
           layout="fill"
           objectFit="cover"
           data-ai-hint={sessionImageHint || "abstract"} 
           className="opacity-30 blur-sm"
           priority
-          key={bgImageSrc} 
+          key={localImageSrc} 
         />
           <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
       </div>

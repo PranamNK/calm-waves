@@ -17,15 +17,14 @@ interface VisualItem {
   title: string;
   description: string;
   aiHint: string; 
-  placeholderSize: string; // e.g. "600x800"
 }
 
 const visualContentItems: VisualItem[] = [
-  { id: '1', type: 'image', src: `https://placehold.co/600x800.png`, alt: 'Flowing Ink', title: 'Ephemeral Flow', description: 'Watch vibrant inks dance and mingle.', aiHint: 'flowing ink', placeholderSize: '600x800' },
-  { id: '2', type: 'image', src: `https://placehold.co/600x800.png`, alt: 'Kinetic Sand', title: 'Sands of Time', description: 'Satisfying patterns in kinetic sand.', aiHint: 'kinetic sand', placeholderSize: '600x800' },
-  { id: '3', type: 'image', src: `https://placehold.co/600x800.png`, alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', audioSrc: '/audio/nature.mp3', aiHint: 'forest nature', placeholderSize: '600x800' },
-  { id: '4', type: 'image', src: `https://placehold.co/600x800.png`, alt: 'Mandala Animation', title: 'Cosmic Bloom', description: 'Hypnotic unfolding of a sacred geometry.', aiHint: 'mandala animation', placeholderSize: '600x800' },
-  { id: '5', type: 'image', src: `https://placehold.co/600x800.png`, alt: 'ASMR Tapping', title: 'Gentle Rhythms', description: 'Soothing taps on various surfaces.', audioSrc: '/audio/asmr_tapping.mp3', aiHint: 'asmr tapping', placeholderSize: '600x800' },
+  { id: '1', type: 'image', src: `/images/visuals/flowing-ink.png`, alt: 'Flowing Ink', title: 'Ephemeral Flow', description: 'Watch vibrant inks dance and mingle.', aiHint: 'flowing ink' },
+  { id: '2', type: 'image', src: `/images/visuals/kinetic-sand.png`, alt: 'Kinetic Sand', title: 'Sands of Time', description: 'Satisfying patterns in kinetic sand.', aiHint: 'kinetic sand' },
+  { id: '3', type: 'image', src: `/images/visuals/forest-nature.png`, alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', audioSrc: '/audio/nature.mp3', aiHint: 'forest nature' },
+  { id: '4', type: 'image', src: `/images/visuals/mandala-animation.png`, alt: 'Mandala Animation', title: 'Cosmic Bloom', description: 'Hypnotic unfolding of a sacred geometry.', aiHint: 'mandala animation' },
+  { id: '5', type: 'image', src: `/images/visuals/asmr-tapping.png`, alt: 'ASMR Tapping', title: 'Gentle Rhythms', description: 'Soothing taps on various surfaces.', audioSrc: '/audio/asmr_tapping.mp3', aiHint: 'asmr tapping' },
 ];
 
 
@@ -110,20 +109,24 @@ export function VisualContentReel() {
             className="transition-opacity duration-500 ease-in-out"
             priority={currentIndex === 0}
             data-ai-hint={currentItem.aiHint}
+            width={600} // Added width for local images
+            height={800} // Added height for local images
           />
         )}
-        {currentItem.type === 'video_placeholder' && (
+        {currentItem.type === 'video_placeholder' && ( // This case might not be used if all are local images now
           <div className="w-full h-full bg-muted flex flex-col items-center justify-center">
             <PlayCircle className="w-16 h-16 text-muted-foreground mb-2" />
             <p className="text-muted-foreground font-body">Video content placeholder</p>
-            <Image
+            <Image // Fallback placeholder if the actual video path is broken
               key={currentItem.id + '-ph'}
-              src={`https://placehold.co/${currentItem.placeholderSize.replace('x', '/')}.png`}
+              src={`/images/visuals/video-placeholder-${currentItem.aiHint.split(' ')[0]}.png`}
               alt={currentItem.alt}
               layout="fill"
               objectFit="cover"
               className="opacity-30"
               data-ai-hint={currentItem.aiHint}
+              width={600}
+              height={800}
             />
           </div>
         )}

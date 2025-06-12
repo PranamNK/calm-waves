@@ -138,7 +138,7 @@ export function AppSidebar() {
           <Avatar className="h-8 w-8">
             <AvatarImage asChild>
                 <Image
-                    src="https://placehold.co/40x40.png"
+                    src="/images/sidebar/avatar-user.png"
                     alt="User Avatar"
                     width={40}
                     height={40}

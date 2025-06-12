@@ -13,7 +13,8 @@ interface RecommendedSession {
   title: string;
   description: string;
   duration: string;
-  imageHint: string; 
+  imageHint: string;
+  localImageSrc: string;
 }
 
 const getRecommendedSession = (
@@ -25,7 +26,8 @@ const getRecommendedSession = (
     title: "General Relaxation Mix",
     description: `A balanced mix of calming sounds to help you unwind. Duration: ${preferredDuration || "15 minutes"}.`,
     duration: preferredDuration || "15 minutes",
-    imageHint: "calm" 
+    imageHint: "calm",
+    localImageSrc: "/images/music/session-calm.png"
   };
 
   const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature";
@@ -37,7 +39,8 @@ const getRecommendedSession = (
       title: "Deep Calm Anchor",
       description: `A ${duration} guided session with ${primaryPreference} sounds, designed to ground you and reduce intense stress. Focus on your breath.`,
       duration: duration,
-      imageHint: "serene meditation"
+      imageHint: "serene meditation",
+      localImageSrc: "/images/music/session-serene-meditation.png"
     };
   } else if (stressLevel === 'Moderately Stressed') {
     const duration = preferredDuration || "15 minutes";
@@ -45,7 +48,8 @@ const getRecommendedSession = (
       title: "Mindful Release",
       description: `A ${duration} session combining ${primaryPreference} ambiances with gentle melodies to ease tension and promote mindfulness.`,
       duration: duration,
-      imageHint: "peaceful landscape"
+      imageHint: "peaceful landscape",
+      localImageSrc: "/images/music/session-peaceful-landscape.png"
     };
   } else if (stressLevel === 'Mildly Stressed') {
     const duration = preferredDuration || "10 minutes";
@@ -53,7 +57,8 @@ const getRecommendedSession = (
       title: "Gentle Unwind",
       description: `A ${duration} soundscape featuring soothing ${primaryPreference} tones to help you relax and find a moment of peace.`,
       duration: duration,
-      imageHint: "soft nature"
+      imageHint: "soft nature",
+      localImageSrc: "/images/music/session-soft-nature.png"
     };
   } else if (stressLevel === 'Healthy') {
     const duration = preferredDuration || "10 minutes";
@@ -61,12 +66,14 @@ const getRecommendedSession = (
       title: "Focus & Flow Boost",
       description: `An energizing ${duration} ${primaryPreference} audio experience to enhance focus and uplift your mood.`,
       duration: duration,
-      imageHint: "abstract light"
+      imageHint: "abstract light",
+      localImageSrc: "/images/music/session-abstract-light.png"
     };
   } else {
      session.duration = preferredDuration || baseDuration;
      session.description = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${session.duration}.`;
      session.imageHint = session.imageHint || "calm abstract";
+     session.localImageSrc = session.localImageSrc || "/images/music/session-calm-abstract.png";
   }
 
   return session;
@@ -110,7 +117,8 @@ export default function MusicTherapyPage() {
     const queryParams = new URLSearchParams();
     queryParams.append('title', recommendedSession.title);
     queryParams.append('duration', recommendedSession.duration);
-    queryParams.append('imageHint', recommendedSession.imageHint.split(' ')[0]); 
+    queryParams.append('imageHint', recommendedSession.imageHint.split(' ')[0]);
+    queryParams.append('localImageSrc', recommendedSession.localImageSrc);
     if (sessionEnhancement) {
       queryParams.append('enhancement', sessionEnhancement);
     }
@@ -118,8 +126,6 @@ export default function MusicTherapyPage() {
     router.push(`/dashboard/session/active?${queryParams.toString()}`);
   };
   
-  const imageSeed = recommendedSession?.imageHint.split(' ')[0] || 'calm';
-
   return (
     <div className="space-y-10 animate-fade-in">
       <header className="space-y-2">
@@ -153,13 +159,13 @@ export default function MusicTherapyPage() {
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
                 <Image
-                  src={`https://placehold.co/600x300.png`}
+                  src={recommendedSession.localImageSrc}
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"
                   data-ai-hint={recommendedSession.imageHint} 
                   className="rounded-lg"
-                  key={recommendedSession.imageHint} 
+                  key={recommendedSession.localImageSrc} 
                 />
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                    <PlayCircle className="h-16 w-16 text-white/70 hover:text-white transition-colors" />

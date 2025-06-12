@@ -23,7 +23,6 @@ export default function WelcomePage() {
       document.documentElement.classList.remove('dark');
     }
 
-    // Listener for theme changes from other components (e.g., sidebar)
     const handleStorageChange = (event: StorageEvent) => {
       if (event.key === 'theme') {
         const newTheme = event.newValue;
@@ -51,7 +50,6 @@ export default function WelcomePage() {
       document.documentElement.classList.remove('dark');
       localStorage.setItem('theme', 'light');
     }
-    // Dispatch a storage event so other components can sync up
     window.dispatchEvent(new StorageEvent('storage', { key: 'theme', newValue: newIsDarkMode ? 'dark' : 'light' }));
   };
 
@@ -107,7 +105,7 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="https://placehold.co/600x350.png"
+            src="/images/welcome-hero-serene-mind.png"
             alt="Calming abstract imagery"
             layout="fill"
             objectFit="cover"
