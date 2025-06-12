@@ -89,11 +89,11 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="https://picsum.photos/seed/abstract/600/350"
+            src="https://picsum.photos/seed/serene/600/350"
             alt="Calming abstract imagery"
             layout="fill"
             objectFit="cover"
-            data-ai-hint="abstract waves"
+            data-ai-hint="serene mind"
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
             priority
           />
