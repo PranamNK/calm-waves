@@ -47,12 +47,13 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="https://placehold.co/600x350.png"
+            src="https://source.unsplash.com/random/600x350/?abstract,waves,calm"
             alt="Calming abstract waves"
             layout="fill"
             objectFit="cover"
             data-ai-hint="abstract waves calm"
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
+            priority
           />
            <div className="absolute inset-0 bg-black/20"></div>
         </div>
@@ -79,7 +80,7 @@ export default function WelcomePage() {
           </Button>
         </div>
         
-        <footer className="w-full text-center mt-8 text-sm text-foreground/50 pr-6">
+        <footer className="w-full text-right mt-8 text-sm text-foreground/50 pr-6">
           © {new Date().getFullYear()} CalmWaves. All rights reserved.
         </footer>
       </main>

@@ -18,7 +18,7 @@ interface RecommendedSession {
 
 const getRecommendedSession = (
   stressLevel: string | null,
-  audioPreferences: string[], // Kept for potential future use in description, though primary logic is stress & duration
+  audioPreferences: string[], 
   preferredDuration: string | null
 ): RecommendedSession => {
   let session: RecommendedSession = {
@@ -28,7 +28,7 @@ const getRecommendedSession = (
     imageHint: "calm abstract"
   };
 
-  const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature"; // Example usage
+  const primaryPreference = audioPreferences.length > 0 ? audioPreferences[0].toLowerCase() : "nature"; 
   const baseDuration = "15 minutes";
 
   if (stressLevel === 'Severely Stressed') {
@@ -76,18 +76,18 @@ export default function MusicTherapyPage() {
   const [stressLevel, setStressLevel] = useState<string | null>(null);
   const [audioPreferences, setAudioPreferences] = useState<string[]>([]);
   const [preferredDuration, setPreferredDuration] = useState<string | null>(null);
-  const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null); // New state
+  const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null); 
   const [recommendedSession, setRecommendedSession] = useState<RecommendedSession | null>(null);
 
   useEffect(() => {
     const storedStressLevel = localStorage.getItem('userStressLevel');
     const storedAudioPreferences = localStorage.getItem('userAudioPreferences');
     const storedSessionDuration = localStorage.getItem('userSessionDuration');
-    const storedSessionEnhancement = localStorage.getItem('userSessionEnhancement'); // Load new preference
+    const storedSessionEnhancement = localStorage.getItem('userSessionEnhancement'); 
 
     if (storedStressLevel) setStressLevel(storedStressLevel);
     if (storedSessionDuration) setPreferredDuration(storedSessionDuration);
-    if (storedSessionEnhancement) setSessionEnhancement(storedSessionEnhancement); // Set new preference
+    if (storedSessionEnhancement) setSessionEnhancement(storedSessionEnhancement); 
 
     let currentAudioPrefs: string[] = [];
     if (storedAudioPreferences) {
@@ -151,11 +151,12 @@ export default function MusicTherapyPage() {
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
                 <Image
-                  src={`https://placehold.co/600x300.png`}
+                  src={recommendedSession ? `https://source.unsplash.com/random/600x300/?${recommendedSession.imageHint.replace(/ /g, ',')}` : "https://source.unsplash.com/random/600x300/?calm,abstract"}
                   alt={recommendedSession.title}
                   layout="fill"
                   objectFit="cover"
                   data-ai-hint={recommendedSession.imageHint}
+                  className="rounded-lg"
                 />
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                    <PlayCircle className="h-16 w-16 text-white/70 hover:text-white transition-colors" />

@@ -23,7 +23,7 @@ export default function ActiveSessionPage() {
 
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
   const [sessionDuration, setSessionDuration] = useState<string | null>(null);
-  const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null); // New state
+  const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null); 
   const [sessionImageHint, setSessionImageHint] = useState<string | null>(null);
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
@@ -33,7 +33,7 @@ export default function ActiveSessionPage() {
   useEffect(() => {
     setSessionTitle(searchParams.get('title'));
     setSessionDuration(searchParams.get('duration'));
-    setSessionEnhancement(searchParams.get('enhancement')); // Read new param
+    setSessionEnhancement(searchParams.get('enhancement')); 
     setSessionImageHint(searchParams.get('imageHint'));
   }, [searchParams]);
 
@@ -80,6 +80,11 @@ export default function ActiveSessionPage() {
   const handleNextTrack = () => {
     setProgress(0);
     setCurrentTrackIndex((prevIndex) => (prevIndex + 1) % MOCK_PLAYLIST.length);
+    if (!isPlaying && progress < 100) { // If paused and skipping, start playing new track
+        setIsPlaying(true);
+    } else if (progress >= 100) { // If current track was finished, ensure it starts playing
+        setIsPlaying(true);
+    }
   };
 
   const handleEndSession = () => {
@@ -96,18 +101,20 @@ export default function ActiveSessionPage() {
   }
 
   const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
+  const bgImageSrc = sessionImageHint ? `https://source.unsplash.com/random/1200x800/?${sessionImageHint.replace(/ /g, ',')}` : "https://source.unsplash.com/random/1200x800/?abstract,calm";
 
   return (
     <div className="flex flex-col min-h-screen animate-fade-in">
       {sessionImageHint && (
         <div className="absolute inset-0 z-[-1] overflow-hidden">
           <Image
-            src={`https://placehold.co/1200x800.png`}
+            src={bgImageSrc}
             alt="Session background"
             layout="fill"
             objectFit="cover"
             data-ai-hint={sessionImageHint || "abstract calm"}
             className="opacity-30 blur-sm"
+            priority
           />
            <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
         </div>
@@ -134,7 +141,7 @@ export default function ActiveSessionPage() {
                 <Button variant="ghost" size="icon" onClick={handlePlayPause} aria-label={isPlaying ? "Pause" : "Play"}>
                   {isPlaying ? <Pause className="h-8 w-8 text-primary" /> : <Play className="h-8 w-8 text-primary" />}
                 </Button>
-                <Button variant="ghost" size="icon" onClick={handleNextTrack} aria-label="Next Track" disabled={currentTrackIndex === MOCK_PLAYLIST.length -1 && progress >= 100}>
+                <Button variant="ghost" size="icon" onClick={handleNextTrack} aria-label="Next Track" disabled={currentTrackIndex === MOCK_PLAYLIST.length -1 && progress >= 100 && !isPlaying}>
                   <SkipForward className="h-7 w-7 text-primary" />
                 </Button>
               </div>

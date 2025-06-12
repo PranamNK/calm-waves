@@ -82,6 +82,8 @@ export function AppSidebar() {
       localStorage.setItem('theme', 'light');
     }
     setIsDarkMode(newIsDarkMode);
+     // Dispatch a storage event so other components (like settings page) can react
+    window.dispatchEvent(new StorageEvent('storage', { key: 'theme', newValue: newIsDarkMode ? 'dark' : 'light' }));
   };
 
   return (
@@ -135,7 +137,7 @@ export function AppSidebar() {
         
         <div className="flex items-center gap-2 p-2 rounded-md hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center">
           <Avatar className="h-8 w-8">
-            <AvatarImage src="https://placehold.co/40x40.png" alt="User Avatar" data-ai-hint="avatar user" />
+            <AvatarImage src="https://source.unsplash.com/random/40x40/?avatar,user" alt="User Avatar" data-ai-hint="avatar user" />
             <AvatarFallback>
               <UserCircle2 />
             </AvatarFallback>

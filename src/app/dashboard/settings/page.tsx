@@ -92,7 +92,7 @@ export default function SettingsPage() {
         <CardContent className="space-y-6">
           <div className="flex items-center space-x-4">
             <Avatar className="h-20 w-20">
-              <AvatarImage src="https://placehold.co/100x100.png" alt="User Avatar" data-ai-hint="avatar person" />
+              <AvatarImage src="https://source.unsplash.com/random/100x100/?avatar,person" alt="User Avatar" data-ai-hint="avatar person" />
               <AvatarFallback>
                 <UserCircle2 className="h-10 w-10" />
               </AvatarFallback>

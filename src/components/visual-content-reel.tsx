@@ -20,11 +20,11 @@ interface VisualItem {
 }
 
 const visualContentItems: VisualItem[] = [
-  { id: '1', type: 'image', src: 'https://placehold.co/600x800.png', alt: 'Flowing Ink', title: 'Ephemeral Flow', description: 'Watch vibrant inks dance and mingle.', aiHint: 'flowing ink abstract' },
-  { id: '2', type: 'image', src: 'https://placehold.co/600x800.png', alt: 'Kinetic Sand', title: 'Sands of Time', description: 'Satisfying patterns in kinetic sand.', aiHint: 'kinetic sand satisfying' },
-  { id: '3', type: 'image', src: 'https://placehold.co/600x800.png', alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', audioSrc: '/audio/nature.mp3', aiHint: 'forest nature' },
-  { id: '4', type: 'image', src: 'https://placehold.co/600x800.png', alt: 'Mandala Animation', title: 'Cosmic Bloom', description: 'Hypnotic unfolding of a sacred geometry.', aiHint: 'mandala animation' },
-  { id: '5', type: 'image', src: 'https://placehold.co/600x800.png', alt: 'ASMR Tapping', title: 'Gentle Rhythms', description: 'Soothing taps on various surfaces.', audioSrc: '/audio/asmr_tapping.mp3', aiHint: 'ASMR tapping' },
+  { id: '1', type: 'image', src: 'https://source.unsplash.com/random/600x800/?flowing,ink,abstract', alt: 'Flowing Ink', title: 'Ephemeral Flow', description: 'Watch vibrant inks dance and mingle.', aiHint: 'flowing ink abstract' },
+  { id: '2', type: 'image', src: 'https://source.unsplash.com/random/600x800/?kinetic,sand,satisfying', alt: 'Kinetic Sand', title: 'Sands of Time', description: 'Satisfying patterns in kinetic sand.', aiHint: 'kinetic sand satisfying' },
+  { id: '3', type: 'image', src: 'https://source.unsplash.com/random/600x800/?forest,nature', alt: 'Nature Scene', title: 'Forest Whisper', description: 'A gentle breeze through sunlit leaves.', audioSrc: '/audio/nature.mp3', aiHint: 'forest nature' },
+  { id: '4', type: 'image', src: 'https://source.unsplash.com/random/600x800/?mandala,animation', alt: 'Mandala Animation', title: 'Cosmic Bloom', description: 'Hypnotic unfolding of a sacred geometry.', aiHint: 'mandala animation' },
+  { id: '5', type: 'image', src: 'https://source.unsplash.com/random/600x800/?ASMR,tapping', alt: 'ASMR Tapping', title: 'Gentle Rhythms', description: 'Soothing taps on various surfaces.', audioSrc: '/audio/asmr_tapping.mp3', aiHint: 'ASMR tapping' },
 ];
 
 export function VisualContentReel() {
@@ -100,21 +100,28 @@ export function VisualContentReel() {
       <CardContent className="p-0 relative aspect-[3/4]"> {/* Common aspect ratio for reels */}
         {currentItem.type === 'image' && (
           <Image
+            key={currentItem.id} // Add key for proper re-rendering on src change
             src={currentItem.src}
             alt={currentItem.alt}
             layout="fill"
             objectFit="cover"
             className="transition-opacity duration-500 ease-in-out"
-            priority={currentIndex === 0} // Prioritize loading the first image
+            priority={currentIndex === 0} 
             data-ai-hint={currentItem.aiHint}
           />
         )}
-        {/* Placeholder for video type */}
         {currentItem.type === 'video_placeholder' && (
           <div className="w-full h-full bg-muted flex flex-col items-center justify-center">
             <PlayCircle className="w-16 h-16 text-muted-foreground mb-2" />
             <p className="text-muted-foreground font-body">Video content placeholder</p>
-            <Image src={currentItem.src} alt={currentItem.alt} layout="fill" objectFit="cover" className="opacity-30" data-ai-hint={currentItem.aiHint} />
+            <Image 
+              key={currentItem.id + '-ph'} // Add key for proper re-rendering on src change
+              src={currentItem.src} 
+              alt={currentItem.alt} 
+              layout="fill" 
+              objectFit="cover" 
+              className="opacity-30" 
+              data-ai-hint={currentItem.aiHint} />
           </div>
         )}
         
