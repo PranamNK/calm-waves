@@ -3,11 +3,10 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
 import { CheckSquare, Activity } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation'; 
+import { cn } from '@/lib/utils';
 
 const assessmentQuestions = [
   { id: 'q1', text: 'How would you rate your sleep quality recently?', options: ['Very Poor', 'Poor', 'Fair', 'Good', 'Very Good'], scores: { "Very Poor": 1, "Poor": 2, "Fair": 3, "Good": 4, "Very Good": 5 } },
@@ -49,46 +48,52 @@ export default function StressAssessmentPage() {
   const handleSubmit = () => {
     const stressLevel = calculateStressLevel();
     console.log('Assessment Answers:', answers, 'Calculated Score & Level:', stressLevel);
-    // Pass stressLevel to the next page via query parameter
+    localStorage.setItem('userStressLevel', stressLevel);
     router.push(`/onboarding/preferences?stressLevel=${encodeURIComponent(stressLevel)}`); 
   };
 
   const allQuestionsAnswered = Object.keys(answers).length === assessmentQuestions.length;
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-6 bg-gradient-to-br from-background via-primary/10 to-accent/10 animate-fade-in">
+    <div className="flex min-h-screen items-center justify-center p-4 md:p-6 bg-gradient-to-br from-background via-primary/10 to-accent/10 animate-fade-in">
       <Card className="w-full max-w-2xl shadow-2xl bg-card/90 backdrop-blur-sm">
         <CardHeader className="text-center">
           <Activity className="mx-auto h-12 w-12 text-primary mb-3" />
           <CardTitle className="font-headline text-3xl">Stress Level Assessment</CardTitle>
           <CardDescription className="font-body">
-            Please answer the following questions to help us understand your current well-being.
+            Answer these questions to help us understand your current well-being. Your responses shape your CalmWaves experience.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-8 py-6 px-4 md:px-8 max-h-[60vh] overflow-y-auto">
+        <CardContent className="space-y-6 py-6 px-4 md:px-6 max-h-[65vh] overflow-y-auto">
           {assessmentQuestions.map((question, index) => (
-            <div key={question.id} className="space-y-3 p-4 rounded-lg border bg-background/50 shadow-sm">
-              <p className="font-body font-semibold text-md text-foreground">
+            <div key={question.id} className="p-5 rounded-xl border bg-card shadow-lg transition-shadow hover:shadow-xl">
+              <p className="font-body font-semibold text-lg text-foreground mb-4">
                 {index + 1}. {question.text}
               </p>
-              <RadioGroup
-                onValueChange={(value) => handleAnswerChange(question.id, value)}
-                value={answers[question.id]}
-                className="space-y-2"
-              >
+              <div className="flex flex-wrap gap-3 justify-center sm:justify-start">
                 {question.options.map(option => (
-                  <div key={option} className="flex items-center space-x-2 p-2 rounded-md hover:bg-muted transition-colors">
-                    <RadioGroupItem value={option} id={`${question.id}-${option}`} />
-                    <Label htmlFor={`${question.id}-${option}`} className="font-body font-normal cursor-pointer flex-1">
-                      {option}
-                    </Label>
-                  </div>
+                  <Button
+                    key={option}
+                    variant={answers[question.id] === option ? 'default' : 'outline'}
+                    onClick={() => handleAnswerChange(question.id, option)}
+                    className={cn(
+                      "font-body h-auto flex-grow min-w-[120px] py-2.5 px-3 text-sm transition-all duration-150 ease-in-out",
+                      answers[question.id] === option 
+                        ? "ring-2 ring-primary ring-offset-2 ring-offset-background" 
+                        : "hover:bg-accent/10"
+                    )}
+                  >
+                    {option}
+                  </Button>
                 ))}
-              </RadioGroup>
+              </div>
             </div>
           ))}
         </CardContent>
-        <CardFooter className="flex justify-center pt-6">
+        <CardFooter className="flex flex-col items-center pt-6 space-y-3">
+          {!allQuestionsAnswered && (
+            <p className="text-xs text-muted-foreground font-body">Please answer all questions to proceed.</p>
+          )}
           <Button 
             onClick={handleSubmit} 
             className="w-full max-w-xs bg-primary text-primary-foreground hover:bg-primary/90 font-body text-lg py-3"
@@ -102,4 +107,3 @@ export default function StressAssessmentPage() {
     </div>
   );
 }
-    
