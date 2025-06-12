@@ -106,11 +106,11 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="https://placehold.co/600x350.png"
-            alt="Abstract calming image placeholder"
+            src="/images/hero-brain-hand.jpg"
+            alt="Glowing brain illustration held in a supportive hand, symbolizing mental wellness and care."
             layout="fill"
             objectFit="cover"
-            data-ai-hint="cosmic brain galaxy"
+            data-ai-hint="mental wellness brain"
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
             priority
           />
