@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { AppLogo } from '@/components/app-logo';
-import { Globe, ChevronDown, Zap, Brain, HeartHandshake, ChevronRight, Sun, Moon } from 'lucide-react';
+import { Globe, ChevronDown, Zap, Brain, HeartHandshake, ChevronRight, Sun, Moon, Smile } from 'lucide-react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useState, useEffect } from 'react';
@@ -21,6 +21,18 @@ export default function WelcomePage() {
       document.documentElement.classList.remove('dark');
       setIsDarkMode(false);
     }
+    
+    // Ensure body background updates correctly based on initial theme
+    // This handles the case where the component mounts after initial HTML load
+    const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    if (currentTheme === 'dark') {
+      document.body.style.setProperty('--gradient-start', 'hsl(270, 80%, 20%)');
+      document.body.style.setProperty('--gradient-end', 'hsl(258, 36%, 10%)');
+    } else {
+      document.body.style.setProperty('--gradient-start', 'hsl(250, 50%, 95%)');
+      document.body.style.setProperty('--gradient-end', 'hsl(220, 50%, 98%)');
+    }
+
   }, []);
 
   const toggleTheme = () => {
@@ -28,9 +40,15 @@ export default function WelcomePage() {
     if (newIsDarkMode) {
       document.documentElement.classList.add('dark');
       localStorage.setItem('theme', 'dark');
+      // Update CSS variables for dark mode gradient
+      document.body.style.setProperty('--gradient-start', 'hsl(270, 80%, 20%)');
+      document.body.style.setProperty('--gradient-end', 'hsl(258, 36%, 10%)');
     } else {
       document.documentElement.classList.remove('dark');
       localStorage.setItem('theme', 'light');
+      // Update CSS variables for light mode gradient
+      document.body.style.setProperty('--gradient-start', 'hsl(250, 50%, 95%)');
+      document.body.style.setProperty('--gradient-end', 'hsl(220, 50%, 98%)');
     }
     setIsDarkMode(newIsDarkMode);
     // Dispatch a storage event so other components can react if needed
@@ -56,8 +74,8 @@ export default function WelcomePage() {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center p-6 bg-gradient-to-br from-background via-primary/10 to-accent/10 animate-fade-in">
-      <header className="absolute top-6 right-6 flex items-center space-x-2">
+    <div className="flex flex-col min-h-screen items-center justify-center p-6 bg-gradient-to-br from-[var(--gradient-start)] via-primary/10 to-[var(--gradient-end)] animate-fade-in">
+      <header className="absolute top-6 right-6 flex items-center space-x-2 z-10">
         <Button
             variant="ghost"
             size="icon"
@@ -77,9 +95,12 @@ export default function WelcomePage() {
       <main className="flex flex-col items-center text-center space-y-8 max-w-3xl">
         <AppLogo className="mb-2" iconClassName="h-16 w-16" textClassName="text-5xl" />
         
-        <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-foreground/90">
-          Welcome to CalmWaves
-        </h1>
+        <div className="flex items-center justify-center space-x-3">
+          <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-foreground/90">
+            Welcome to CalmWaves
+          </h1>
+          <Smile className="h-10 w-10 text-accent animate-float" />
+        </div>
         <p className="font-body text-lg md:text-xl text-foreground/70 max-w-xl">
           Your personal guide to relaxation, focus, and emotional support. Discover a calmer, more centered you.
         </p>
