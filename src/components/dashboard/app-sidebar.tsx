@@ -19,7 +19,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from '../ui/button';
 import { useEffect, useState } from 'react';
-import Image from 'next/image'; 
+import Image from 'next/image';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: Home },
@@ -33,10 +33,10 @@ const settingsItem = { href: '/dashboard/settings', label: 'Settings', icon: Set
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const { state: sidebarState } = useSidebar(); 
+  const { state: sidebarState } = useSidebar();
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [displayName, setDisplayName] = useState('User Name');
-  const [displayEmail, setDisplayEmail] = useState('user@example.com'); 
+  const [displayEmail, setDisplayEmail] = useState('user@example.com');
 
   useEffect(() => {
     const storedTheme = localStorage.getItem('theme');
@@ -111,7 +111,7 @@ export function AppSidebar() {
       <SidebarFooter className="p-2 space-y-2">
         <SidebarMenu>
            <SidebarMenuItem>
-             <SidebarMenuButton 
+             <SidebarMenuButton
                 onClick={toggleTheme}
                 tooltip={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
                 className="w-full"
@@ -122,7 +122,7 @@ export function AppSidebar() {
           </SidebarMenuItem>
           <SidebarMenuItem>
             <Link href={settingsItem.href}>
-              <SidebarMenuButton 
+              <SidebarMenuButton
                 isActive={pathname === settingsItem.href}
                 tooltip={settingsItem.label}
                 className="w-full"
@@ -133,16 +133,16 @@ export function AppSidebar() {
             </Link>
           </SidebarMenuItem>
         </SidebarMenu>
-        
+
         <div className="flex items-center gap-2 p-2 rounded-md hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center">
           <Avatar className="h-8 w-8">
             <AvatarImage asChild>
-                <Image 
-                    src="https://source.unsplash.com/40x40/?avatar,user" 
+                <Image
+                    src="https://placehold.co/40x40.png"
                     alt="User Avatar"
-                    width={40} 
+                    width={40}
                     height={40}
-                    data-ai-hint="avatar user" 
+                    data-ai-hint="avatar user"
                     className="rounded-full"
                 />
             </AvatarImage>
@@ -165,4 +165,3 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
-    

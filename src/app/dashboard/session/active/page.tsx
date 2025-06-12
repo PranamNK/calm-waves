@@ -23,8 +23,8 @@ export default function ActiveSessionPage() {
 
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
   const [sessionDuration, setSessionDuration] = useState<string | null>(null);
-  const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null); 
-  const [sessionImageHint, setSessionImageHint] = useState<string | null>(null); // Expects comma-separated keywords
+  const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null);
+  const [sessionImageHint, setSessionImageHint] = useState<string | null>(null); // Expects a single, generic keyword
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -33,10 +33,12 @@ export default function ActiveSessionPage() {
   useEffect(() => {
     setSessionTitle(searchParams.get('title'));
     setSessionDuration(searchParams.get('duration'));
-    setSessionEnhancement(searchParams.get('enhancement')); 
-    const imageHintParam = searchParams.get('imageHint'); // Already comma-separated from music page
+    setSessionEnhancement(searchParams.get('enhancement'));
+    const imageHintParam = searchParams.get('imageHint');
     if (imageHintParam) {
         setSessionImageHint(imageHintParam);
+    } else {
+        setSessionImageHint("abstract"); // Fallback generic hint
     }
   }, [searchParams]);
 
@@ -49,15 +51,15 @@ export default function ActiveSessionPage() {
             clearInterval(timer);
             if (currentTrackIndex < MOCK_PLAYLIST.length - 1) {
                setCurrentTrackIndex(prev => prev + 1);
-               return 0; 
+               return 0;
             } else {
-                setIsPlaying(false); 
+                setIsPlaying(false);
                 return 100;
             }
           }
-          return prevProgress + 5; 
+          return prevProgress + 5;
         });
-      }, 1000); 
+      }, 1000);
     } else if (!isPlaying && progress < 100) {
       clearInterval(timer);
     } else if (progress >= 100) {
@@ -71,11 +73,11 @@ export default function ActiveSessionPage() {
   }, [isPlaying, progress, currentTrackIndex]);
 
   const handlePlayPause = () => {
-    if (progress >= 100 && currentTrackIndex === MOCK_PLAYLIST.length -1) { 
+    if (progress >= 100 && currentTrackIndex === MOCK_PLAYLIST.length -1) {
         setCurrentTrackIndex(0);
         setProgress(0);
-    } else if (progress >= 100) { 
-        handleNextTrack(); 
+    } else if (progress >= 100) {
+        handleNextTrack();
     }
     setIsPlaying(!isPlaying);
   };
@@ -83,9 +85,9 @@ export default function ActiveSessionPage() {
   const handleNextTrack = () => {
     setProgress(0);
     setCurrentTrackIndex((prevIndex) => (prevIndex + 1) % MOCK_PLAYLIST.length);
-    if (!isPlaying && progress < 100) { 
+    if (!isPlaying && progress < 100) {
         setIsPlaying(true);
-    } else if (progress >= 100) { 
+    } else if (progress >= 100) {
         setIsPlaying(true);
     }
   };
@@ -104,7 +106,8 @@ export default function ActiveSessionPage() {
   }
 
   const currentTrackName = MOCK_PLAYLIST[currentTrackIndex];
-  const bgImageSrc = `https://source.unsplash.com/1200x800/?${sessionImageHint || 'abstract,background'}`;
+  // Use a very generic keyword for Unsplash to maximize chances of getting an image
+  const bgImageSrc = `https://source.unsplash.com/1200x800/?${sessionImageHint || 'abstract'}`;
 
 
   return (
@@ -115,9 +118,10 @@ export default function ActiveSessionPage() {
           alt="Session background"
           layout="fill"
           objectFit="cover"
-          data-ai-hint={sessionImageHint || "abstract background"}
+          data-ai-hint={sessionImageHint || "abstract"} // Keep hint for reference
           className="opacity-30 blur-sm"
           priority
+          key={bgImageSrc} // Add key to force re-render on src change
         />
           <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
       </div>
@@ -132,7 +136,7 @@ export default function ActiveSessionPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6 text-center">
-            
+
             <div className="p-6 bg-muted/50 rounded-lg border shadow-inner space-y-4">
               <div className="flex items-center justify-center space-x-2 text-accent">
                 <Music2 className="h-5 w-5" />
@@ -170,7 +174,7 @@ export default function ActiveSessionPage() {
           </CardContent>
         </Card>
       </div>
-      
+
       <footer className="sticky bottom-0 p-4 bg-background/80 backdrop-blur-sm border-t border-border text-center z-20">
         <Button
           onClick={handleEndSession}

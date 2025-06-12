@@ -15,7 +15,7 @@ export default function WelcomePage() {
   useEffect(() => {
     const storedTheme = localStorage.getItem('theme');
     const initialIsDark = storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    
+
     setIsDarkMode(initialIsDark);
     if (initialIsDark) {
       document.documentElement.classList.add('dark');
@@ -76,12 +76,12 @@ export default function WelcomePage() {
 
       <main className="flex flex-col items-center text-center space-y-8 max-w-3xl">
         <AppLogo className="mb-2" iconClassName="h-16 w-16" textClassName="text-5xl" />
-        
+
         <div className="flex items-center justify-center space-x-3">
           <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-foreground/90">
             Welcome to CalmWaves
           </h1>
-          <Brain className="h-10 w-10 text-primary animate-float" /> 
+          <Brain className="h-10 w-10 text-primary animate-float" />
         </div>
         <p className="font-body text-lg md:text-xl text-foreground/70 max-w-xl">
           Your personal guide to relaxation, focus, and emotional support. Discover a calmer, more centered you.
@@ -89,17 +89,17 @@ export default function WelcomePage() {
 
         <div className="relative w-full max-w-md h-56 rounded-lg overflow-hidden shadow-xl my-4">
           <Image
-            src="https://source.unsplash.com/600x350/?abstract,waves"
+            src="https://placehold.co/600x350.png"
             alt="Calming abstract imagery"
             layout="fill"
             objectFit="cover"
-            data-ai-hint="abstract waves" 
+            data-ai-hint="abstract waves"
             className="transform hover:scale-105 transition-transform duration-500 ease-in-out"
             priority
           />
            <div className="absolute inset-0 bg-black/10 dark:bg-black/20"></div>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 w-full">
           {benefits.map((benefit) => (
             <Card key={benefit.title} className="bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-shadow">
@@ -121,7 +121,7 @@ export default function WelcomePage() {
             </Link>
           </Button>
         </div>
-        
+
         <footer className="w-full text-center mt-8 text-sm text-foreground/50 pr-6">
           © {new Date().getFullYear()} CalmWaves. All rights reserved.
         </footer>

@@ -12,12 +12,12 @@ import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { UserCog, Palette, Languages, Bell, ShieldQuestion, LogOut, Trash2, MessageSquare, Camera, UserCircle2 } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
-import Image from 'next/image'; 
+import Image from 'next/image';
 
 export default function SettingsPage() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [userName, setUserName] = useState('User Name');
-  const [email, setEmail] = useState('user@example.com'); 
+  const [email, setEmail] = useState('user@example.com');
   const { toast } = useToast();
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function SettingsPage() {
 
     const storedName = localStorage.getItem('userName');
     if (storedName) setUserName(storedName);
-    
+
   }, []);
 
   const toggleTheme = (checked: boolean) => {
@@ -60,7 +60,7 @@ export default function SettingsPage() {
       description: "Your name has been updated. You should see this change reflected in the sidebar.",
     });
   };
-  
+
   const handleChangePicture = () => {
     toast({
       title: "Feature Coming Soon!",
@@ -89,12 +89,12 @@ export default function SettingsPage() {
           <div className="flex items-center space-x-4">
             <Avatar className="h-20 w-20">
               <AvatarImage asChild>
-                <Image 
-                    src="https://source.unsplash.com/100x100/?avatar,person" 
+                <Image
+                    src="https://placehold.co/100x100.png"
                     alt="User Avatar"
-                    width={100} 
+                    width={100}
                     height={100}
-                    data-ai-hint="avatar person" 
+                    data-ai-hint="avatar person"
                     className="rounded-full"
                 />
               </AvatarImage>
@@ -132,8 +132,8 @@ export default function SettingsPage() {
               <Label htmlFor="theme" className="font-body flex items-center"><Palette className="mr-2 h-4 w-4 text-muted-foreground" />App Theme</Label>
               <p className="text-xs text-muted-foreground font-body">Choose between light or dark mode.</p>
             </div>
-            <Switch 
-              id="theme" 
+            <Switch
+              id="theme"
               aria-label="Toggle theme"
               checked={isDarkMode}
               onCheckedChange={toggleTheme}
@@ -211,4 +211,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-    

@@ -56,7 +56,7 @@ export default function MoodJourneyPage() {
             </CardHeader>
             <CardContent>
               <div className="h-72 w-full bg-muted/50 rounded-lg flex items-center justify-center border p-4 relative">
-                <Image src="https://source.unsplash.com/600x300/?line,chart" alt="Mood chart placeholder" layout="fill" objectFit="cover" data-ai-hint="line chart" className="rounded-md"/>
+                <Image src="https://placehold.co/600x300.png" alt="Mood chart placeholder" layout="fill" objectFit="cover" data-ai-hint="line chart" className="rounded-md"/>
               </div>
                <p className="text-xs text-muted-foreground font-body mt-2 text-center">This is a placeholder for your mood chart. Actual data visualization will appear here.</p>
             </CardContent>
@@ -70,7 +70,7 @@ export default function MoodJourneyPage() {
             </CardHeader>
             <CardContent>
                <div className="h-72 w-full bg-muted/50 rounded-lg flex items-center justify-center border p-4 relative">
-                <Image src="https://source.unsplash.com/600x300/?bar,chart" alt="Mood chart placeholder" layout="fill" objectFit="cover" data-ai-hint="bar chart" className="rounded-md"/>
+                <Image src="https://placehold.co/600x300.png" alt="Mood chart placeholder" layout="fill" objectFit="cover" data-ai-hint="bar chart" className="rounded-md"/>
               </div>
               <p className="text-xs text-muted-foreground font-body mt-2 text-center">Monthly data visualization will appear here.</p>
             </CardContent>
@@ -84,7 +84,7 @@ export default function MoodJourneyPage() {
             </CardHeader>
             <CardContent>
                <div className="h-72 w-full bg-muted/50 rounded-lg flex items-center justify-center border p-4 relative">
-                <Image src="https://source.unsplash.com/600x300/?dashboard,graph" alt="Mood chart placeholder" layout="fill" objectFit="cover" data-ai-hint="dashboard graph" className="rounded-md"/>
+                <Image src="https://placehold.co/600x300.png" alt="Mood chart placeholder" layout="fill" objectFit="cover" data-ai-hint="dashboard graph" className="rounded-md"/>
               </div>
               <p className="text-xs text-muted-foreground font-body mt-2 text-center">Overall mood data visualization will appear here.</p>
             </CardContent>
