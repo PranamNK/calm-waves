@@ -80,7 +80,7 @@ export default function WelcomePage() {
         </div>
       </main>
 
-      <footer className="absolute bottom-6 text-center text-sm text-foreground/50">
+      <footer className="absolute bottom-6 right-6 text-sm text-foreground/50">
         © {new Date().getFullYear()} CalmWaves. All rights reserved.
       </footer>
     </div>
