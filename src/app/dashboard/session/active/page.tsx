@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Headphones, MonitorPlay, Puzzle, Hourglass, ArrowLeftCircle, Play, Pause, SkipForward, Music2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
 const MOCK_PLAYLIST = [
   "Gentle Waves of Calm",
@@ -20,13 +20,13 @@ const MOCK_PLAYLIST = [
 export default function ActiveSessionPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
   const [sessionDuration, setSessionDuration] = useState<string | null>(null);
   const [sessionEnhancement, setSessionEnhancement] = useState<string | null>(null);
   const [backgroundImageSrc, setBackgroundImageSrc] = useState<string>('');
   const [dataAiHint, setDataAiHint] = useState<string>('abstract');
-
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -36,67 +36,105 @@ export default function ActiveSessionPage() {
     setSessionTitle(searchParams.get('title'));
     setSessionDuration(searchParams.get('duration'));
     setSessionEnhancement(searchParams.get('enhancement'));
-    const imageSeedParam = searchParams.get('imageSeed') || 'calm'; // Default seed
+    const imageSeedParam = searchParams.get('imageSeed') || 'calm';
     setDataAiHint(imageSeedParam);
 
-    // Fullscreen background image dimensions
     const bgWidth = 1920;
     const bgHeight = 1080;
     setBackgroundImageSrc(`https://picsum.photos/seed/${imageSeedParam}/${bgWidth}/${bgHeight}`);
-
   }, [searchParams]);
 
+  // Effect for controlling audio playback
+  useEffect(() => {
+    const audioElement = audioRef.current;
+    if (audioElement) {
+      if (isPlaying) {
+        audioElement.play().catch(error => {
+          console.error("Audio play failed (user interaction might be needed first):", error);
+          // If autoplay fails, we might want to set isPlaying to false
+          // depending on desired UX, but for now, we log it.
+        });
+      } else {
+        audioElement.pause();
+      }
+    }
+  }, [isPlaying]);
+
+  // Effect for restarting audio when track changes (even if it's the same audio file looping)
+  useEffect(() => {
+    const audioElement = audioRef.current;
+    if (audioElement && isPlaying) {
+      audioElement.currentTime = 0;
+      audioElement.play().catch(error => console.error("Audio restart/play failed:", error));
+    }
+  }, [currentTrackIndex, isPlaying]);
+
+
+  // Effect for progress simulation and playlist logic
   useEffect(() => {
     let timer: NodeJS.Timeout;
     if (isPlaying && progress < 100) {
       timer = setInterval(() => {
         setProgress((prevProgress) => {
-          if (prevProgress >= 100) {
+          const newProgress = prevProgress + 5; // Simulate progress
+          if (newProgress >= 100) {
             clearInterval(timer);
-            if (currentTrackIndex < MOCK_PLAYLIST.length - 1) {
-               setCurrentTrackIndex(prev => prev + 1);
-               return 0;
-            } else {
-                setIsPlaying(false);
-                return 100;
-            }
+            return 100;
           }
-          return prevProgress + 5; // Simulating progress
+          return newProgress;
         });
       }, 1000); // Update progress every second
-    } else if (!isPlaying && progress < 100) {
+    } else if (progress >= 100 && isPlaying) { // Current track finished
       clearInterval(timer);
-    } else if (progress >= 100) {
-        if (currentTrackIndex < MOCK_PLAYLIST.length - 1) {
-            // Ready for next track
-        } else {
-            setIsPlaying(false); // All tracks finished
-        }
+      if (currentTrackIndex < MOCK_PLAYLIST.length - 1) {
+        setCurrentTrackIndex(prev => prev + 1);
+        setProgress(0); // Reset progress for new track
+      } else { // Playlist ended
+        setIsPlaying(false); // Stop music
+      }
+    } else { // Not playing or already at 100% but paused
+      clearInterval(timer);
     }
     return () => clearInterval(timer);
   }, [isPlaying, progress, currentTrackIndex]);
 
   const handlePlayPause = () => {
-    if (progress >= 100 && currentTrackIndex === MOCK_PLAYLIST.length -1) { // Playlist ended
-        setCurrentTrackIndex(0);
-        setProgress(0);
-    } else if (progress >= 100) { // Current track ended, move to next
-        handleNextTrack();
+    const playlistEnded = progress >= 100 && currentTrackIndex === MOCK_PLAYLIST.length - 1;
+    const trackEndedButPaused = progress >= 100 && currentTrackIndex < MOCK_PLAYLIST.length - 1 && !isPlaying;
+
+    if (playlistEnded) {
+      // If playlist ended, clicking play starts it over
+      setCurrentTrackIndex(0);
+      setProgress(0);
+      setIsPlaying(true);
+    } else if (trackEndedButPaused) {
+      // If track ended and was paused, clicking play moves to next and plays
+      setCurrentTrackIndex(prev => prev + 1);
+      setProgress(0);
+      setIsPlaying(true);
+    } else {
+      // Otherwise, just toggle play/pause
+      setIsPlaying(!isPlaying);
     }
-    setIsPlaying(!isPlaying);
   };
 
   const handleNextTrack = () => {
-    setProgress(0);
-    setCurrentTrackIndex((prevIndex) => (prevIndex + 1) % MOCK_PLAYLIST.length);
-    if (!isPlaying && progress < 100) { // If paused and not at end of a track, start playing
-        setIsPlaying(true);
-    } else if (progress >= 100) { // If at end of a track, ensure it starts playing next
-        setIsPlaying(true);
-    }
+    setProgress(0); // Reset progress for the new track
+    setCurrentTrackIndex((prevIndex) => {
+      const newIndex = prevIndex + 1;
+      if (newIndex >= MOCK_PLAYLIST.length) {
+        return 0; // Loop back to the beginning
+      }
+      return newIndex;
+    });
+    setIsPlaying(true); // Ensure music plays on next track
   };
 
   const handleEndSession = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+    setIsPlaying(false);
     router.push('/dashboard/music');
   };
 
@@ -120,15 +158,17 @@ export default function ActiveSessionPage() {
             alt="Session background"
             layout="fill"
             objectFit="cover"
-            data-ai-hint={dataAiHint} 
+            data-ai-hint={dataAiHint}
             className="opacity-30 blur-sm"
             priority
-            key={backgroundImageSrc} 
+            key={backgroundImageSrc}
           />
-            <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
+          <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
         </div>
       )}
 
+      {/* Audio element - hidden but controlled by JS */}
+      <audio ref={audioRef} src="/audio/calm-music-loop.mp3" loop preload="auto" />
 
       <div className="flex-grow flex flex-col items-center justify-center p-4 md:p-8 relative z-10">
         <Card className="w-full max-w-2xl shadow-2xl bg-card/90 backdrop-blur-md">
@@ -140,7 +180,6 @@ export default function ActiveSessionPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6 text-center">
-
             <div className="p-6 bg-muted/50 rounded-lg border shadow-inner space-y-4">
               <div className="flex items-center justify-center space-x-2 text-accent">
                 <Music2 className="h-5 w-5" />
@@ -151,12 +190,18 @@ export default function ActiveSessionPage() {
                 <Button variant="ghost" size="icon" onClick={handlePlayPause} aria-label={isPlaying ? "Pause" : "Play"}>
                   {isPlaying ? <Pause className="h-8 w-8 text-primary" /> : <Play className="h-8 w-8 text-primary" />}
                 </Button>
-                <Button variant="ghost" size="icon" onClick={handleNextTrack} aria-label="Next Track" disabled={currentTrackIndex === MOCK_PLAYLIST.length -1 && progress >= 100 && !isPlaying}>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  onClick={handleNextTrack} 
+                  aria-label="Next Track"
+                  disabled={MOCK_PLAYLIST.length <= 1} // Disable if only one track
+                >
                   <SkipForward className="h-7 w-7 text-primary" />
                 </Button>
               </div>
-               <p className="font-body text-xs text-muted-foreground mt-1">
-                Simulating audio playback ({currentTrackIndex + 1} / {MOCK_PLAYLIST.length})
+              <p className="font-body text-xs text-muted-foreground mt-1">
+                {isPlaying ? "Playing" : "Paused"} ({currentTrackIndex + 1} / {MOCK_PLAYLIST.length})
               </p>
             </div>
 
