@@ -61,9 +61,9 @@ const getRecommendedSession = (
     sessionDuration = duration;
     if (sessionImageHint !== "nature") sessionImageHint = "abstract";
   } else {
-     sessionDuration = preferredDuration || baseDuration;
-     sessionDescription = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${sessionDuration}.`;
-     if (sessionImageHint !== "nature") sessionImageHint = "calm";
+    sessionDuration = preferredDuration || baseDuration;
+    sessionDescription = `A balanced mix of calming ${primaryPreference} sounds to help you unwind. Duration: ${sessionDuration}.`;
+    if (sessionImageHint !== "nature") sessionImageHint = "calm";
   }
 
   const imageWidth = 400;
@@ -87,6 +87,13 @@ export default function MusicTherapyPage() {
   const [recommendedSession, setRecommendedSession] = useState<RecommendedSession | null>(null);
 
   useEffect(() => {
+    // In a real app, this would be fetched from the User Profile via Server Action or API
+    // For now, we will try to use the profile if available in the user context, 
+    // but these specific preferences (stress level, etc) might not be in the core profile yet.
+    // We will stick to localStorage for ONBOARDING data for now until the Onboarding Flow is fully wired to the DB.
+
+    // However, we CAN load the saved playlists!
+
     const storedStressLevel = localStorage.getItem('userStressLevel');
     const storedAudioPreferences = localStorage.getItem('userAudioPreferences');
     const storedSessionDuration = localStorage.getItem('userSessionDuration');
@@ -152,7 +159,7 @@ export default function MusicTherapyPage() {
                 <span>Based on your assessment: <span className="font-semibold text-primary">{stressLevel || "General"}</span></span>
                 <span>Approx. Duration: {recommendedSession.duration}</span>
               </div>
-               <div className="flex items-center text-sm text-muted-foreground font-body">
+              <div className="flex items-center text-sm text-muted-foreground font-body">
                 <span>Session Type: <span className="font-semibold text-primary">{sessionEnhancement?.replace('_', ' ') || "Audio Only"}</span></span>
               </div>
               <div className="relative h-48 w-full rounded-lg overflow-hidden shadow-md">
@@ -166,10 +173,10 @@ export default function MusicTherapyPage() {
                   key={recommendedSession.picsumImageSrc}
                 />
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                   <PlayCircle className="h-16 w-16 text-white/70 hover:text-white transition-colors" />
+                  <PlayCircle className="h-16 w-16 text-white/70 hover:text-white transition-colors" />
                 </div>
               </div>
-               <Button onClick={handleStartSession} className="w-full mt-2 bg-accent text-accent-foreground hover:bg-accent/90">
+              <Button onClick={handleStartSession} className="w-full mt-2 bg-accent text-accent-foreground hover:bg-accent/90">
                 Start Session
               </Button>
             </CardContent>
@@ -179,8 +186,8 @@ export default function MusicTherapyPage() {
 
       <section className="space-y-4">
         <h2 className="font-headline text-2xl flex items-center">
-            <Search className="mr-2 h-6 w-6 text-accent" />
-            Explore Sound Categories
+          <Search className="mr-2 h-6 w-6 text-accent" />
+          Explore Sound Categories
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {['For Sleep', 'For Focus', 'Stress Relief', 'Morning Energy', 'Ambient Worlds', 'Nature Escapes'].map(category => (
@@ -196,9 +203,9 @@ export default function MusicTherapyPage() {
       </section>
 
       <section className="space-y-4">
-         <h2 className="font-headline text-2xl flex items-center">
-            <Wand2 className="mr-2 h-6 w-6 text-accent" />
-            Craft Your Own Soundscape
+        <h2 className="font-headline text-2xl flex items-center">
+          <Wand2 className="mr-2 h-6 w-6 text-accent" />
+          Craft Your Own Soundscape
         </h2>
         <PlaylistGenerator />
       </section>

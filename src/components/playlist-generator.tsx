@@ -35,7 +35,7 @@ export function PlaylistGenerator() {
     // Load preferences from localStorage on component mount
     const storedStressLevel = localStorage.getItem('userStressLevel');
     const storedAudioPreferences = localStorage.getItem('userAudioPreferences');
-    
+
     let initialAudioPrefs: string[] = [];
     if (storedAudioPreferences) {
       try {
@@ -85,6 +85,20 @@ export function PlaylistGenerator() {
       }
       const result = await generatePlaylist(formData);
       setPlaylistOutput(result);
+
+      // Save to backend
+      // We pass mood context (preferences + stress level) for future reference
+      const context = [...formData.audioPreferences, formData.stressLevel];
+      try {
+        // Dynamically import to separate server/client concerns if strict separating is needed, 
+        // but since it's a Server Action imported in Client Component, Next.js handles it.
+        const { saveGeneratedPlaylistAction } = await import("@/actions/playlist-actions");
+        await saveGeneratedPlaylistAction(result, context);
+      } catch (saveError) {
+        console.error("Failed to save playlist to history:", saveError);
+        // Don't block the UI result, just log it
+      }
+
     } catch (err) {
       console.error("Error generating playlist:", err);
       setError("Failed to generate playlist. Please try again.");
@@ -99,7 +113,7 @@ export function PlaylistGenerator() {
         <CardHeader>
           <CardTitle className="font-headline text-2xl flex items-center"><Music className="mr-2 h-6 w-6 text-primary" /> Create Your Adaptive Soundscape</CardTitle>
           <CardDescription className="font-body">
-            Your current stress level is set to: <span className="font-semibold text-primary">{formData.stressLevel}</span>. 
+            Your current stress level is set to: <span className="font-semibold text-primary">{formData.stressLevel}</span>.
             Adjust preferences and our AI will craft a personalized playlist.
           </CardDescription>
         </CardHeader>
@@ -195,7 +209,7 @@ export function PlaylistGenerator() {
             </div>
             {/* Placeholder for audio player */}
             <div className="mt-4 p-4 border rounded-lg bg-muted/50">
-                <p className="text-center text-muted-foreground font-body">Audio player controls would go here.</p>
+              <p className="text-center text-muted-foreground font-body">Audio player controls would go here.</p>
             </div>
           </CardContent>
         </Card>
@@ -203,4 +217,3 @@ export function PlaylistGenerator() {
     </div>
   );
 }
-    

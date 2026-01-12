@@ -3,16 +3,18 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import type { FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { AppLogo } from '@/components/app-logo';
-import { Mail, Lock, LogIn, SkipForward } from 'lucide-react';
+import { Mail, Lock, LogIn, SkipForward, Loader2 } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
+import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { auth } from '@/lib/firebase/client';
+import { createSession } from '@/actions/auth-actions';
 
-// Placeholder icons for Google and Apple
 const GoogleIcon = () => (
   <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -23,32 +25,80 @@ const GoogleIcon = () => (
   </svg>
 );
 
-const AppleIcon = () => (
-  <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M19.393 13.618c-.002.205.064.618-.129.923-.174.271-.403.566-.701.773-.303.205-.622.395-.991.395-.484 0-.867-.189-1.202-.407-.354-.218-.748-.403-1.156-.403-.391 0-.76.185-1.139.403-.35.218-.764.407-1.245.407-.375 0-.71-.19-.992-.395-.3-.207-.529-.502-.703-.773-.19-.305-.128-.718-.128-.923-.006-2.006 1.013-3.422 2.489-4.384.734-.471 1.482-.75 2.301-.75.238 0 .784.132 1.142.325.386.205.836.402 1.22.402.385 0 .817-.197 1.202-.402.358-.193.808-.325 1.143-.325.82 0 1.566.279 2.3.75 1.477.962 2.496 2.378 2.488 4.384zm-7.53-6.215c.045-.438.408-.795.842-.918.065-.02.13-.029.195-.029.43 0 .785.216.977.592.132.25.18.529.14.817-.003-1.109.218-2.149-.686-2.664-.438-.243-.99-.305-1.438-.102-.442.205-.734.603-.73.905z" />
-  </svg>
-);
-
-
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
-  const handleSignIn = (event: FormEvent) => {
+  const handleSignIn = async (event: FormEvent) => {
     event.preventDefault();
-    // In a real app, you'd validate credentials here
-    // Navigate to permissions page after "login"
-    router.push('/onboarding/permissions');
+    setLoading(true);
+
+    const formData = new FormData(event.currentTarget as HTMLFormElement);
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const idToken = await userCredential.user.getIdToken();
+
+      await createSessionCookie(idToken);
+
+    } catch (error: any) {
+      console.error(error);
+      toast({
+        variant: "destructive",
+        title: "Login Failed",
+        description: error.message || "Please check your credentials and try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleSocialLogin = (provider: string) => {
-    toast({
-      title: "Coming Soon!",
-      description: `${provider} sign-in is not yet implemented.`,
-    });
-     // For now, let's also push to permissions for testing purposes if needed
-    // router.push('/onboarding/permissions');
+  const handleGoogleSignIn = async () => {
+    setIsGoogleLoading(true);
+    try {
+      const provider = new GoogleAuthProvider();
+      const result = await signInWithPopup(auth, provider);
+      const idToken = await result.user.getIdToken();
+
+      await createSessionCookie(idToken);
+
+    } catch (error: any) {
+      console.error("Google Sign-In Error:", error);
+      toast({
+        variant: "destructive",
+        title: "Google Sign-In Failed",
+        description: error.message || "Could not sign in with Google.",
+      });
+    } finally {
+      setIsGoogleLoading(false);
+    }
   };
+
+  const createSessionCookie = async (idToken: string) => {
+    // Initialise Server Session
+    const sessionResult = await createSession(idToken);
+
+    if (sessionResult.success) {
+      toast({
+        title: "Welcome back!",
+        description: "Successfully signed in.",
+      });
+
+      if (sessionResult.isOnboarding) {
+        router.push('/onboarding');
+      } else {
+        router.push('/dashboard');
+      }
+
+      router.refresh();
+    } else {
+      throw new Error("Session creation failed");
+    }
+  }
 
   const handleComingSoon = (feature: string) => {
     toast({
@@ -58,7 +108,8 @@ export default function LoginPage() {
   }
 
   const handleContinueAsGuest = () => {
-    router.push('/onboarding/permissions');
+    // router.push('/onboarding/permissions');
+    router.push('/dashboard');
   };
 
   return (
@@ -77,7 +128,7 @@ export default function LoginPage() {
               <Label htmlFor="email" className="font-body">Email</Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input id="email" type="email" placeholder="your.email@example.com" className="pl-10 font-body" required />
+                <Input id="email" name="email" type="email" placeholder="your.email@example.com" className="pl-10 font-body" required />
               </div>
             </div>
             <div className="space-y-2">
@@ -89,14 +140,15 @@ export default function LoginPage() {
               </div>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input id="password" type="password" placeholder="••••••••" className="pl-10 font-body" required />
+                <Input id="password" name="password" type="password" placeholder="••••••••" className="pl-10 font-body" required />
               </div>
             </div>
-            <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-body">
-              <LogIn className="mr-2 h-4 w-4" /> Sign In
+            <Button type="submit" disabled={loading || isGoogleLoading} className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-body">
+              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <LogIn className="mr-2 h-4 w-4" />}
+              {loading ? "Signing In..." : "Sign In"}
             </Button>
           </form>
-          
+
           <div className="relative my-4">
             <div className="absolute inset-0 flex items-center">
               <span className="w-full border-t" />
@@ -106,10 +158,10 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <Button variant="outline" onClick={handleContinueAsGuest} className="w-full font-body text-muted-foreground hover:bg-accent/10 hover:text-accent-foreground">
+          <Button variant="outline" onClick={handleContinueAsGuest} disabled={loading || isGoogleLoading} className="w-full font-body text-muted-foreground hover:bg-accent/10 hover:text-accent-foreground">
             <SkipForward className="mr-2 h-4 w-4" /> Continue as Guest
           </Button>
-          
+
           <div className="relative my-4">
             <div className="absolute inset-0 flex items-center">
               <span className="w-full border-t" />
@@ -119,25 +171,27 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <Button variant="outline" className="font-body border-border hover:bg-secondary/50" onClick={() => handleSocialLogin('Google')}>
-              <GoogleIcon /> Google
-            </Button>
-            <Button variant="outline" className="font-body border-border hover:bg-secondary/50" onClick={() => handleSocialLogin('Apple')}>
-              <AppleIcon /> Apple
-            </Button>
-          </div>
+          <Button
+            variant="outline"
+            className="w-full font-body border-border hover:bg-secondary/50"
+            onClick={handleGoogleSignIn}
+            disabled={loading || isGoogleLoading}
+          >
+            {isGoogleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
+            {isGoogleLoading ? "Connecting..." : "Google"}
+          </Button>
         </CardContent>
         <CardFooter className="justify-center">
           <p className="text-sm text-muted-foreground font-body">
             Don't have an account?{' '}
-            <Button variant="link" type="button" onClick={() => handleComingSoon('Sign Up')} className="font-semibold text-accent hover:underline p-0 h-auto">
-              Sign Up
-            </Button>
+            <Link href="/signup" passHref>
+              <Button variant="link" className="font-semibold text-accent hover:underline p-0 h-auto">
+                Sign Up
+              </Button>
+            </Link>
           </p>
         </CardFooter>
       </Card>
     </div>
   );
 }
-

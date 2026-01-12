@@ -4,6 +4,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Home, Music, Smile, BarChart2, Eye, Settings, LogOut, UserCircle2, Sun, Moon } from 'lucide-react';
+import { useAuth } from '@/context/auth-context';
 import { AppLogo } from '@/components/app-logo';
 import {
   Sidebar,
@@ -34,9 +35,12 @@ const settingsItem = { href: '/dashboard/settings', label: 'Settings', icon: Set
 export function AppSidebar() {
   const pathname = usePathname();
   const { state: sidebarState } = useSidebar();
+  const { user, signOut } = useAuth();
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [displayName, setDisplayName] = useState('User Name');
-  const [displayEmail, setDisplayEmail] = useState('user@example.com');
+
+  const displayName = user?.displayName || 'Calm User';
+  const displayEmail = user?.email || '';
+  const photoURL = user?.photoURL;
 
   useEffect(() => {
     const storedTheme = localStorage.getItem('theme');
@@ -46,11 +50,6 @@ export function AppSidebar() {
     } else {
       document.documentElement.classList.remove('dark');
       setIsDarkMode(false);
-    }
-
-    const storedName = localStorage.getItem('userName');
-    if (storedName) {
-      setDisplayName(storedName);
     }
 
     const handleStorageChange = (event: StorageEvent) => {
@@ -63,9 +62,6 @@ export function AppSidebar() {
           document.documentElement.classList.remove('dark');
           setIsDarkMode(false);
         }
-      }
-      if (event.key === 'userName' && event.newValue) {
-        setDisplayName(event.newValue);
       }
     };
     window.addEventListener('storage', handleStorageChange);
@@ -110,15 +106,15 @@ export function AppSidebar() {
       <SidebarSeparator />
       <SidebarFooter className="p-2 space-y-2">
         <SidebarMenu>
-           <SidebarMenuItem>
-             <SidebarMenuButton
-                onClick={toggleTheme}
-                tooltip={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-                className="w-full"
-              >
-                {isDarkMode ? <Sun /> : <Moon />}
-                <span>{isDarkMode ? "Light Mode" : "Dark Mode"}</span>
-              </SidebarMenuButton>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              onClick={toggleTheme}
+              tooltip={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              className="w-full"
+            >
+              {isDarkMode ? <Sun /> : <Moon />}
+              <span>{isDarkMode ? "Light Mode" : "Dark Mode"}</span>
+            </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <Link href={settingsItem.href}>
@@ -137,14 +133,14 @@ export function AppSidebar() {
         <div className="flex items-center gap-2 p-2 rounded-md hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center">
           <Avatar className="h-8 w-8">
             <AvatarImage asChild>
-                <Image
-                    src="https://picsum.photos/seed/user/40/40"
-                    alt="User Avatar"
-                    width={40}
-                    height={40}
-                    data-ai-hint="avatar user"
-                    className="rounded-full"
-                />
+              <Image
+                src={photoURL || "https://picsum.photos/seed/user/40/40"}
+                alt="User Avatar"
+                width={40}
+                height={40}
+                data-ai-hint="avatar user"
+                className="rounded-full"
+              />
             </AvatarImage>
             <AvatarFallback>
               <UserCircle2 />
@@ -155,12 +151,14 @@ export function AppSidebar() {
             <p className="text-xs text-sidebar-foreground/70">{displayEmail}</p>
           </div>
         </div>
-        <Link href="/" passHref>
-          <Button variant="ghost" className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:justify-center">
-              <LogOut className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0" />
-              <span className="group-data-[collapsible=icon]:hidden">Logout</span>
-          </Button>
-        </Link>
+        <Button
+          variant="ghost"
+          className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:justify-center"
+          onClick={signOut}
+        >
+          <LogOut className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0" />
+          <span className="group-data-[collapsible=icon]:hidden">Logout</span>
+        </Button>
       </SidebarFooter>
     </Sidebar>
   );
